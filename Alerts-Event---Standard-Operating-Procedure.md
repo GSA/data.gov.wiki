@@ -1,0 +1,27 @@
+**Data.gov Escalation Path**
+
+Whoever gets the alert would follow this process:
+
+- Alert received (via slack/email/twitter)
+- Drop an @here note on slack w/ alert content and context #datagov-devsecops channel: &quot;Looking into this&quot;
+- Hit the &quot;Acknowledge&quot; button on the New Relic incident page
+- Open Issue in [Data.gov Catalog-Deploy](https://github.com/gsa/catalog-deploy/issues/new) with link to alert
+- Others acknowledge/verify and offer support
+  - Include as additional information in github issue
+- Assign person(s) most capable to solve issue with @user
+  - If **site is down** email Data.gov PMO (datagov@gsa.gov; john.jediny@gsa.gov, hyon.kim@gsa.gov) and all support team members:
+      - If there is no response from team members via slack/email within 15 minutes, call/text cell phones.
+      - Team member phone numbers can be found in their slack profiles and in the [TTS Team Contact Sheet](https://docs.google.com/spreadsheets/d/1QqqS_-V44MHyVqRIyHj6Eojg1Oz5EC3fS3j1e3mDrkg/edit#gid=3).
+- Get written confirmation as a comment that assigned member is handling the issue and they have needed support to resolve.
+  - If after hours or during weekend, the assigned person should be phoned to have this immediately brought to their attention if there is no response on the issue in 10 minutes. This step is not complete until there is written confirmation that work is underway.
+- All project team members are responsible for monitoring progress and providing updates/context to github issue with more information as it is received.
+
+Note: If at all possible, there should be two sets of eyes to review the code on any emergency changes pushed straight to production.
+
+**Once Resolved:**
+
+- Ensure that issue is fully up to date with all information learned about the problem
+
+- Schedule retroactive meeting to review response (and update this document with lessons learned) and conduct root cause analysis.
+  - write up additional github issue and submit PR if it was preventable via code
+  - prioritize and resolve github issues 
