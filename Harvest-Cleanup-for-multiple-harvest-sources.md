@@ -27,3 +27,5 @@ If a harvest source exists but the package for the harvest source doesn't exist 
     COMMIT;
 
 For DOI harvest clear on 10/18/2018, both of these steps were needed to be completed for a successful harvest to run.
+To create a new harvest job, run this final command:
+    /usr/lib/ckan/bin/paster --plugin=ckanext-harvest harvester job 34ce571b-cb98-4e0b-979f-30f9ecc452c5 -c /etc/ckan/production.ini
