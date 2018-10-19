@@ -3,9 +3,9 @@ The DOI harvest source was locked up and could not be restarted or cleared. This
 
 These commands are directly from the harvester clear commands, with the final delete statement removed and added as a final sql command. From this point, a formal clear of each harvest source should be run using the command line paster tool:
 
-    `/usr/lib/ckan/bin/paster --plugin=ckanext-harvest harvester clearsource 34ce571b-cb98-4e0b-979f-30f9ecc452c5 -c /etc/ckan/production.ini`
+    /usr/lib/ckan/bin/paster --plugin=ckanext-harvest harvester clearsource 34ce571b-cb98-4e0b-979f-30f9ecc452c5 -c /etc/ckan/production.ini
 
-    `/usr/lib/ckan/bin/paster --plugin=ckanext-harvest harvester clearsource 1f3ebea5-58d2-4aaa-85a0-e7ebda3074e7 -c /etc/ckan/production.ini`
+    /usr/lib/ckan/bin/paster --plugin=ckanext-harvest harvester clearsource 1f3ebea5-58d2-4aaa-85a0-e7ebda3074e7 -c /etc/ckan/production.ini
 
 If a harvest source exists but the package for the harvest source doesn't exist (the harvest source doesn't show up through the website and the above clear source fails), then it needs to be removed manually. To do this, use the scripts detailed here:
 
