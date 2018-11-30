@@ -1,0 +1,1 @@
+Document our onboarding process so folks can get up to speed and on the same page.
