@@ -13,6 +13,24 @@ This page describes our ongoing notes and planning around upgrading Catalog to C
 - Configuration will have to move to catalog-app for proper version control
 - datagov-deploy master will still be used for deploying to production
 
+## CKAN Extensions
+
+Status | Name | CKAN Compatibility | Upstream | Notes
+-------- | ---- | ------------------ | -------- | -----
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-archiver | 2.1+ | https://github.com/ckan/ckanext-archiver |
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-datagovtheme | any | N/A |
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-datajson |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-extlink |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-geodatagov |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-googleanalyticsbasic |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-harvest | 2.x | https://github.com/ckan/ckanext-harvest | Has some branches which may contain fixes.
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-saml2 ||| The fork (maybe upstream) has a dependency on repoze.who==1.0.18 which conflicts with ckan (repoze.who==2.0)
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-qa |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-report |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-spatial |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-ga-report |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | PyZ3950 |||
+
 
 ## Rollout plan (rough outline)
 
