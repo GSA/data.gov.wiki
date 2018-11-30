@@ -19,8 +19,8 @@ Status | Name | CKAN Compatibility | Upstream | Notes
 -------- | ---- | ------------------ | -------- | -----
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-archiver | 2.1+ | https://github.com/ckan/ckanext-archiver |
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-datagovtheme | any | N/A |
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-datajson |||
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-extlink |||
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-datajson ||https://github.com/okfn/ckanext-datajson, or https://github.com/ViderumGlobal/ckanext-datajson|
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-extlink ||N/A|
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-geodatagov ||N/A|
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-googleanalyticsbasic ||N/A|
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-harvest | 2.x | https://github.com/ckan/ckanext-harvest | Has some branches which may contain fixes.
