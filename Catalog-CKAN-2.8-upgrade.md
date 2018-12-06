@@ -17,10 +17,10 @@ This page describes our ongoing notes and planning around upgrading Catalog to C
 
 Using Docker, a new working version of CKAN 2.8 will be installed, along with the necessary modules (SOLR, PostgreSQL, etc). The architecture of development will not match the current data.gov architecture, with merging into the current architecture to happen later.
 
-The CKAN 2.8 will be the latest CKAN 2.8, currently here. All extensions of CKAN will use the original open source version (where applicable), for future maintenance. The current list of code bases are (the GSA versions, to be replaced by original upstream versions where applicable):
+The CKAN 2.8 will be the latest CKAN 2.8, currently [here](https://github.com/ckan/ckan/releases/tag/ckan-2.8.1). All extensions of CKAN will use the original open source version (where applicable), for future maintenance. The current list of code bases are (the GSA versions, to be replaced by original upstream versions where applicable).
 ### CKAN Extensions
 
-To accomplish this extension testing, we will create a base CKAN 2.8 dockerfile with different layers, where the layers can be combined together or tested separately.
+To accomplish this extension testing, we will create a base CKAN 2.8 dockerfile. Then we will create separate layers for each extension, so they can be tested in combination or separately easily.
 
 Status | Name | CKAN Compatibility | Upstream | Notes
 -------- | ---- | ------------------ | -------- | -----
