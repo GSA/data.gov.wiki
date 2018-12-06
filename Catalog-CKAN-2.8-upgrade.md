@@ -9,11 +9,16 @@ This page describes our ongoing notes and planning around upgrading Catalog to C
 
 - Start from a fresh database state (PostgreSQL, Solr, etc.)
 - Populate datasets by first importing existing harvest sources and then running the harvesters
-- Local testing and development will be done in catalog-app
+- Local testing and development will be done in catalog-app via Docker for the various libraries and CKAN extensions
 - Configuration will have to move to catalog-app for proper version control
 - datagov-deploy master will still be used for deploying to production
 
-## CKAN Extensions
+## Upgrade Development
+
+Using Docker, a new working version of CKAN 2.8 will be installed, along with the necessary modules (SOLR, PostgreSQL, etc). The architecture of development will not match the current data.gov architecture, with merging into the current architecture to happen later.
+
+The CKAN 2.8 will be the latest CKAN 2.8, currently here. All extensions of CKAN will use the original open source version (where applicable), for future maintenance. The current list of code bases are (the GSA versions, to be replaced by original upstream versions where applicable):
+### ## CKAN Extensions
 
 Status | Name | CKAN Compatibility | Upstream | Notes
 -------- | ---- | ------------------ | -------- | -----
@@ -31,8 +36,22 @@ Status | Name | CKAN Compatibility | Upstream | Notes
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-ga-report ||https://github.com/datagovuk/ckanext-ga-report|
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | PyZ3950 ||N/A|
 
+The new version will also implement the newer/necessary upgrades to SOLR and PostgreSQL per latest CKAN install best practices.
+Level of effort is documented with a summary below
 
-## Rollout plan (rough outline)
+Epics | Total hours | Developer hours | QA hours | Deadlines
+-------- | ---- | ------------------ | -------- | -----
+A - BETA: Docker Environment | 22 | 20 | 2 | 12/6/2018
+B - BETA: CKAN2.8 Base | 17.6 | 16 | 1.6 | 12/10/2018
+C - BETA: CKAN2.8 Tests | 13.2 | 12 | 1.2 | 12/12/2018
+D - BETA: CKAN2.8 Extensions | 237.6 | 216 | 21.6 | 1/28/2019
+E - BETA: CKAN2.8 Tests | 17.6 | 16 | 1.6 | 1/30/2019
+F - BETA: CKAN2.8 Deployment (if time) | 79.2 | 72 | 7.2 | 2/11/2019
+Grand Total | 387.2 | 352 | 35.2 | 2/11/2019
+
+Task scope can do all tasks, and may have time to additionally support some deployment activities
+
+## Rollout plan for production (rough outline)
 
 1. Create new instances of RDS and Solr hosts
 2. Create new instances of web and harvester that can be used to populate and view the CKAN 2.8 application.
