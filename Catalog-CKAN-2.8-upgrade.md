@@ -57,6 +57,8 @@ Task scope can do all tasks A-E, and may have time to additionally support some 
 
 ## Rollout plan for production (rough outline)
 
+The working version of the catalog-app development environment will be saved via pip-freeze. We can then utilize this file to build the CKAN2.8 app on staging and development.
+
 1. Create new instances of RDS and Solr hosts
 2. Create new instances of web and harvester that can be used to populate and view the CKAN 2.8 application.
 3. Populate the CKAN 2.8 instance with existing harvest sources
