@@ -3,7 +3,11 @@ This page describes our ongoing notes and planning around upgrading Catalog to C
 
 ## Background
 
+Moving to CKAN2.8 for catalog.data.gov (from CKAN2.3) will be a large jump, with many changes to the code base and extensions. Testing and development will need to be done before a review for staging and production can be completed.
+
 ## Goals
+
+To create a working version of the CKAN2.8 application for catalog.data.gov, with the necessary extensions installed and updated.
 
 ## Assumptions
 
