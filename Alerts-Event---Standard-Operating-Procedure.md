@@ -5,7 +5,7 @@ Whoever gets the alert would follow this process:
 - Alert received (via slack/email/twitter)
 - Drop an @here note on slack w/ alert content and context #datagov-devsecops channel: &quot;Looking into this&quot;
 - Hit the &quot;Acknowledge&quot; button on the New Relic incident page
-- Open Issue in [Data.gov Catalog-Deploy](https://github.com/gsa/catalog-deploy/issues/new) with link to alert
+- Open Issue in [Data.gov datagov-deploy](https://github.com/gsa/datagov-deploy/issues/new) with link to alert
 - Others acknowledge/verify and offer support
   - Include as additional information in github issue
 - Assign person(s) most capable to solve issue with @user
