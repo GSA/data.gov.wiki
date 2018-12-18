@@ -1,0 +1,29 @@
+We use MAX.gov for authenticating agency staff on most of our data.gov applications.
+
+## SAML2 SSO primer
+
+Here's a quick overview of how SAML2 single sign-on works. You might want to get into more detail [here](https://www.componentspace.com/documentation/samlv20-core/ComponentSpace%20SAML%20v2.0%20Primer.pdf). If you need to debug one of the SAML2 libraries, you'll probably want to dig deeper into the [SAML2 spec](https://www.oasis-open.org/standards#samlv2.0).
+
+Data.gov acts as a Service Provider (SP) and MAX.gov is the Identity Provider (IdP).
+
+SPs and IdPs need to know some basic information about each other which is provided in the form of XML metadata. This designates which endpoints to use and how to communicate with those endpoints (e.g. POST vs redirect).
+
+When the SP needs to authenticate a user (subject), it makes an AuthnRequest to the IdP, requesting specific attributes about the subject. The process is asynchronous, so when the SP initiates the request, it records some information about it's request, and then when it receives the SAML response, it can record the session as authenticated.
+
+## Working with MAX.gov
+
+We provide metadata for our applications on this [MAX.gov community page](https://community.max.gov/pages/viewpage.action?pageId=1109066197). The metadata files are provided as attachments on the community page.
+
+When updating a metadata attachment, please provide it as a new version to the existing metadata file. In the past, we've grouped hosts together per environment in a single file. When providing new/updated metadata, please separate it out into its own file, one per host.
+
+Instance    | Application | Host | Metadata attachment
+----------- | ----------- | ---- | -------------------
+production  | wordpress   | [www.data.gov](https://www.data.gov/) | [production.wordpress.xml](https://community.max.gov/download/attachments/1109066197/production.wordpress.xml?api=v2)
+production  | *           | *    | [production.consolidated.xml](https://community.max.gov/download/attachments/1109066197/production.consolidated.xml?api=v2)
+staging     | crm         | [crm-datagov.dev-ocsit.bsp.gsa.gov](https://crm-datagov.dev-ocsit.bsp.gsa.gov/) | [staging.crm.xml](https://community.max.gov/download/attachments/1109066197/staging.crm.xml?api=v2)
+staging     | dashboard   | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/) | [staging.dashboard.xml](https://community.max.gov/download/attachments/1109066197/staging.dashboard.xml?api=v2)
+staging     | *           | *    | [staging.consolidated.xml](https://community.max.gov/download/attachments/1109066197/staging.consolidated.xml?api=v2)
+local       | wordpress   | [datagov.localserver](http://datagov.localserver/) | [local.wordpress.xml](https://community.max.gov/download/attachments/1109066197/local.wordpress.xml?api=v2)
+local       | catalog     | [localhost:8080](http://localhost:8080) | [local.catalog.xml](https://community.max.gov/download/attachments/1109066197/local.catalog.xml?api=v2)
+
+
