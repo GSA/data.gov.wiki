@@ -26,4 +26,10 @@ staging     | *           | *    | [staging.consolidated.xml](https://community.
 local       | wordpress   | [datagov.localserver](http://datagov.localserver/) | [local.wordpress.xml](https://community.max.gov/download/attachments/1109066197/local.wordpress.xml?api=v2)
 local       | catalog     | [localhost:8080](http://localhost:8080) | [local.catalog.xml](https://community.max.gov/download/attachments/1109066197/local.catalog.xml?api=v2)
 
+## CKAN applications
+
+For catalog and inventory, SAML2 authentication is provided by [ckanext-saml2](https://github.com/GSA/ckanext-saml2). There are a handful of places that need to be configured.
+
+- sp_config.py in ckanext-saml2 provides the SP configuration passed directly to [pysaml2](https://github.com/IdentityPython/pysaml2). This co
+- attributemaps provide a mapping
 
