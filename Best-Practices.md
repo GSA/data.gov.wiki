@@ -1,5 +1,4 @@
-# Data.gov - Development Best Practices Guide
-
+## Introduction
 Modified from https://github.com/openshift/openshift-ansible/blob/master/docs/best_practices_guide.adoc
 
 >Quotes denote a Rule/Best Practice
@@ -394,3 +393,9 @@ As a general policy we want to protect the following data:
 * Public keys (keys are OK to be public)
 * Hostnames (should never be hardcoded in play)
 * Passwords, API keys (should never be hardcoded in a play)
+
+## Application development
+
+**Use symlinks to link configuration files**
+
+When creating configuration files outside of the application install directory, use symlinks to point to the configuration files within the application directory. That way when we update the symlink to a new/old version of the application, the configuration files will be updated too via following the symlinks.
