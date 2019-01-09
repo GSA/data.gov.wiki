@@ -24,4 +24,20 @@ Note: If at all possible, there should be two sets of eyes to review the code on
 
 - Schedule retroactive meeting to review response (and update this document with lessons learned) and conduct root cause analysis.
   - write up additional github issue and submit PR if it was preventable via code
-  - prioritize and resolve github issues 
+  - prioritize and resolve github issues
+
+
+## Runbook
+
+This section covers procedures for common alerts and events.
+
+### "Restart required" notification from unattended-upgrades
+
+unattended-upgrades is an apt packages that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade.
+
+- [ ] `ansible-playbook actions/reboot.yml --limit $host`
+
+_Note: jumpboxes are not included in the reboot playbook and should be rebooted manually:_
+
+- [ ] `sudo reboot`
+- [ ] wait for jumpbox to restart and ensure connectivity.
