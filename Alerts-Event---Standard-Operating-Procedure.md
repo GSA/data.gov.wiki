@@ -33,7 +33,7 @@ This section covers procedures for common alerts and events.
 
 ### "Restart required" notification from unattended-upgrades
 
-unattended-upgrades is an apt packages that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade.
+unattended-upgrades is an apt package that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade.
 
 - [ ] `ansible-playbook actions/reboot.yml --limit $host`
 
