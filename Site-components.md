@@ -1,5 +1,6 @@
 This is a description of all the components make up data.gov.
 
+
 ## Datagov
 
 Wordpress site.
@@ -20,10 +21,32 @@ Production | [catalog.data.gov](https://catalog.data.gov/dataset)
 Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset)
 
 
+### Subcomponents
+- ckan
+
+
+### Services
+Catalog consumes these services:
+
+- apache2
+- rds
+- redis
+- solr
+
+
 ## Inventory
 
 ### Subcomponents
-datapusher
+- ckan
+- datapusher
+
+### Services
+Inventory consumes these services:
+
+- apache2
+- rds
+- redis
+- solr
 
 
 ## CRM
