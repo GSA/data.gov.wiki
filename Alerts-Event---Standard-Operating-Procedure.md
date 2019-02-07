@@ -46,3 +46,9 @@ _Note: jumpboxes are not included in the reboot playbook and should be rebooted 
 ### Broken links detected email notification
 
 _TODO_
+
+### AWS CloudWatch Alarm email notification
+
+These emails have different subject lines e.g "ALARM: "DATAGOV-Production-CatalogPostgresRDSDBInstanceReplica2CPUAlarm..." in US East (N. Virginia)".
+
+The alarms are configured in the BSP environment and therefore need to be edited by creating BSP tickets. The resolution is specific to the alarm.
