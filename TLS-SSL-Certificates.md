@@ -21,6 +21,8 @@ We have a bash script to generate the CSR for you. First, change directory to `/
 
     $ cd ansible
 
+If you have existing keys in the ansible vault, you must copy them to `gen-csr-out` and they should follow the name template `data-gov-bsp-<inventory>.key`. If you do not copy the keys, new keys will be generated. _Pull requests welcome._
+
 Run the `gen-csr.sh` with the inventory name.
 
     $ ./bin/gen-csr.sh staging
@@ -28,3 +30,9 @@ Run the `gen-csr.sh` with the inventory name.
 The script reads all hosts from the inventory and generates a CSR that includes all necessary SANs. The CSR is created in `/ansible/gen-csr-out`. You can inspect the CSR with `openssl`.
 
     $ openssl req -text -noout -in gen-csr-out/data-gov-bsp-staging.csr
+
+### Installing the certificate
+
+The GSA certificate is in PEM format. It can be added to the inventory as a variable.
+
+If you created a new key, you must copy the key into the ansible vault.
