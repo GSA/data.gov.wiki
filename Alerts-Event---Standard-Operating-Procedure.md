@@ -31,7 +31,7 @@ Note: If at all possible, there should be two sets of eyes to review the code on
 
 This section covers procedures for common alerts and events.
 
-### "Restart required" email notification from unattended-upgrades
+### "Reboot required" email notification from unattended-upgrades
 
 unattended-upgrades is an apt package that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade.
 
