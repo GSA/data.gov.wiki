@@ -33,3 +33,15 @@ For catalog and inventory, SAML2 authentication is provided by [ckanext-saml2](h
 - sp_config.py in ckanext-saml2 provides the SP configuration passed directly to [pysaml2](https://github.com/IdentityPython/pysaml2). This co
 - attributemaps provide a mapping
 
+
+## SimpleSAML PHP applications
+
+This includes dashboard and crm apps.
+
+[simplesamlphp.org](https://simplesamlphp.org/docs/stable/simplesamlphp-install) describes how to install and configure simplesaml.
+
+Once configured and the application is running, you can fetch the SP metadata directly from the application.
+
+    $ curl 'https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/module.php/saml/sp/metadata.php/max?output=xhtml' > sp.xml
+
+`sp.xml` should be submitted to MAX.gov.
