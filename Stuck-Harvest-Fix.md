@@ -38,6 +38,7 @@ There are also use cases where a harvest is started, but the harvesters are so b
 ```
 UPDATE harvest_job 
 SET status = 'New' 
-WHERE gather_started IS null 
+WHERE gather_started IS null
+AND status = 'Running' 
 AND created < now() - interval '1 day';
 ```
