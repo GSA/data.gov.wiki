@@ -33,3 +33,11 @@ state <> 'COMPLETE' AND state <> 'ERROR'
 AND import_finished IS NULL 
 AND import_started < now() - '12 hours'::interval;
 ```
+
+There are also use cases where a harvest is started, but the harvesters are so backed up that the gather process is never started, and there are no harvest objects to mark as error. At this point, you can either restart the job or mark it as completed. To force the restart, use the following SQL:
+```
+UPDATE harvest_job 
+SET status = 'New' 
+WHERE gather_started IS null 
+AND created < now() - interval '1 day';
+```
