@@ -40,6 +40,8 @@ This includes dashboard and crm apps.
 
 [simplesamlphp.org](https://simplesamlphp.org/docs/stable/simplesamlphp-install) describes how to install and configure simplesaml.
 
+If you upgrade simplesaml, you may have to submit an updated SP metadata file to MAX.gov. We've had to do this in the past when upgrading from 1.14.x to 1.16.x.
+
 Once configured and the application is running, you can fetch the SP metadata directly from the application.
 
     $ curl 'https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/module.php/saml/sp/metadata.php/max?output=xhtml' > sp.xml
