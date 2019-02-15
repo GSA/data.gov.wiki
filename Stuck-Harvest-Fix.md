@@ -4,7 +4,7 @@ To manually force a completion of a harvest job, the harvest object records in t
 
 1. Create harvest error descriptions for the stuck harvest tasks (fetch or gather tasks).
 1. Mark the stuck harvest tasks as errored.
-1. Restart any harvest jobs that were not started properly.
+1. Mark any harvest jobs that were not started properly as New.
 1. _(automated)_ `harvest run` will see the errored tasks and cleanup or restart jobs as appropriate.
 
 
@@ -53,7 +53,7 @@ AND import_started < now() - '12 hours'::interval;
 ```
 
 
-## Restart harvest jobs that never started correctly
+## Mark harvest jobs that never started correctly as New
 
 There are also use cases where a harvest is started, but the harvesters are so backed up that the gather process is never started, and there are no harvest objects to mark as error. At this point, you can either restart the job or mark it as completed. To force the restart, use the following SQL:
 
