@@ -18,7 +18,7 @@ Note: First of all make sure you have authority to access Servers
 
 **Login into BSP Dev Jumpbox**
 
-1. Login into BSP Jumpbox with **datagov-jump1d.dev-ocsit.bsp.gsa.gov** hostname and your .ppk file as the password in putty.
+1. Login into BSP Jumpbox with hostname and your .ppk file as the password in putty.
 2. Once logged in, make sure you have multi-factor authenticator installed. Just follow the following guide's **Step 1 :** [**click here**](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-ubuntu-16-04)
 3. Now you have full access to BSP Dev box
 
