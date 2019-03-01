@@ -31,6 +31,18 @@ Note: If at all possible, there should be two sets of eyes to review the code on
 
 This section covers procedures for common alerts and events.
 
+
+### "awscloudfront-AWS-CloudFront-High-5xx-Error-Rate" and "awscloudfront-AWS-CloudFront-High-4xx-Error-Rate" email notifications
+
+These alerts come from our CloudFront AWS account (this is separate from BSP or sandbox). These notifications are only setup for catalog on production. They indicate that catalog-web is having an issue.
+
+#### Resolution
+
+- [ ] Investigate CKAN error logs on catalog-web hosts `/var/log/apache2/ckan.error.log`
+
+_Note: as of March 2019, the GSA DNS system is having intermittent timeouts that result in 5xx alarm from CloudFront. You can correlate this against Uptrends alerts, which would appear as a DNS Lookup Error._
+
+
 ### "Reboot required" email notification from unattended-upgrades
 
 unattended-upgrades is an apt package that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade.
