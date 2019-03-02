@@ -6,6 +6,8 @@ That said, we have a lot of existing forks to maintain, so here is how we should
 1. Manage custom commits as patches, using rebase instead of merge.
 1. Look for opportunities to get our customization merged upstream.
 1. Keep in communication with upstream.
+1. Code comments help identify what/why something was done custom.
+1. Create clean interfaces between the core code and our modifications where possible.
 
 
 ## Subscribe to release notifications
