@@ -1,38 +1,62 @@
-## Site certificates
+For data.gov, we use GSA provisioned certificates. Site certificates cover "public" network facing components like load balancers or CDNs. Host certificates are installed on each host to provide transport encryption between hosts within the network, which is required for security compliance.
 
-_TODO: document how to renew certificates._
+Production site certificates are _external_ GSA certificates while non-production site certificates are _internal_ GSA certificates. All host certificates are _internal_ GSA certificates.
 
-Site certificates came from GoDaddy. GSA offers external certificates for free.
+The process for getting (or updating) a certificate is as follows:
 
-## Host certificates
+1. Create a new key and CSR
+1. Open a ticket in [Service Now](https://gsa.service-now.com/) and attach the CSR
+1. Install the certificate and key
 
-Each host is configured with a GSA internal host certificate. Internal network traffic should be encrypted over TLS/SSL. This is also required for security compliance.
-
-We use a single certificate per inventory/environment. Wildcard certificates are not allowed by GSA, so we include all hosts via Subject Alternate Names (SANs). To get a new certificate from GSA:
-
-1. Create a CSR per steps below.
-1. Submit a [Service Now](https://gsa.service-now.com/) request to GSA. Once approved by your supervisor, you can attach the CSR to the request.
-1. GSA will attach the signed certificate to the ticket.
+Each environment will need a site certificate and a host certificate. Wildcard certificates are not allowed by GSA, so we include all hosts/domains via Subject Alternate Names (SANs).
 
 
-### Generate a CSR
+## 1. Generate a key and CSR
 
-We have a bash script to generate the CSR for you. First, change directory to `/ansible`.
+[datagov-deploy](https://github.com/GSA/datagov-deploy/tree/develop/ansible/bin) contains a few scripts to automate the process and reduce the chance for mistakes or missing a host.
+
+`gen-csr.sh` reads Subject Alternative Names (SANs) from stdin to create a single certificate. Files are generated in `gen-csr-out`, including the key and CSR.
+
+
+### SANs for site certificates
+
+There should be a text file next to `gen-csr.sh` for production and staging.
 
     $ cd ansible
+    $ bin/gen-csr.sh data.gov < production-sans.txt
 
-If you have existing keys in the ansible vault, you must copy them to `gen-csr-out` and they should follow the name template `data-gov-bsp-<inventory>.key`. If you do not copy the keys, new keys will be generated. _Pull requests welcome._
+`ansible/gen-csr-out/data.gov.csr` will be attached to the Service Now request. Save the key file for later, it will be installed to the load balancers and CDNs once the certificate is provisioned by GSA.
 
-Run the `gen-csr.sh` with the inventory name.
+You can inspect the CSR with `openssl`.
 
-    $ ./bin/gen-csr.sh staging
+    $ openssl req -text -noout -in gen-csr-out/data.gov.csr
 
-The script reads all hosts from the inventory and generates a CSR that includes all necessary SANs. The CSR is created in `/ansible/gen-csr-out`. You can inspect the CSR with `openssl`.
 
-    $ openssl req -text -noout -in gen-csr-out/data-gov-bsp-staging.csr
+### SANs for host certificates
 
-### Installing the certificate
+Host certificates get the SANs from the Ansible inventory. Run the `gen-csr.sh` with the inventory name and feed the hostnames from ansible-inventory to stdin.
 
-The GSA certificate is in PEM format. It can be added to the inventory as a variable.
+    $ cd ansible
+    $ bin/gen-csr.sh $inventory < <(ansible-inventory -i "inventories/$inventory" --list | jq -r '.[].hosts[]?' | sort | uniq)
 
-If you created a new key, you must copy the key into the ansible vault.
+You can inspect the CSR with `openssl`.
+
+    $ openssl req -text -noout -in gen-csr-out/$inventory.csr
+
+
+## 2. Requesting the certificate
+
+Open a Service Now ticket for [GSA SSL certificate](https://gsa.service-now.com/sp/?id=sc_cat_item_guide&sys_id=fff2d18bdb5553400dc9ff621f9619bf) request. Fill out the required information.
+
+For production site certificates, you want to request an **external** certificate. For all other certificates, you want to request an **internal** certificate.
+
+Attach the CSR to the ticket.
+
+
+## 3. Installing the certificate and key
+
+Provisioning the certificate may take a few days. Once provisioned, the certificate will be attached to the Service Now ticket. The GSA certificate is in PEM format and should be installed with the key generated in step 1.
+
+Host certificate and keys should be added to the ansible inventory as `default_tls_host_certificate` and `default_tls_host_key`, respectively.
+
+Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
