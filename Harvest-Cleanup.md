@@ -1,4 +1,4 @@
-###  CKAN to CKAN harvest locked
+###  Multiple Harvest Sources
 The DOI harvest source was locked up and could not be restarted or cleared. This was due to a number of harvest sources being created to access the same source, and causing packages (datasets) to be linked to both harvest sources. When trying to clear 1, the sql commands would fail on foreign keys still being linked. To allow for a clear and re-harvest, both sql commands have to be run simultaneously. To accomplish this, we used the sql commands [here](https://github.com/GSA/datagov-deploy/blob/5fb46a5a842dfca5b77bb44a6cd9f83cf7420751/files/duplicate_harvest_clear.sql).
 
 These commands are directly from the harvester clear commands, with the final delete statement removed and added as a final sql command. From this point, a formal clear of each harvest source should be run using the command line paster tool:
@@ -30,3 +30,26 @@ For DOI harvest clear on 10/18/2018, both of these steps were needed to be compl
 To create a new harvest job, run this final command:
 
     /usr/lib/ckan/bin/paster --plugin=ckanext-harvest harvester job 34ce571b-cb98-4e0b-979f-30f9ecc452c5 -c /etc/ckan/production.ini
+
+### Harvest stop
+There are 2 pieces to stopping a harvest: the DB and the Redis server. The process
+#### Clear Redis
+The following was used to simply remove all items from the queue. It may be more prudent to remove specific items in the future.
+```
+redis-cli
+flushall
+```
+
+#### Clear DB
+The following queries mark all created harvest objects as errors, and updates the harvest job to finished. The first needs to be run before the second, otherwise the first will have nothing to update.
+```
+UPDATE harvest_object
+SET state = 'ERROR'
+WHERE harvest_job_id IN (SELECT id FROM harvest_job WHERE status = 'Running')
+AND state <> 'COMPLETE';
+```
+```
+UPDATE harvest_job
+SET status = 'Finished'
+WHERE status = 'Running';
+```
