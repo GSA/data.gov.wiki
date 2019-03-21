@@ -34,7 +34,7 @@ To create a new harvest job, run this final command:
 ### Harvest stop
 There are 2 pieces to stopping a harvest: the DB and the Redis server. The process
 #### Clear Redis
-The following was used to simply remove all items from the queue. It may be more prudent to remove specific items in the future.
+There is a ckan harvest command to clear the redis queue: `ckan harvest purge_queues`, documented [here](https://github.com/GSA/ckanext-harvest/blob/8eaf4e1021019d01b34e8ce58aed327a24f59c96/ckanext/harvest/queue.py#L79). The following was used to simply remove all items from the queue using the redis cli. It may be more prudent to remove specific items in the future. 
 ```
 redis-cli
 flushall
