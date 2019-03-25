@@ -42,6 +42,8 @@ This includes dashboard and crm apps.
 
 If you upgrade simplesaml, you may have to submit an updated SP metadata file to MAX.gov. We've had to do this in the past when upgrading from 1.14.x to 1.16.x.
 
+Configuration is in code in datagov-deploy, but you can log into the [SimpleSAML admin](https://crm-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/index.php) to review.
+
 Once configured and the application is running, you can fetch the SP metadata directly from the application.
 
     $ curl 'https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/module.php/saml/sp/metadata.php/max?output=xhtml' > sp.xml
