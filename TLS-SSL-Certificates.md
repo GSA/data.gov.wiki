@@ -23,7 +23,7 @@ Each environment will need a site certificate and a host certificate. Wildcard c
 There should be a text file next to `gen-csr.sh` for production and staging.
 
     $ cd ansible
-    $ bin/gen-csr.sh data.gov < production-sans.txt
+    $ bin/gen-csr.sh data.gov < bin/production-sans.txt
 
 `ansible/gen-csr-out/data.gov.csr` will be attached to the Service Now request. Save the key file for later, it will be installed to the load balancers and CDNs once the certificate is provisioned by GSA.
 
