@@ -26,7 +26,7 @@ The CKAN 2.8 will be the latest CKAN 2.8, currently [here](https://github.com/ck
 
 To accomplish this extension testing, we will create a base CKAN 2.8 dockerfile. Then we will create separate layers for each extension, so they can be tested in combination or separately easily.
 
-Status Staging | Status Dev | Name | CKAN Compatibility | Upstream | Testing | Notes
+Staging | Dev | Name | CKAN Comp | Upstream | Testing | Notes
 -------- | ------ | ---- | ------------------ | -------- | ----- | --------
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-archiver | 2.1+ | https://github.com/ckan/ckanext-archiver | https://github.com/ckan/ckanext-archiver#testing | 
 <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-failing-red.svg" />  | ckanext-datagovtheme | any | N/A | None | 
