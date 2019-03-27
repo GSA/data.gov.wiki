@@ -43,6 +43,16 @@ These alerts come from our CloudFront AWS account (this is separate from BSP or 
 _Note: as of March 2019, the GSA DNS system is having intermittent timeouts that result in 5xx alarm from CloudFront. You can correlate this against Uptrends alerts, which would appear as a DNS Lookup Error._
 
 
+### Status Check Alarm: "DATAGOV-Production-DatagovSolr1StatusCheckAlarm"
+
+These notifications signal that one of the solr hosts is not responding properly. Identify which host it is and reboot the host. Usually there is a New Relic "Host unavailable" alert that goes with it.
+
+
+#### Resolution
+
+- [ ] Identify the solr host and reboot
+  `ansible-playbook actions/reboot.yml --limit $solr_host`
+
 ### "Reboot required" email notification from unattended-upgrades
 
 unattended-upgrades is an apt package that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade.
