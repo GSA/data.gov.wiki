@@ -26,21 +26,21 @@ The CKAN 2.8 will be the latest CKAN 2.8, currently [here](https://github.com/ck
 
 To accomplish this extension testing, we will create a base CKAN 2.8 dockerfile. Then we will create separate layers for each extension, so they can be tested in combination or separately easily.
 
-Status | Name | CKAN Compatibility | Upstream | Notes
--------- | ---- | ------------------ | -------- | -----
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-archiver | 2.1+ | https://github.com/ckan/ckanext-archiver |
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-datagovtheme | any | N/A |
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-datajson ||https://github.com/okfn/ckanext-datajson, or https://github.com/ViderumGlobal/ckanext-datajson|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-extlink ||N/A|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-geodatagov ||N/A|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-googleanalyticsbasic ||N/A|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-harvest | 2.x | https://github.com/ckan/ckanext-harvest | Has some branches which may contain fixes.
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-saml2 ||https://github.com/okfn/ckanext-saml2| The fork (maybe upstream) has a dependency on repoze.who==1.0.18 which conflicts with ckan (repoze.who==2.0)
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-qa ||https://github.com/ckan/ckanext-qa|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-report ||https://github.com/datagovuk/ckanext-report|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-spatial ||https://github.com/ckan/ckanext-spatial|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-ga-report ||https://github.com/datagovuk/ckanext-ga-report|
-<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | PyZ3950 ||N/A|
+Status Staging | Status Dev | Name | CKAN Compatibility | Upstream | Testing | Notes
+-------- | ------ | ---- | ------------------ | -------- | ----- | --------
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" /> | ckanext-archiver | 2.1+ | https://github.com/ckan/ckanext-archiver | https://github.com/ckan/ckanext-archiver#testing | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-failing-red.svg" />  | ckanext-datagovtheme | any | N/A | None | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-building-green.svg" />  | ckanext-datajson ||https://github.com/okfn/ckanext-datajson, or https://github.com/ViderumGlobal/ckanext-datajson| https://github.com/ViderumGlobal/ckanext-datajson/tree/datagov/ckanext/datajson/tests (exists, but no documentation) | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-building-green.svg" />  | ckanext-extlink ||N/A| None | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-failing-red.svg" />  | ckanext-geodatagov ||N/A| https://github.com/GSA/ckanext-geodatagov/tree/master/tests (**very** incomplete coverage, possibly sample only?) | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />  | ckanext-googleanalyticsbasic ||N/A| None | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-building-green.svg" />  | ckanext-harvest | 2.x | https://github.com/ckan/ckanext-harvest | https://github.com/ckan/ckanext-harvest#tests | Has some branches which may contain fixes.
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />  | ckanext-saml2 ||https://github.com/okfn/ckanext-saml2| None | The fork (maybe upstream) has a dependency on repoze.who==1.0.18 which conflicts with ckan (repoze.who==2.0)
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />  | ckanext-qa ||https://github.com/ckan/ckanext-qa| https://github.com/ckan/ckanext-qa#tests | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-building-green.svg" />  | ckanext-report ||https://github.com/datagovuk/ckanext-report| None | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-building-green.svg" />  | ckanext-spatial ||https://github.com/ckan/ckanext-spatial| https://github.com/ckan/ckanext-spatial/tree/master/ckanext/spatial/tests (No documentation, seems robust) | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />  | ckanext-ga-report ||https://github.com/datagovuk/ckanext-ga-report| https://github.com/datagovuk/ckanext-ga-report/tree/master/ckanext/ga_report/tests (No documentation, limited scope) | 
+<img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />| <img src="https://img.shields.io/badge/status-unknown-lightgrey.svg" />  | PyZ3950 ||N/A| https://github.com/GSA/PyZ3950/tree/master/test (No documentation, very limited in scope) | 
 
 The new version will also implement the newer/necessary upgrades to SOLR and PostgreSQL per latest CKAN install best practices.
 ### Level of effort 
