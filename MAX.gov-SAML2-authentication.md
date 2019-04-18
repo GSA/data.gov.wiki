@@ -14,17 +14,13 @@ When the SP needs to authenticate a user (subject), it makes an AuthnRequest to 
 
 We provide metadata for our applications on this [MAX.gov community page](https://community.max.gov/pages/viewpage.action?pageId=1109066197). The metadata files are provided as attachments on the community page.
 
-When updating a metadata attachment, please provide it as a new version to the existing metadata file. In the past, we've grouped hosts together per environment in a single file. When providing new/updated metadata, please separate it out into its own file, one per host.
+When updating a metadata attachment, please provide it as a new version to the existing metadata file. MAX has asked us to group applications together per environment as a single consolidated file.
 
 Instance    | Application | Host | Metadata attachment
 ----------- | ----------- | ---- | -------------------
-production  | wordpress   | [www.data.gov](https://www.data.gov/) | [production.wordpress.xml](https://community.max.gov/download/attachments/1109066197/production.wordpress.xml?api=v2)
 production  | *           | *    | [production.consolidated.xml](https://community.max.gov/download/attachments/1109066197/production.consolidated.xml?api=v2)
-staging     | crm         | [crm-datagov.dev-ocsit.bsp.gsa.gov](https://crm-datagov.dev-ocsit.bsp.gsa.gov/) | [staging.crm.xml](https://community.max.gov/download/attachments/1109066197/staging.crm.xml?api=v2)
-staging     | dashboard   | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/) | [staging.dashboard.xml](https://community.max.gov/download/attachments/1109066197/staging.dashboard.xml?api=v2)
 staging     | *           | *    | [staging.consolidated.xml](https://community.max.gov/download/attachments/1109066197/staging.consolidated.xml?api=v2)
-local       | wordpress   | [datagov.localserver](http://datagov.localserver/) | [local.wordpress.xml](https://community.max.gov/download/attachments/1109066197/local.wordpress.xml?api=v2)
-local       | catalog     | [localhost:8080](http://localhost:8080) | [local.catalog.xml](https://community.max.gov/download/attachments/1109066197/local.catalog.xml?api=v2)
+
 
 ## CKAN applications
 
