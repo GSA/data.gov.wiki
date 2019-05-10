@@ -7,7 +7,8 @@ Document our onboarding process so folks can get up to speed and on the same pag
 
 ## Reading list
 
-- [ ] [CONTRIBUTING](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md)
+- [ ] [CONTRIBUTING](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md) describes our team practices.
+- [ ] [How to get your Open Data on Data.gov](https://digital.gov/resources/how-to-get-your-open-data-on-data-gov/) explains not only how agencies get their data on Data.gov, but also how Data.gov fits into the Open Data ecosystem. There's also a lot of information about Geoplatform.gov, the Federal Geospatial Data Committee, and different metadata formats.
 
 
 ## Accounts
