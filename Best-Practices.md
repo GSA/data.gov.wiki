@@ -1,3 +1,5 @@
+_Note: this content is outdated and needs a review._
+
 ## Introduction
 Modified from https://github.com/openshift/openshift-ansible/blob/master/docs/best_practices_guide.adoc
 
