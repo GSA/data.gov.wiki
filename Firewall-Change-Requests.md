@@ -7,6 +7,9 @@ Refer to our [firewall rules request form](https://docs.google.com/spreadsheets/
 ## Firewall Change Request (FCR) Form
 The FCR has approval workflows built in, which include a `supervisor` as well as `ISSO` contact that will need to approve the ticket.
 
+In the "additional comments" section, add a note that these are Trend Micro rules which requires some special handling on the SecOps side.
+
+
 ## Understanding Firewall Tiers
 As for APP --> APP and WEB --> APP, that's terminology used to represent the tiers.  Usually (there are rare exceptions) that there are 3 tiers, which are WEB, APP, and DB.  They flow of access is usually (again there are rare exceptions) from WEB --> APP --> DB as well as laterally from WEB --> WEB, APP--> APP, and DB --> DB.  So, essentially, WEB can make a connection to WEB or APP, APP can make a connection to APP or DB, and DB can only make a connection to DB.  WEB typically doesn't talk directly to DB (has to go to APP first) and traffic can't flow backward (i.e. APP cannot make a connection to WEB nor can DB make a connection to APP or WEB).
 
