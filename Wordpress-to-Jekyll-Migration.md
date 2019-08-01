@@ -4,7 +4,7 @@ The Data.gov team conducted a limited evaluation of a possible migration from Wo
 
 The work needed, however, is not trivial, conducting a word count estimate based on the total file size(s) of the exported content was estimated to be near a million for just the published content on the site (_drafts around the same). This likely does not accurately reflect how much content should be curated as much of the content are copies of twitter posts retweeted at one point for @usdatagov (and are better archived there). The News sections are also filled with reposts of content from past new articles that may only need to be linked to directly. 
 
-**In all, a rough estimate of workload to migration/update/triage what content to carry over would be ~1 month for a content specialist (1 FTE) or 2-3 months if parttime (0.5 FTE). The work done to inform this estimate did not take this experiment past curating and organizing content, actual site layouts/pages were not created and no updates were performed.** 
+**In all, a rough estimate of workload to migrate/update/triage what content to carry over would be ~1 month for a content specialist (1 FTE) or 2-3 months if parttime (0.5 FTE). The work done to inform this estimate did not take this experiment past curating and organizing content, actual site layouts/pages were not created and no updates were performed.** 
 
 ## Current Structure 
 of Wordpress instance running https://data.gov
