@@ -32,13 +32,13 @@ For catalog and inventory, SAML2 authentication is provided by [ckanext-saml2](h
 
 ## SimpleSAML PHP applications
 
-This includes dashboard and crm apps.
+This includes wordpress, dashboard, and crm apps.
 
 [simplesamlphp.org](https://simplesamlphp.org/docs/stable/simplesamlphp-install) describes how to install and configure simplesaml.
 
 If you upgrade simplesaml, you may have to submit an updated SP metadata file to MAX.gov. We've had to do this in the past when upgrading from 1.14.x to 1.16.x.
 
-Configuration is in code in datagov-deploy, but you can log into the [SimpleSAML admin](https://crm-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/index.php) to review.
+Configuration is in code in datagov-deploy, but you can log into the [SimpleSAML admin](https://crm-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/index.php) to review. The admin login is disabled by default via [nginx](https://github.com/GSA/datagov-deploy/blob/e7a74f7fc1a137988d3a69553ae89bd45c5167ff/ansible/roles/software/crm/crm-sudo-2-init/templates/crm.nginx.conf#L85-L89), so you must first comment out a few lines to enable it. The password will be in the ansible vault, or the saml config file on the application hosts.
 
 Once configured and the application is running, you can fetch the SP metadata directly from the application.
 
