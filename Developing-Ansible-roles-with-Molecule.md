@@ -3,7 +3,7 @@ docs](https://molecule.readthedocs.io/en/latest/index.html).
 
 As you write your playbook, you can apply it in order to test it locally.
 
-    $ molelecule converge
+    $ molecule converge
 
 You can pass arguments to ansible-playbook in order to pickup at a specific
 step.
