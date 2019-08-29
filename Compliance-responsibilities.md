@@ -5,6 +5,15 @@ As part of Data.gov's Authority to Operate (ATO), there are a number of responsi
 
 Review the system and application logs for the Data.gov platform and look for any evidence of "suspicious activity identified within the user activity log".
 
+From the jumpbox:
+
+```
+$ dsh -g catalog-web -g inventory-web -M sudo cat /var/log/apache2/ckan.error.log
+$ dsh -g dashboard-web -g crm-web -g wordpress-web -M sudo cat /var/log/nginx/error.log
+$ dsh -g all -M sudo cat /var/log/auth.log
+$ dsh -g all -M sudo cat /var/log/audit/audit.log
+```
+
 
 ## CP-9 Backup testing (annually)
 
