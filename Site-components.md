@@ -56,7 +56,7 @@ Inventory consumes these services:
 Instance | Url
 -------- | ---
 Production | [catalog.data.gov](https://catalog.data.gov/dataset)
-Staging  | [Instance | Url
+Staging  | [
 -------- | ---
 Production | [catalog.data.gov](https://catalog.data.gov/dataset)
 Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://Instance | Url
