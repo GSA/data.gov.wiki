@@ -55,13 +55,8 @@ Inventory consumes these services:
 
 Instance | Url
 -------- | ---
-Production | [catalog.data.gov](https://catalog.data.gov/dataset)
-Staging  | [
--------- | ---
-Production | [catalog.data.gov](https://catalog.data.gov/dataset)
-Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://Instance | Url
--------- | ---
-Production | [catalog.data.gov](https://catalog.data.gov/dataset)
-Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset))v](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset)
+Production | [labs.data.gov/dashboard](https://labs.data.gov/dashboard)
+Staging  | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov)
+
 
 ## Static sites (Jekyll)
