@@ -50,5 +50,18 @@ Inventory consumes these services:
 
 
 ## CRM
+
 ## Dashboard
+
+Instance | Url
+-------- | ---
+Production | [catalog.data.gov](https://catalog.data.gov/dataset)
+Staging  | [Instance | Url
+-------- | ---
+Production | [catalog.data.gov](https://catalog.data.gov/dataset)
+Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://Instance | Url
+-------- | ---
+Production | [catalog.data.gov](https://catalog.data.gov/dataset)
+Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset))v](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset)
+
 ## Static sites (Jekyll)
