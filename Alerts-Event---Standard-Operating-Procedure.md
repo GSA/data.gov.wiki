@@ -31,7 +31,7 @@ Note: If at all possible, there should be two sets of eyes to review the code on
 
 This section covers procedures for common alerts and events.
 
-### Generic "catalog.gsa.gov" is down error
+### Generic "catalog.gsa.gov" is down error from Uptrends
 
 #### Resolution
 
@@ -39,10 +39,10 @@ Likely a SOLR issue, resolved 90% of the time with:
 
 ```
 ssh to jump
-cd /datagov-deploy/ansible
+cd datagov-deploy/ansible
 pipenv shell
-ansible solr -m shell -a "service solr restart"
-ansible catalog-web -m shell -a "service apache2 restart"
+ansible solr -m shell -a "service solr restart" -f 1
+ansible catalog-web -m shell -a "service apache2 restart" -f 1
 ```
 
 
