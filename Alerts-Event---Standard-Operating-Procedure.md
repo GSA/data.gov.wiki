@@ -35,7 +35,10 @@ This section covers procedures for common alerts and events.
 
 #### Resolution
 
-Likely a SOLR issue, resolved 90% of the time with:
+- [ ] Investigate CKAN error logs on catalog-web hosts
+  `dsh -g catalog-web -c -M sudo tail -f /var/log/apache2/ckan.error.log`
+
+If it appears to be a solr issue, restart the solr service.
 
 ```
 ssh to jump
@@ -52,7 +55,8 @@ These alerts come from our CloudFront AWS account (this is separate from BSP or 
 
 #### Resolution
 
-- [ ] Investigate CKAN error logs on catalog-web hosts `/var/log/apache2/ckan.error.log`
+- [ ] Investigate CKAN error logs on catalog-web hosts
+  `dsh -g catalog-web -c -M sudo tail -f /var/log/apache2/ckan.error.log`
 
 _Note: as of March 2019, the GSA DNS system is having intermittent timeouts that result in 5xx alarm from CloudFront. You can correlate this against Uptrends alerts, which would appear as a DNS Lookup Error._
 
