@@ -78,6 +78,8 @@ _Note: jumpboxes are not included in the reboot playbook and should be rebooted 
 - [ ] `sudo reboot`
 - [ ] wait for jumpbox to restart and ensure connectivity.
 
+If any host does not come back up, [[open a ticket with BSP|BSP-requests]].
+
 
 ### Broken links detected email notification
 
