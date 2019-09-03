@@ -94,3 +94,17 @@ _TODO_
 These emails have different subject lines e.g "ALARM: "DATAGOV-Production-CatalogPostgresRDSDBInstanceReplica2CPUAlarm..." in US East (N. Virginia)".
 
 The alarms are configured in the BSP environment and therefore need to be edited by creating BSP tickets. The resolution is specific to the alarm.
+
+
+### Troubleshooting Nessus scans
+
+SecOps performs regular scans on our hosts. Occasionally, there is an issue with the nessus agent and the ISSO might contact us regarding specific IPs that could not be authenticated.
+
+- [ ] Lookup the host IP address in our [System Inventory](https://docs.google.com/spreadsheets/d/1ZYahWuDasufr8VXCHJSlrXHB6-UYk7g2agU87MMKnCk/edit#gid=1724757408) to confirm it is still a valid host
+- [ ] Connect to the host and run `sudo /opt/nessus_agent/sbin/nessuscli agent status`
+
+You should see that it is linked to a Helix endpoint and no errors.
+
+If you need to re-link the nessus agent, run common playbook.
+
+- [ ] `ansible-playbook common.yml --tags nessus --limit $host`
