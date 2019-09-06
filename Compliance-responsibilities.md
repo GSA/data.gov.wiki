@@ -8,10 +8,10 @@ Review the system and application logs for the Data.gov platform and look for an
 From the jumpbox:
 
 ```
-$ dsh -g catalog-web -g inventory-web -M sudo cat /var/log/apache2/ckan.error.log
-$ dsh -g dashboard-web -g crm-web -g wordpress-web -M sudo cat /var/log/nginx/error.log
-$ dsh -g all -M sudo cat /var/log/auth.log
-$ dsh -g all -M sudo cat /var/log/audit/audit.log
+$ dsh -g all -M sudo cat /var/log/auth.log | less
+$ dsh -g all -M sudo cat /var/log/audit/audit.log | less
+$ dsh -g dashboard-web -g crm-web -g wordpress-web -M sudo cat /var/log/nginx/error.log | less
+$ dsh -g catalog-web -g inventory-web -M sudo cat /var/log/apache2/ckan.error.log | less
 ```
 
 
