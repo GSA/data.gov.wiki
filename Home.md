@@ -5,7 +5,7 @@ Use the navigation on the left to find resources. We've highlighted a few resour
 
 ## DevSecOps procedures
 
-- [[Alerts-Event---Standard-Operating-Procedure]]
+- [[Runbook]]
 - [[BSP-requests]]
 - [[Firewall-Change-Requests]]
 
