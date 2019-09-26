@@ -27,9 +27,16 @@ Note: If at all possible, there should be two sets of eyes to review the code on
   - prioritize and resolve github issues
 
 
-## Runbook
+## Alerts
 
 This section covers procedures for common alerts and events.
+
+We designate two types of alerts, "Critical" and "Warning".
+
+Critical alerts are the kind of stuff that you should drop what you're doing to address because it means that an outage is happening or an action is required to prevent an outage. Critical alerts should go to #datagov-alerts as well as email.
+
+Warnings are things that indicate a problem, but they can wait until Monday morning to be addressed. We usually send warnings as email notifications to datagovhelp@.
+
 
 ### Generic "catalog.gsa.gov" is down error from Uptrends
 
