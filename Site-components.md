@@ -23,9 +23,6 @@ Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-o
 
 ### Subcomponents
 - ckan
-- pycsw
-
-[PyCSW](https://github.com/GSA/pycsw) provides the [Catalog Service for Web](https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web) (CSW) API for accessing geospatial metadata contained in the CKAN Catalog. A nightly job imports all datasets from CKAN.
 
 
 ### Services
@@ -35,6 +32,27 @@ Catalog consumes these services:
 - rds
 - redis
 - solr
+
+
+## CSW (PyCSW)
+
+CSW or [PyCSW](https://github.com/GSA/pycsw) provides the [Catalog Service for Web](https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web) (CSW) API for accessing geospatial metadata contained in the CKAN Catalog. A nightly job imports all datasets from CKAN. Historically, it has been treated as a component of Catalog, but it should function as its own application with a dependency on Catalog.
+
+CSW comes in two flavors, csw-all (`/csw-all`) and csw-collection (`/csw`). csw-all exposes all 3+ million datasets while csw-collection only exposes the top-level [[Collections]].
+
+Instance | Url
+-------- | ---
+Production | [catalog.data.gov/csw](https://catalog.data.gov/csw)
+Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/csw)
+
+
+### Subcomponents
+- ckan
+
+### Services
+- Catalog
+- apache2
+- rds
 
 
 ## Inventory
