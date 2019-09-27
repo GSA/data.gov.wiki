@@ -1,3 +1,10 @@
+This document describes common procedures for operation of Data.gov.
+
+- [[Keypair Rotation]]
+- [Escalation](#escalation)
+- [Alerts](#alerts)
+
+
 ## Escalation
 
 Whoever gets the alert would follow this process:
@@ -25,7 +32,6 @@ Note: If at all possible, there should be two sets of eyes to review the code on
 - Schedule retroactive meeting to review response (and update this document with lessons learned) and conduct root cause analysis.
   - write up additional github issue and submit PR if it was preventable via code
   - prioritize and resolve github issues
-
 
 ## Alerts
 
