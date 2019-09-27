@@ -13,7 +13,7 @@ Staging  | [wordpress-datagov.dev-ocsit.bsp.gsa.gov](https://wordpress-datagov.d
 
 ## Catalog
 
-CKAN app containing an index for many Federal, State, and Municipal datasets.
+CKAN app containing an index (or catalog) for many Federal, State, and Municipal datasets.
 
 Instance | Url
 -------- | ---
@@ -23,6 +23,9 @@ Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-o
 
 ### Subcomponents
 - ckan
+- pycsw
+
+[PyCSW](https://github.com/GSA/pycsw) provides the [Catalog Service for Web](https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web) (CSW) API for accessing geospatial metadata contained in the CKAN Catalog. A nightly job imports all datasets from CKAN.
 
 
 ### Services
