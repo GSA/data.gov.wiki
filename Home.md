@@ -6,16 +6,16 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 ## DevSecOps procedures
 
 - [[Runbook]]
-- [[BSP-requests]]
-- [[Firewall-Change-Requests]]
+- [[BSP requests]]
+- [[Firewall Change Requests]]
 
 
 ## CKAN harvesting
 
-- [[CKAN-commands]]
-- [[Stuck-Harvest-Fix]]
+- [[CKAN commands]]
+- [[Stuck Harvest Fix]]
 
 
 ## Ansible development
 
-- [[Developing-Ansible-roles-with-Molecule]]
+- [[Developing Ansible roles with Molecule]]
