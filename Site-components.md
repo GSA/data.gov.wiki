@@ -47,7 +47,7 @@ Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.d
 
 
 ### Subcomponents
-- ckan
+- pycsw
 
 ### Services
 - Catalog
