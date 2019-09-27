@@ -52,6 +52,8 @@ Open a Service Now ticket for [GSA SSL certificate](https://gsa.service-now.com/
 
 For production site certificates, you want to request an **external** certificate. For all other certificates, you want to request an **internal** certificate.
 
+You will be filling in a lot of redundant information that is included in the CSR.
+
 Attach the CSR to the ticket.
 
 
