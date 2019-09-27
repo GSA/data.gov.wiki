@@ -1,6 +1,7 @@
 This document describes common procedures for operation of Data.gov.
 
 - [[Keypair Rotation]]
+- [[TLS SSL Certificates]]
 - [Escalation](#escalation)
 - [Alerts](#alerts)
 
