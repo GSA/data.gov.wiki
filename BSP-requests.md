@@ -1,4 +1,9 @@
 Requests to BSP are made through [Service Now](https://gsa.service-now.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) under a "Generic Request".
 
-Please include a comment so it is routed to the correct team:
+Specify the Supervisor as another Data.gov team member.
+
+Please include a comment so it is routed to the correct team. For most requests:
 > Please route to BSP.Infrastructure
+
+For NetScaler changes:
+> Please route to BSP CaaS and SAM Platform Support
