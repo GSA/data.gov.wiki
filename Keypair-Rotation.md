@@ -1,49 +1,22 @@
-Key Rotation
-=============
+This document describes what secret credentials we maintain and how to rotate them.
 
-# Introduction
+- [Ansible Vault key](#ansible-vault)
+- [SSH root keys](#ssh-root-keys)
 
-Secret server keys must be rotated regularly. Because of how some keys are used,
-it is not practical or possible to perform bulk data updates when
-a key is rotated. Instead, the updates must be performed one-at-a-time,
-at user sign in time. To support this, we keep a queue of old keys, and if necessary,
-rewrite data using the most current key at user sign in.
+## Ansible Vault
 
-Our convention for naming the old key queues is to append the configuration name
-with `_queue`. Example: `hmac_fingerprinter_key_queue`. The value
-should be a JSON-encoded list of keys, most recent first.
+_TODO maintain one key per environment, with playbook level vault encrypted with all keys._
 
-# Scenarios
 
-We delineate different categories of key rotation scenarios.
+## SSH root keys
 
-## Affects current session only
+The [root ssh keys](https://drive.google.com/drive/folders/10-hk-IqA0jQAW6727pKmW46EF-nHiNLr) allow access to the `ubuntu` user. These keys are only used for the initial provision of the jumpbox. After that, operators use their personal keys to access all hosts.
 
-An example is asymmetric public/private x509 keys used between the IdP and service
-providers. If we don't care about breaking existing user sessions, we can simply
-rotate the keys in place and restart the application.
+1. Generate a new SSH key. When prompted, set a 16+ character password. For the comment, use the key name (datagov-environment-vX).
 
-Applicable keys under this scenario:
+       $ ssh-keygen -f ~/.ssh/datagov-environment-vX
 
-* PKI
-* `saml_passphrase`
-* `session_encryption_key`
-
-## Affects long-term storage
-
-An example is `email_encryption_key`. This key can be changed, and the old key added
-to the `email_encryption_key_queue`. The next time the user signs in,
-the `User.encrypted_email` column will be automatically updated after successful
-authentication.
-
-Applicable keys under this scenario:
-
-* `email_encryption_key`
-* `hmac_fingerprinter_key`
-
-## Affects local key encryption
-
-When using a HSM like AWS KMS, key rotation is handled by the service so there is nothing
-to do. However in local development or when `use_kms?` feature is off,
-the `password_pepper` is used to encrypt PII keys. Changing `password_pepper` will invalidate
-any existing encrypted PII and render it non-decryptable.
+1. Upload the private and public keys to the shared [Drive](https://drive.google.com/drive/folders/10-hk-IqA0jQAW6727pKmW46EF-nHiNLr). Share the password with teammates over a secure channel.
+1. For BSP environments (production and staging), create a [[Service Now | BSP requests]] ticket to update the 
+   SSH key in the CloudFormation templates. Attach the public key to the ticket. BSP does not need the private key.
+1. For AWS Sandbox environments, import the key in the AWS Console. Update the keypair name in [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live).
