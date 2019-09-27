@@ -2,4 +2,3 @@
 - [[Runbook]]
 - [[Compliance responsibilities]]
 - [[Onboarding Offboarding]]
-- [[Best Practices]]
