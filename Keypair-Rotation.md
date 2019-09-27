@@ -2,6 +2,7 @@ This document describes what secret credentials we maintain and how to rotate th
 
 - [Ansible Vault key](#ansible-vault)
 - [SSH root keys](#ssh-root-keys)
+- [[TLS SSL Certificates]]
 
 ## Ansible Vault
 
