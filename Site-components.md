@@ -62,4 +62,12 @@ Production | [labs.data.gov/dashboard](https://labs.data.gov/dashboard)
 Staging  | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov)
 
 
-## Static sites (Jekyll)
+## Static sites
+
+These static sites are hosted on [Federalist](https://federalist.18f.gov).
+
+- federation.data.gov ([staging](https://federation-staging.data.gov/))
+- resources.data.gov ([staging](https://resources-staging.data.gov/))
+- sdg.data.gov ([staging](https://sdg-staging.data.gov/))
+- strategy.data.gov ([staging](https://strategy-staging.data.gov/))
+
