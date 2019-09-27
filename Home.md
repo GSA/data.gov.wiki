@@ -1,6 +1,6 @@
 Welcome to the Data.gov wiki!
 
-Use the navigation on the left to find resources. We've highlighted a few resources below.
+Use the navigation on the right to find resources. We've highlighted a few resources below.
 
 
 ## DevSecOps procedures
