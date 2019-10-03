@@ -7,16 +7,16 @@ This document describes common procedures for operation of Data.gov.
 
 
 ## Escalation
+_TODO is this different than the [Incident Response guide](https://docs.google.com/document/d/1NMs4I4eHyZsgArjjhaO4MHRzL3Mn4kK3rPAr4XMfyJ0/edit#heading=h.ko7cfiboeyti)?_
 
-Whoever gets the alert would follow this process:
+Whoever gets the alert would follow this process. You are now the Incident Commander.
 
 - Alert received (via slack/email/twitter)
-- Drop an @here note on slack w/ alert content and context #datagov-devsecops channel: &quot;Looking into this&quot;
-- Hit the &quot;Acknowledge&quot; button on the New Relic incident page
-- Open Issue in [Data.gov datagov-deploy](https://github.com/gsa/datagov-deploy/issues/new) with link to alert
-- Others acknowledge/verify and offer support
-  - Include as additional information in github issue
-- Assign person(s) most capable to solve issue with @user
+- "Acknowledge" the alert if available e.g. New Relic
+- Drop an @here note on slack w/ alert content and context #datagov-devsecops channel: &quot;Looking into this&quot;. Use the Slack thread to communicate updates within the team.
+- Request a pair for assistance. Others acknowledge, verify, and offer support in Slack thread.
+- Open an Issue in [Data.gov Incident Response](https://github.com/gsa/datagov-incident-response/issues/new/choose) with link to alert. This is to document the Incident.
+- Assign and delegate tasks to person(s) most capable to solve issue with @user
   - If **site is down** email Data.gov PMO (datagov@gsa.gov; john.jediny@gsa.gov, hyon.kim@gsa.gov) and all support team members:
       - If there is no response from team members via slack/email within 15 minutes, call/text cell phones.
       - Team member phone numbers can be found in their slack profiles and in the [TTS Team Contact Sheet](https://docs.google.com/spreadsheets/d/1QqqS_-V44MHyVqRIyHj6Eojg1Oz5EC3fS3j1e3mDrkg/edit#gid=3).
