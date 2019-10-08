@@ -40,6 +40,7 @@ Team members are required to read these. In some cases they describe essential p
 - [Bug Bounty](https://github.com/18F/bug-bounty/blob/master/project-instructions.md) instructions describe how to administer the bug bounty program.
 - [ckan-dev](https://lists.okfn.org/mailman/listinfo/ckan-dev) mailing list for discussing development of CKAN.
 - [ckan gitter](https://gitter.im/ckan/chat) Gitter chat room for real-time discussion of CKAN development.
+- [FAS Cloud Services documentation](https://sites.google.com/a/gsa.gov/gsafcs/) contains information from our infrastructure provider.
 
 ## Checklists
 
