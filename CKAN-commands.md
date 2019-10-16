@@ -20,6 +20,8 @@ The harvest run command runs every few minutes to manage pending and in-progress
 - Clean up jobs that have completed or errored
 - Email job results to points of contact
 
+Run the job through supervisor.
+
     $ sudo supervisorctl start harvest-run
 
 The job is logged to `/var/log/ckan/harvest-run.log`.
