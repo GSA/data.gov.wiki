@@ -1,5 +1,4 @@
 ## CKAN/catalog-app commands
-**This commands are run from *within* the catalog-app container using either `docker exec it` or `docker-compose run` as described above**
 
 `ckan --plugin=ckanext-harvest harvester run`
 >Start any pending harvesting jobs
@@ -45,3 +44,10 @@
 
 `ckan --plugin=ckanext-geodatagov geodatagov export-csv`
 >This keeps records of all datasets that are tagged with Topic and Topic Categories, and generates /csv/topic_datasets.csv
+
+
+## System administrator accounts
+
+To create a system administrator account for CKAN, the user must first exist in the database by first logging into CKAN (through MAX.gov).
+
+    $ ckan sysadmin add <email-address>
