@@ -3,6 +3,7 @@ This document describes common procedures for operation of Data.gov.
 - [[Keypair Rotation]]
 - [[TLS SSL Certificates]]
 - [Escalation](#escalation)
+- [catalog.data.gov](#catalogdatagov)
 - [Alerts](#alerts)
 
 
@@ -33,6 +34,36 @@ Note: If at all possible, there should be two sets of eyes to review the code on
 - Schedule retroactive meeting to review response (and update this document with lessons learned) and conduct root cause analysis.
   - write up additional github issue and submit PR if it was preventable via code
   - prioritize and resolve github issues
+
+## catalog.data.gov
+
+This describes the service running at [catalog.data.gov](https://catalog.data.gov/).
+
+
+### Alert conditions
+
+Common alerts we see for catalog.data.gov.
+
+
+#### Rapid consumption of memory
+
+Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services (CKAN) consume more and more memory in a short amount of time until they eventually lock up and become unresponsive. This condition seems to affect multiple hosts at the same time.
+
+
+##### Resolution
+
+- [ ] From the jumpbox, reload apache2 using Ansible across the web hosts
+
+      $ ansible -m service -a 'name=apache2 state=reloaded' -f 1 catalog-web-v1
+
+- [ ] For any individual failed hosts, use `retry_ssh.sh` to repeatedly retry the apache2 restart on the host. Run this in a tmux session to prevent disconnects.
+
+      $ ./retry_ssh.sh $host sudo service apache2 restart
+
+- [ ] Because the OOM killer might have killed some services in order to recover, reboot hosts as necessary.
+
+      $ ansible-playbook actions/reboot.yml --limit catalog-web-v1 -e '{"force_reboot": true}'
+
 
 ## Alerts
 
