@@ -45,6 +45,23 @@ Critical alerts are the kind of stuff that you should drop what you're doing to 
 Warnings are things that indicate a problem, but they can wait until Monday morning to be addressed. We usually send warnings as email notifications to datagovhelp@.
 
 
+### New Relic Incident OPENED:'Host unavailable (production)'
+
+This is a generic alarm that is triggered when a host is not reporting to New Relic for 5 minutes. It can indicate all kinds of issues where the system is not responsive.
+
+
+#### Resolution
+
+- [ ] Check the host in [New Relic](https://infrastructure.newrelic.com/accounts/1601367/hosts/system) for obvious issues (high memory or CPU load).
+- [ ] SSH into the host, verify that newrelic-infra is running.
+
+      $ sudo service newrelic-infra status
+
+- [ ] See role-specific runbooks for more information.
+- [ ] Reboot the host if you still cannot resolve.
+- [ ] If you cannot SSH into the host, open a ticket with [[FCS | BSP-Requests]].
+
+
 ### Generic "catalog.gsa.gov" is down error from Uptrends
 
 #### Resolution
