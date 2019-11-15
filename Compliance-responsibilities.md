@@ -5,7 +5,7 @@ As part of Data.gov's Authority to Operate (ATO), there are a number of responsi
 
 ## Weekly
 
-### AU-? Log auditing
+### AU-6 Log auditing
 
 Review the system and application logs for the Data.gov platform and look for any evidence of "suspicious activity identified within the user activity log".
 
