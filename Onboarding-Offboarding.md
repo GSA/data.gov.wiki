@@ -22,7 +22,7 @@ Team members are required to read these. In some cases they describe essential p
 - The [Runbook](https://github.com/GSA/datagov-deploy/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
 - [Kanban board](https://app.zenhub.com/workspaces/datagov-devsecops-579a2532d1d6ea9c3fcf5cfa/board) used for planning and tracking work.
 - [Data.gov Team Drive](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA) is the main drive we use for sharing non-sensitive documents.
-- [CKAN Mutli-tenant Drive](https://drive.google.com/drive/folders/0ALb0g1S27SJPUk9PVA) used for the CKAN multi-tenant (ckan-cloud) project.
+- [CKAN Multi-tenant Drive](https://drive.google.com/drive/folders/0ALb0g1S27SJPUk9PVA) used for the CKAN multi-tenant (ckan-cloud) project.
 - [Data.gov DevSecOps Drive](https://drive.google.com/drive/folders/1Ac1dUmzTLTsDv8A8TSyLzrXo1a7hm4NF).
 - [System Security Plans](https://drive.google.com/drive/folders/1lKAkvdCcXDxxoLFkHS5rBmXVk-wiekUx) contains our official versions of past and present SSPs.
 - [Data.gov Account Management repository](https://github.com/GSA/datagov-account-management) used to track account requests for Data.gov components.
