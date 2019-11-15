@@ -20,3 +20,9 @@ Record that the review was performed in our [audit log](https://www.google.com/u
 
 ## CP-9 Backup testing (annually)
 
+
+## Incident Response Plan test (annually)
+
+Our ISSO usually initiates this exercise. This is a table-top exercise where we are given a scenario and run through our [Incident Response Plan](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit).
+
+The next test is scheduled for Tuesday, Nov 19, 2019.
