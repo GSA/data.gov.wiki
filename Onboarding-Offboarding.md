@@ -5,7 +5,7 @@ your teammates but here are some handy resources to get you started.
 We’ll create a GitHub issue to track your onboarding tasks which will get you
 access to all accounts and resources you’ll need for day to day work.
 
-## Reading List
+## Required reading List
 
 Team members are required to read these. In some cases they describe essential processes of Data.gov required by law.
 
