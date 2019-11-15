@@ -5,7 +5,7 @@ As part of Data.gov's Authority to Operate (ATO), there are a number of responsi
 
 ## Weekly
 
-### AU-? Log auditing (weekly)
+### AU-? Log auditing
 
 Review the system and application logs for the Data.gov platform and look for any evidence of "suspicious activity identified within the user activity log".
 
@@ -33,10 +33,10 @@ Review the list of Auditable events. Adjust the list based on system changes
 In addition to performing this annually, when changes are made to the SSP, the list of Audited Events should be updated if necessary.
 
 
-### CP-9 Backup testing (annually)
+### CP-9 Backup testing
 
 
-### Incident Response Plan test (annually)
+### Incident Response Plan test
 
 Our ISSO usually initiates this exercise. This is a table-top exercise where we are given a scenario and run through our [Incident Response Plan](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit).
 
