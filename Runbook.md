@@ -134,9 +134,9 @@ These notifications signal that one of the solr hosts is not responding properly
 - [ ] Identify the solr host and reboot
   `ansible-playbook actions/reboot.yml --limit $solr_host`
 
-### "Reboot required" email notification from unattended-upgrades/reboot-notifier
+### "Host needs a reboot" email notification from unattended-upgrades/reboot-notifier
 
-unattended-upgrades is an apt package that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade.
+unattended-upgrades is an apt package that installs the latest OS packages and security updates. Usually packages are updated and services are restarted without any additional action. If this notification is received, a reboot is required to complete the upgrade. reboot-notifier will also send out a notification if a reboot is required for some other reason.
 
 - [ ] `ansible-playbook actions/reboot.yml --limit $host`
 
