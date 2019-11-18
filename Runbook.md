@@ -150,7 +150,8 @@ If any host does not come back up, [[open a ticket with BSP|BSP-requests]].
 
 ### Broken links detected email notification
 
-_TODO_
+Broken links were detected on pages within WordPress. The WP content manager is responsible for following up on these notifications.
+
 
 ### AWS CloudWatch Alarm email notification
 
