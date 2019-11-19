@@ -8,6 +8,17 @@ As part of Data.gov's Authority to Operate (ATO), there are a number of addition
 Compliance responsibilities should mark the control that is being addressed and include any information on how to provide evidence that the control is being met e.g. how to generate a screenshots or a link to evidence we've used in the past.
 
 
+## O&M Triage rotation
+
+Instead of having the entire team watching notifications and risking some notifications slipping through the cracks, we have created an O&M Triage role. One person on the team is assigned the Triage role which rotates each week.
+
+The Triage person is responsible for watching notifications and triaging any required actions based on severity. If the issue is quick (under 2 hours), the Triage person may do the work immediately. Otherwise, the Triage person should record a GitHub issue in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy/issues). If the issue is urgent, the Triage person should ask for help in Slack and get the issue assigned immediately. Otherwise, the issue will be scheduled into a sprint just like any other work.
+
+The Triage role is not about _doing_ the work of O&M but making sure the work is _tracked_ and scheduled appropriately.
+
+The Triage person is expected to be dedicated, full-time, to the Triage role over the course of the week. If there are no notifications to respond to, the Triage person should look at tech debt stories that make it easier for themselves and others to perform the triage role. The Triage person may also pick up feature work as long as they have bandwidth to do so.
+
+
 ## Ad-hoc/daily
 
 ### Responding to technical support issues (ad-hoc email)
