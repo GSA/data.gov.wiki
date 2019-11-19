@@ -1,6 +1,11 @@
-As part of Data.gov's Authority to Operate (ATO), there are a number of responsibilities that we are responsible for. This page documents those responsibilities as well as processes in how to perform those responsibilities. Not only is it useful to have a single place where our processes are documented, but it also helps us provide evidence for self-assessments and audits.
+As part of day-to-day operation of Data.gov, there are many Operation and Maintenance (O&M) responsibilities. This pages documents the cadence of these tasks, as well as how to perform them. Where possible, we should make these tasks _notification driven_, meaning that the system generates a notification when an action is necessary, and instructions the operator on how to perform the action.
 
-Where possible, we are trying to move these to be notification driven, meaning that the system generates a notification when an action is necessary, and instructions on how to perform the action.
+
+## Compliance responsibilities
+
+As part of Data.gov's Authority to Operate (ATO), there are a number of additional responsibilities that we include in Operation & Maintenance. Not only is it useful to have a single place where our compliance processes are documented, but it also helps us document and provide evidence for self-assessments and audits.
+
+Compliance responsibilities should mark the control that is being addressed and include any information on how to provide evidence that the control is being met e.g. how to generate a screenshots or a link to evidence we've used in the past.
 
 
 ## Ad-hoc/daily
