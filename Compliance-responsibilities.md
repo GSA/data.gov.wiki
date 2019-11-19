@@ -6,6 +6,10 @@ Where possible, we are trying to move these to be notification driven, meaning t
 ## Ad-hoc/daily
 
 ### Responding to technical support issues (ad-hoc email)
+
+Inbound requests from the public are sent to datagov@. The customer support folks manage and respond to these requests. When a technical fix or response is needed it is escalated to datagovhelp@ where the Operations and Maintenance (O&M) point of contact should triage the request.
+
+
 ### Triaging system alerts (ad-hoc email)
 ### Host notifications (ad-hoc email)
 ### Reboot notifications (ad-hoc email)
