@@ -1,5 +1,5 @@
 - [[Home]]
 - [[Site components]]
 - [[Runbook]]
-- [[Compliance responsibilities]]
+- [[Operation & Maintenance Responsibilities]]
 - [[Onboarding Offboarding]]
