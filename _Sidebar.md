@@ -1,5 +1,5 @@
 - [[Home]]
 - [[Site components]]
 - [[Runbook]]
-- [[Operation &amp; Maintenance Responsibilities]]
+- [[Operation and Maintenance Responsibilities]]
 - [[Onboarding Offboarding]]
