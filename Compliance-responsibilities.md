@@ -1,6 +1,19 @@
 As part of Data.gov's Authority to Operate (ATO), there are a number of responsibilities that we are responsible for. This page documents those responsibilities as well as processes in how to perform those responsibilities. Not only is it useful to have a single place where our processes are documented, but it also helps us provide evidence for self-assessments and audits.
 
+Where possible, we are trying to move these to be notification driven, meaning that the system generates a notification when an action is necessary, and instructions on how to perform the action.
+
+
 ## Ad-hoc/daily
+
+### Responding to technical support issues (ad-hoc email)
+### Triaging system alerts (ad-hoc email)
+### Host notifications (ad-hoc email)
+### Reboot notifications (ad-hoc email)
+### WordPress broken links report (daily email report)
+### Harvest job report (daily email report)
+### Dedupe report (daily email report)
+### Bug bounty report (ad-hoc email)
+### Update notifications (slack #datagov-notifications)
 
 
 ## Weekly
@@ -21,8 +34,13 @@ $ dsh -g catalog-web-v1 -g inventory-web-v1 -M sudo shuf -n 100 /var/log/ckan/ck
 
 Record that the review was performed in our [audit log](https://docs.google.com/spreadsheets/d/1z6lqmyNxC7s5MiTt9f6vT41IS2DLLJl4HwEqXvvft40/edit). If there you find any suspicious activity, follow the [Incident Response Plan](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit).
 
+### Nessus host scan (report from ISSO)
+
 ## Monthly
 
+### System inventory check (report from ISSO)
+
+### NetSparker compliance scan (report from ISSO)
 
 ## Annually
 
@@ -35,9 +53,15 @@ In addition to performing this annually, when changes are made to the SSP, the l
 
 ### CP-9 Backup testing
 
+### Vulnerability pen test
+
+The test is initiated by the GSA Scan team and the ISSO. Data.gov is not notified of the specifics of the test. Once the test is complete, the report of any findings should be recorded as issues in [GSA/datagov-incident-response](https://github.com/GSA/datagov-incident-response) and prioritized against existing work based on the issue severity.
+
+The last pen test was performed in October 2019.
+
 
 ### Incident Response Plan test
 
 Our ISSO usually initiates this exercise. This is a table-top exercise where we are given a scenario and run through our [Incident Response Plan](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit).
 
-The next test is scheduled for Tuesday, Nov 19, 2019.
+The next test is scheduled for Friday, Nov 22, 2019.
