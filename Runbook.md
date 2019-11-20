@@ -2,10 +2,17 @@ This document describes common procedures for operation of Data.gov.
 
 - [[Keypair Rotation]]
 - [[TLS SSL Certificates]]
+- [BSP access](#bsp-access)
 - [catalog.data.gov](#catalogdatagov)
 - [inventory.data.gov](#inventorydatagov)
 - [Alerts](#alerts)
 
+
+## BSP access
+
+In order to access production and staging, you must connect to the jumpbox through the GSA VPN. If you have GSA Furnished Equipment (GFE), use [AnyConnect](https://handbook.18f.gov/anyconnect/). Otherwise, use [Horizon](https://handbook.18f.gov/vmware-horizon/).
+
+Horizon requires setting up an SSH client and converting your SSH key to PPK format.
 
 ## catalog.data.gov
 
