@@ -2,38 +2,10 @@ This document describes common procedures for operation of Data.gov.
 
 - [[Keypair Rotation]]
 - [[TLS SSL Certificates]]
-- [Escalation](#escalation)
 - [catalog.data.gov](#catalogdatagov)
+- [inventory.data.gov](#inventorydatagov)
 - [Alerts](#alerts)
 
-
-## Escalation
-_TODO is this different than the [Incident Response guide](https://docs.google.com/document/d/1NMs4I4eHyZsgArjjhaO4MHRzL3Mn4kK3rPAr4XMfyJ0/edit#heading=h.ko7cfiboeyti)?_
-
-Whoever gets the alert would follow this process. You are now the Incident Commander.
-
-- Alert received (via slack/email/twitter)
-- "Acknowledge" the alert if available e.g. New Relic
-- Drop an @here note on slack w/ alert content and context #datagov-devsecops channel: &quot;Looking into this&quot;. Use the Slack thread to communicate updates within the team.
-- Request a pair for assistance. Others acknowledge, verify, and offer support in Slack thread.
-- Open an Issue in [Data.gov Incident Response](https://github.com/gsa/datagov-incident-response/issues/new/choose) with link to alert. This is to document the Incident.
-- Assign and delegate tasks to person(s) most capable to solve issue with @user
-  - If **site is down** email Data.gov PMO (datagov@gsa.gov; john.jediny@gsa.gov, hyon.kim@gsa.gov) and all support team members:
-      - If there is no response from team members via slack/email within 15 minutes, call/text cell phones.
-      - Team member phone numbers can be found in their slack profiles and in the [TTS Team Contact Sheet](https://docs.google.com/spreadsheets/d/1QqqS_-V44MHyVqRIyHj6Eojg1Oz5EC3fS3j1e3mDrkg/edit#gid=3).
-- Get written confirmation as a comment that assigned member is handling the issue and they have needed support to resolve.
-  - If after hours or during weekend, the assigned person should be phoned to have this immediately brought to their attention if there is no response on the issue in 10 minutes. This step is not complete until there is written confirmation that work is underway.
-- All project team members are responsible for monitoring progress and providing updates/context to github issue with more information as it is received.
-
-Note: If at all possible, there should be two sets of eyes to review the code on any emergency changes pushed straight to production.
-
-**Once Resolved:**
-
-- Ensure that issue is fully up to date with all information learned about the problem
-
-- Schedule retroactive meeting to review response (and update this document with lessons learned) and conduct root cause analysis.
-  - write up additional github issue and submit PR if it was preventable via code
-  - prioritize and resolve github issues
 
 ## catalog.data.gov
 
@@ -84,6 +56,9 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
 - [ ] Because the OOM killer might have killed some services in order to recover, reboot hosts as necessary.
 
       $ ansible-playbook actions/reboot.yml --limit catalog-web-v1 -e '{"force_reboot": true}'
+
+
+## inventory.data.gov
 
 
 ## Alerts
