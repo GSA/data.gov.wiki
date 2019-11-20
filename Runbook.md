@@ -40,6 +40,22 @@ Note: If at all possible, there should be two sets of eyes to review the code on
 This describes the service running at [catalog.data.gov](https://catalog.data.gov/).
 
 
+### Harvest source stats
+
+[ckan-php-manager](https://github.com/GSA/ckan-php-manager) performs several tasks, including generating a [report on harvest sources](php cli/harvest_stats_csv.php). See README for full instructions. Columns include:
+
+- title
+- name
+- url
+- created
+- source_type
+- org title
+- org name
+- last_job_started
+- last_job_finished
+- total_datasets
+
+
 ### Alert conditions
 
 Common alerts we see for catalog.data.gov.
