@@ -42,7 +42,12 @@ This describes the service running at [catalog.data.gov](https://catalog.data.go
 
 ### Harvest source stats
 
-[ckan-php-manager](https://github.com/GSA/ckan-php-manager) performs several tasks, including generating a [report on harvest sources](php cli/harvest_stats_csv.php). See README for full instructions. Columns include:
+[ckan-php-manager](https://github.com/GSA/ckan-php-manager) performs several tasks, including generating a report on harvest sources. See README for full instructions.
+
+    $ php cli/harvest_stats_csv.php
+
+
+Columns include:
 
 - title
 - name
