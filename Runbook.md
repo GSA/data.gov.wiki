@@ -18,6 +18,19 @@ Horizon requires setting up an SSH client and converting your SSH key to PPK for
 
 This describes the service running at [catalog.data.gov](https://catalog.data.gov/).
 
+### Logs
+
+Use `dsh` to view the logs.
+
+Web instances:
+- /var/log/ckan/ckan.access.log
+- /var/log/ckan/ckan.error.log
+
+Worker (harvest) instances:
+- /var/log/fetch-consumer.log
+- /var/log/gather-consumer.log
+- /var/log/harvester_run.log
+
 
 ### Harvest source stats
 
