@@ -85,7 +85,7 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
 
 ### Database dump
 
-Occasionally we need data for development.
+Occasionally we need data for development. These commands are run from one of the wordpress-web hosts.
 
 First, get the database credentials from the application.
 
