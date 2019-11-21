@@ -5,6 +5,7 @@ This document describes common procedures for operation of Data.gov.
 - [BSP access](#bsp-access)
 - [catalog.data.gov](#catalogdatagov)
 - [inventory.data.gov](#inventorydatagov)
+- [www.data.gov](#wwwdatagov)
 - [Alerts](#alerts)
 
 
@@ -79,6 +80,20 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
 
 
 ## inventory.data.gov
+
+## www.data.gov
+
+### Database dump
+
+Occasionally we need data for development.
+
+First, get the database credentials from the application.
+
+    $ cat /var/www/datagov/current/.env
+
+Then, create a compressed archive.
+
+    $ mysqldump -h $DB_HOST -u $DB_USER -p<database-password> datagov | gzip > $(date +%Y-%m-%d)-staging-wordpress.sql.gz
 
 
 ## Alerts
