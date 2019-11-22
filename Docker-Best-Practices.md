@@ -20,3 +20,4 @@ Some examples:
 - vendored dependencies (e.g. python virutalenv)
 - media paths (user uploads directory)
 - static files (compiled CSS, JS, etc)
+- database dir
