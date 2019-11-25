@@ -34,7 +34,7 @@ Catalog consumes these services:
 - solr
 
 
-## CSW (PyCSW)
+## [[CSW]] (PyCSW)
 
 CSW or [PyCSW](https://github.com/GSA/pycsw) provides the [Catalog Service for Web](https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web) (CSW) API for accessing geospatial metadata contained in the CKAN Catalog. A nightly job imports all datasets from CKAN. Historically, it has been treated as a component of Catalog, but it should function as its own application with a dependency on Catalog.
 
