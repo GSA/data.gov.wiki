@@ -1,6 +1,31 @@
-The CSW (Catalog Service for Web) app is powered by [PyCSW](https://pycsw.org/docs/). The implementation is based on the [CSW standard](https://www.opengeospatial.org/standards/cat). It contains the same datasets in catalog, but in ISO formats (ISO 19115) which CKAN does not support very well.
+The CSW ([Catalog Service for Web](https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web)) app is powered by [PyCSW](https://pycsw.org/docs/). The implementation is based on the [CSW standard](https://www.opengeospatial.org/standards/cat) for geospatial metadata. It contains the same datasets in [[catalog.data.gov]] but in ISO formats (ISO 19115) which CKAN does not support very well.
 
-## Example queries
+A nightly job imports all datasets from CKAN. Historically, it has been treated as a component of Catalog, but it should function as its own application with a dependency on Catalog.
+
+CSW comes in two flavors, csw-all (`/csw-all`) and csw-collection (`/csw`). csw-all exposes all 3+ million datasets while csw-collection only exposes the top-level [[Collections]].
+
+## Environments
+
+Instance | Url
+-------- | ---
+Production | [catalog.data.gov/csw](https://catalog.data.gov/csw)
+Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/csw)
+sandbox | [catalog.ci.datagov.us/csw](https://catalog.ci.datagov.us/csw)
+
+
+## Dependencies
+Code:
+- pycsw
+
+Services:
+- [[catalog.data.gov]]
+- apache2
+- rds
+
+
+## Working with CSW
+
+### Example queries
 
 [Query dataset by Id](https://gist.github.com/adborden/a27f6eb9951aae71cad4b95bd6e13b89)
 
