@@ -55,7 +55,7 @@ CI | [catalog.ci.datagov.us/csw](https://catalog.ci.datagov.us/csw)
 - rds
 
 
-## Inventory
+## [[inventory.data.gov]]
 
 Used by federal agencies to manage metadata for their datasets. Inventory is used to generate the agency's data.json.
 
