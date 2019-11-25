@@ -11,7 +11,7 @@ Production | [www.data.gov](https://www.data.gov/)
 Staging  | [wordpress-datagov.dev-ocsit.bsp.gsa.gov](https://wordpress-datagov.dev-ocsit.bsp.gsa.gov/)
 CI | [wordpress.ci.datagov.us](http://wordpress.ci.datagov.us/)
 
-## Catalog
+## [[catalog.data.gov]]
 
 CKAN app containing an index (or catalog) for many Federal, State, and Municipal datasets.
 
