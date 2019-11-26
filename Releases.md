@@ -22,7 +22,7 @@ Announce the release in #datagov-devsecops and start a thread for discussion. Ke
 
 ### Release the individual applications
 
-Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release <sprint-ending-date>" e.g. Release 20191129. Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step.
+Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release \<sprint-ending-date\>" e.g. Release 20191129. Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step.
 
    - [GSA/catalog-app](https://github.com/GSA/catalog-app/compare/master...develop)
    - [GSA/inventory-app](https://github.com/GSA/inventory-app/compare/master...develop)
@@ -37,7 +37,7 @@ Release individual applications as applicable. If the diffs are empty, no releas
 
 ### Create the release PR
 
-Create the release branch for [GSA/datagov-deploy][https://github.com/GSA/datagov-deploy).
+Create the release branch for [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy).
 
        $ git fetch
        $ git checkout -b release/$(date +%Y%m%d) origin/develop
