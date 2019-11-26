@@ -12,8 +12,18 @@ The [18F Handbook](https://handbook.18f.gov/vmware-horizon/) describes how to re
 
 On the Horizon Desktop, download the [portable version](https://portableapps.com/apps/internet/putty_portable) of Putty and follow the instructions for installation.
 
-Copy your SSH key to the Horizon Desktop. Then use the Putty keygen tool to convert your SSH key to PPK format.
+Copy your private SSH key to the Horizon Desktop (this is the private key paired with the public key you added to [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy) Ansible vault). You can upload the key to Google Drive, then download it to the Horizon Dekstop. You may need to rename the file to give it an extension `.txt` if the download is blocked. _TODO: document how to share a local drive to Horizon Desktop so upload to Google Drive is not necessary._
 
-Configure Putty to connect to the [jumpbox](https://github.com/GSA/datagov-deploy#environments) using your converted SSH key and your username.
+Then use the Putty keygen tool (PUTTYGEN) to convert your SSH key to PPK format. From the menu, select "Conversions" -> "Import key". Select your the private SSH key. You will be prompted for your SSH passphrase.
 
-Save the configuration. You can repeat these steps for each BSP environment (production and staging).
+Click "Save private key" to save the converted PPK file.
+
+Configure Putty to connect to the [jumpbox](https://github.com/GSA/datagov-deploy#environments) using your converted SSH key and your username. First, enter the jumpbox host under Host Name.
+
+Under "Connection" -> "Data", enter your username under auto-login username. This is the same username you added to GSA/datagov-deploy.
+
+Under "Connection" -> "SSH" -> "Auth", browse for your private SSH key (in PPK format).
+
+Under "Session", enter a name for the session under "Saved Sessions", e.g. Data.gov staging. Then click Save.
+
+You can repeat these steps for each BSP environment (production and staging). Select a session, then click Load. Then click Open to launch the session. You will be prompted for your SSH key passphrase.
