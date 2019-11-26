@@ -4,6 +4,7 @@ This document describes common procedures for operation of Data.gov.
 - [[TLS SSL Certificates]]
 - [BSP access](#bsp-access)
 - [catalog.data.gov](#catalogdatagov)
+- [dashboard (labs.data.gov/dashboard)](#dashboard-labsdatagovdashboard)
 - [inventory.data.gov](#inventorydatagov)
 - [www.data.gov](#wwwdatagov)
 - [Alerts](#alerts)
@@ -79,10 +80,6 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
       $ ansible-playbook actions/reboot.yml --limit catalog-web-v1 -e '{"force_reboot": true}'
 
 ## dashboard (labs.data.gov/dashboard)
-
-### Database dump
-
-## www.data.gov
 
 ### Database dump
 
