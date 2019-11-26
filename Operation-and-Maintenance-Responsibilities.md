@@ -26,6 +26,11 @@ The Triage person is expected to be dedicated, full-time, to the Triage role ove
 Inbound requests from the public are sent to datagov@. The customer support folks manage and respond to these requests. When a technical fix or response is needed it is escalated to datagovhelp@ where the Operations and Maintenance (O&M) point of contact should triage the request.
 
 
+### Vulnerable dependency notifications (daily email reports)
+
+[Snyk](https://app.snyk.io/org/data.gov) and GitHub send daily reports of outdated dependencies with known vulnerabilities. In some cases, a PR is automatically generated. In other cases, we must manually update the dependencies. Because these may represent a security issue to Data.gov, these should be triaged and addressed quickly.
+
+
 ### Triaging system alerts (ad-hoc email)
 ### Host notifications (ad-hoc email)
 ### Reboot notifications (ad-hoc email)
