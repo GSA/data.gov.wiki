@@ -12,6 +12,7 @@ As part of platform release, we will release the applications individually. If y
 1. Create the release PR
 1. Deploy to sandbox
 1. Merge the release PR
+1. Deploy to staging
 1. Deploy to production
 
 
@@ -43,12 +44,12 @@ Create the release branch for [GSA/datagov-deploy](https://github.com/GSA/datago
        $ git checkout -b release/$(date +%Y%m%d) origin/develop
        $ git push -u origin HEAD
 
-Next, create the release PR for GSA/datagov-deploy. Use `master` as the base branch.
+Next, create a draft release PR for GSA/datagov-deploy. Use `master` as the base branch.
 
 
 ### Deploy to sandbox
 
-Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage) in the ci sandbox environment. You will use the release branch that you just created.
+Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage) in the ci sandbox environment. You will use the release branch that you just created. If any fixes are necessary, create PRs against the release branch and have them reviewed through the normal review process.
 
 _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
 
@@ -56,6 +57,10 @@ _TODO: this should be unnecessary with [Continuous Deployment](https://github.co
 ### Deploy to staging
 
 Deploy the release branch to BSP staging. Manually verify that all applications are up and working correctly. Verify MAX.gov authentication is working on applications. Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
+
+### Merge the release PR
+
+Once all release fixes have been reviewed and merged to the release branch, update the draft PR to ready for review. Ping in the release thread on Slack for a reviewer. All work has already been reviewed at least once before, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
 
 
 ### Deploy to production
