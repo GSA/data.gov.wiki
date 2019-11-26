@@ -18,6 +18,11 @@ Then use the Putty keygen tool (PUTTYGEN) to convert your SSH key to PPK format.
 
 ![PuttyGen dialog](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/puttygen.png)
 
+The key fingerprint should match the fingerprint of your private key.
+
+    $ ssh-keygen -l -E md5 -f ~/.ssh/id_rsa
+    2048 MD5:39:05:62:65:35:0c:1b:c5:a2:63:e1:f1:61:0a:5d:77 me@example.com (RSA)
+
 Click "Save private key" to save the converted PPK file.
 
 Configure Putty to connect to the [jumpbox](https://github.com/GSA/datagov-deploy#environments) using your converted SSH key and your username. First, enter the jumpbox host under Host Name.
