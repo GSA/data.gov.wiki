@@ -17,12 +17,13 @@ As part of platform release, we will release the applications individually. If y
 
 ### Announce the release
 
-Announce the release in #datagov-devsecops and start a thread for discussion.
+Announce the release in #datagov-devsecops and start a thread for discussion. Keep any announcements or discussion in this thread where possible. This helps to keep everyone on the same page and easily refer back to discussion on past releases.
 
 
 ### Release the individual applications
 
-Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release <sprint-ending-date>" e.g. Release 20191129. Have a team member review the PR and merge it.
+Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release <sprint-ending-date>" e.g. Release 20191129. Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step.
+
    - [GSA/catalog-app](https://github.com/GSA/catalog-app/compare/master...develop)
    - [GSA/inventory-app](https://github.com/GSA/inventory-app/compare/master...develop)
    - [GSA/project-open-data-dashboard](https://github.com/GSA/project-open-data-dashboard/compare/master...develop)
@@ -36,14 +37,6 @@ Release individual applications as applicable. If the diffs are empty, no releas
 
 ### Create the release PR
 
-
-### Deploy to sandbox
-
-Test the `develop` branch of [GSA/datagov-deploy][datagov-deploy] in the ci sandbox environment. _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
-
-
-### Create the release PR
-
 Create the release branch for [GSA/datagov-deploy][https://github.com/GSA/datagov-deploy).
 
        $ git fetch
@@ -51,6 +44,11 @@ Create the release branch for [GSA/datagov-deploy][https://github.com/GSA/datago
        $ git push -u origin HEAD
 
 Create the release PR for GSA/datagov-deploy. Use `master` as the base branch.
+
+
+### Deploy to sandbox
+
+Test the `develop` branch of [GSA/datagov-deploy][datagov-deploy] in the ci sandbox environment. _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
 
 
 ### Deploy to staging
@@ -67,6 +65,9 @@ If any additional fixes are necessary, they should be created as hotfixes.
 
 ## Application release
 
+As part of the platform release, you will need to release each application individually. You can also release an application as a one-off.
+
+1. Announce the release
 1. Create the release PR
 1. Deploy to sandbox
 1. Merge the release PR
@@ -74,9 +75,14 @@ If any additional fixes are necessary, they should be created as hotfixes.
 1. Deploy to production
 
 
+### Announce the release
+
+Let the team know you are releasing the application in the release thread.
+
+
 ### Create the release PR
 
-For each application, we start with a PR merging the `develop` branch to `master`. Ping in #datagov-devsecops for a request to review the PR. All work has already been reviewed, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
+For each application, we start with a PR merging the `develop` branch to `master`. Ping (@-here) in #datagov-devsecops for a request to review the PR. All work has already been reviewed, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
 
 
 ### Deploy to sandbox
