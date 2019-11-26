@@ -18,12 +18,24 @@ Then use the Putty keygen tool (PUTTYGEN) to convert your SSH key to PPK format.
 
 Click "Save private key" to save the converted PPK file.
 
+![PuttyGen dialog](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/puttygen.png)
+
 Configure Putty to connect to the [jumpbox](https://github.com/GSA/datagov-deploy#environments) using your converted SSH key and your username. First, enter the jumpbox host under Host Name.
+
+![Putty dialog showing host name](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-session.png)
 
 Under "Connection" -> "Data", enter your username under auto-login username. This is the same username you added to GSA/datagov-deploy.
 
+![Putty dialog showing Connection Data settings](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-connection-data.png)
+
 Under "Connection" -> "SSH" -> "Auth", browse for your private SSH key (in PPK format).
+
+![Putty dialog showing SSH auth settings](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-connection-auth.png)
 
 Under "Session", enter a name for the session under "Saved Sessions", e.g. Data.gov staging. Then click Save.
 
+![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-session.png)
+
 You can repeat these steps for each BSP environment (production and staging). Select a session, then click Load. Then click Open to launch the session. You will be prompted for your SSH key passphrase.
+
+![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-password-prompt.png)
