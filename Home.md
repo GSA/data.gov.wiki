@@ -8,6 +8,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 - [[Runbook]]
 - [[BSP requests]]
 - [[Firewall Change Requests]]
+- [[Releases]]
 
 
 ## CKAN harvesting
