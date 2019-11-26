@@ -1,7 +1,34 @@
 We release to production at the end of every sprint (usually the last Wednesday). There are a few steps that need to happen in order to release.
 
+First we release the applications individually. Then we release the platform.
 
-## Overview
+
+## Application release
+
+1. Create the release PR
+1. Deploy to sandbox
+1. Merge the release PR
+1. Deploy to staging
+1. Deploy to production
+
+For each application, we start with a PR merging the `develop` branch to `master`. Ping in #datagov-devsecops for a request to review the PR. All work has already been reviewed, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
+
+Deploy to the sandbox environment. Instructions for deploying are provided in [datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Instead of running the `site.yml` playbook which deploys the entire platform, you only need to run the appropriate [application playbook](https://github.com/GSA/datagov-deploy#application-playbooks).
+
+Once deployed, verify with manual testing the application is up and working correctly. If any fixes are necessary, submit them as PRs.
+
+Once everything is deploying successfully and verified, you can merge the release PR.
+
+Deploy to staging, following the same deploy instructions as before. Verify the application is up.
+
+Deploy to production, following the same deploy instructions as before. Verify the application is up.
+
+Congratulations!
+
+
+## Platform release
+
+### Overview
 
 1. Announce the release in #datagov-devsecops and start a thread for discussion.
 1. Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release <sprint-ending-date>" e.g. Release 20191129. Have a team member review the PR and merge it.
