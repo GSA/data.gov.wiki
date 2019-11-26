@@ -16,9 +16,9 @@ Copy your private SSH key to the Horizon Desktop (this is the private key paired
 
 Then use the Putty keygen tool (PUTTYGEN) to convert your SSH key to PPK format. From the menu, select "Conversions" -> "Import key". Select your the private SSH key. You will be prompted for your SSH passphrase.
 
-Click "Save private key" to save the converted PPK file.
-
 ![PuttyGen dialog](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/puttygen.png)
+
+Click "Save private key" to save the converted PPK file.
 
 Configure Putty to connect to the [jumpbox](https://github.com/GSA/datagov-deploy#environments) using your converted SSH key and your username. First, enter the jumpbox host under Host Name.
 
