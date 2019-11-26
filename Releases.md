@@ -3,44 +3,6 @@ We release to production at the end of every sprint (usually the last Wednesday)
 First we release the applications individually. Then we release the platform.
 
 
-## Application release
-
-1. Create the release PR
-1. Deploy to sandbox
-1. Merge the release PR
-1. Deploy to staging
-1. Deploy to production
-
-
-### Create the release PR
-
-For each application, we start with a PR merging the `develop` branch to `master`. Ping in #datagov-devsecops for a request to review the PR. All work has already been reviewed, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
-
-
-### Deploy to sandbox
-
-Deploy to the sandbox environment. Instructions for deploying are provided in [datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Instead of running the `site.yml` playbook which deploys the entire platform, you only need to run the appropriate [application playbook](https://github.com/GSA/datagov-deploy#application-playbooks).
-
-Once deployed, verify with manual testing the application is up and working correctly. If any fixes are necessary, submit them as PRs.
-
-
-### Merge the release PR
-
-Once everything is deploying successfully and verified, you can merge the release PR.
-
-
-### Deploy to staging
-
-Deploy to staging, following the same deploy instructions as before. Verify the application is up.
-
-
-### Deploy to production
-
-Deploy to production, following the same deploy instructions as before. Verify the application is up.
-
-Congratulations!
-
-
 ## Platform release
 
 ### Overview
@@ -101,6 +63,44 @@ Deploy the release branch to BSP staging. Manually verify that all applications 
 Deploy the master branch to BSP production. Manually verify that all applications are up and working correctly. Verify that MAX.gov authentication is working on all applications.
 
 If any additional fixes are necessary, they should be created as hotfixes.
+
+
+## Application release
+
+1. Create the release PR
+1. Deploy to sandbox
+1. Merge the release PR
+1. Deploy to staging
+1. Deploy to production
+
+
+### Create the release PR
+
+For each application, we start with a PR merging the `develop` branch to `master`. Ping in #datagov-devsecops for a request to review the PR. All work has already been reviewed, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
+
+
+### Deploy to sandbox
+
+Deploy to the sandbox environment. Instructions for deploying are provided in [datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Instead of running the `site.yml` playbook which deploys the entire platform, you only need to run the appropriate [application playbook](https://github.com/GSA/datagov-deploy#application-playbooks).
+
+Once deployed, verify with manual testing the application is up and working correctly. If any fixes are necessary, submit them as PRs.
+
+
+### Merge the release PR
+
+Once everything is deploying successfully and verified, you can merge the release PR.
+
+
+### Deploy to staging
+
+Deploy to staging, following the same deploy instructions as before. Verify the application is up.
+
+
+### Deploy to production
+
+Deploy to production, following the same deploy instructions as before. Verify the application is up.
+
+Congratulations!
 
 
 [datagov-deploy]: https://github.com/GSA/datagov-deploy
