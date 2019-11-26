@@ -78,6 +78,25 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
 
       $ ansible-playbook actions/reboot.yml --limit catalog-web-v1 -e '{"force_reboot": true}'
 
+## dashboard (labs.data.gov/dashboard)
+
+### Database dump
+
+## www.data.gov
+
+### Database dump
+
+Occasionally we need data for development. These commands are run from one of the dashboard-web hosts.
+
+First, set the database credentials from the application in your shell.
+
+    $ source /var/www/dashboard/current/.env
+
+Then, create a compressed archive.
+
+    $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-dashboard.sql.gz
+
+Supply $DB_PASSWORD when prompted. You can use scp to retrieve the file.
 
 ## inventory.data.gov
 
@@ -87,14 +106,15 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
 
 Occasionally we need data for development. These commands are run from one of the wordpress-web hosts.
 
-First, get the database credentials from the application.
+First, set the database credentials from the application in your shell.
 
-    $ cat /var/www/datagov/current/.env
+    $ source /var/www/datagov/current/.env
 
 Then, create a compressed archive.
 
-    $ mysqldump -h $DB_HOST -u $DB_USER -p<database-password> datagov | gzip > $(date +%Y-%m-%d)-staging-wordpress.sql.gz
+    $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-wordpress.sql.gz
 
+Supply the content of $DB_PASSWORD when prompted. You can use scp to retrieve the file.
 
 ## Alerts
 
