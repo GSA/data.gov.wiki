@@ -43,12 +43,14 @@ Create the release branch for [GSA/datagov-deploy][https://github.com/GSA/datago
        $ git checkout -b release/$(date +%Y%m%d) origin/develop
        $ git push -u origin HEAD
 
-Create the release PR for GSA/datagov-deploy. Use `master` as the base branch.
+Next, create the release PR for GSA/datagov-deploy. Use `master` as the base branch.
 
 
 ### Deploy to sandbox
 
-Test the `develop` branch of [GSA/datagov-deploy][datagov-deploy] in the ci sandbox environment. _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
+Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage) in the ci sandbox environment. You will use the release branch that you just created.
+
+_TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
 
 
 ### Deploy to staging
