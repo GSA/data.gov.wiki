@@ -3,7 +3,7 @@ This document describes common procedures for operation of Data.gov.
 - [[Keypair Rotation]]
 - [[TLS SSL Certificates]]
 - [BSP access](#bsp-access)
-- [catalog.data.gov](#catalogdatagov)
+- [[catalog.data.gov]]
 - [dashboard (labs.data.gov/dashboard)](#dashboard-labsdatagovdashboard)
 - [inventory.data.gov](#inventorydatagov)
 - [www.data.gov](#wwwdatagov)
@@ -14,69 +14,6 @@ This document describes common procedures for operation of Data.gov.
 
 In order to access production and staging, you must connect to the jumpbox through the GSA VPN. If you have GSA Furnished Equipment (GFE), use [AnyConnect](https://handbook.18f.gov/anyconnect/). Otherwise, use [[Horizon Desktop]]. Horizon Desktop requires setting up an SSH client and converting your SSH key to PPK format.
 
-
-## catalog.data.gov
-
-This describes the service running at [catalog.data.gov](https://catalog.data.gov/).
-
-### Logs
-
-Use `dsh` to view the logs.
-
-Web instances:
-- /var/log/ckan/ckan.access.log
-- /var/log/ckan/ckan.error.log
-
-Worker (harvest) instances:
-- /var/log/fetch-consumer.log
-- /var/log/gather-consumer.log
-- /var/log/harvester_run.log
-
-
-### Harvest source stats
-
-[ckan-php-manager](https://github.com/GSA/ckan-php-manager) performs several tasks, including generating a report on harvest sources. See README for full instructions.
-
-    $ php cli/harvest_stats_csv.php
-
-
-Columns include:
-
-- title
-- name
-- url
-- created
-- source_type
-- org title
-- org name
-- last_job_started
-- last_job_finished
-- total_datasets
-
-
-### Alert conditions
-
-Common alerts we see for catalog.data.gov.
-
-
-#### Rapid consumption of memory
-
-Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services (CKAN) consume more and more memory in a short amount of time until they eventually lock up and become unresponsive. This condition seems to affect multiple hosts at the same time.
-
-
-##### Resolution
-
-- [ ] From the jumpbox, reload apache2 using Ansible across the web hosts
-
-      $ ansible -m service -a 'name=apache2 state=reloaded' -f 1 catalog-web-v1
-
-- [ ] For any individual failed hosts, use `retry_ssh.sh` to repeatedly retry the apache2 restart on the host. Run this in a tmux session to prevent disconnects.
-
-      $ ./retry_ssh.sh $host sudo service apache2 restart
-
-- [ ] Because the OOM killer might have killed some services in order to recover, reboot hosts as necessary.
-
-      $ ansible-playbook actions/reboot.yml --limit catalog-web-v1 -e '{"force_reboot": true}'
 
 ## dashboard (labs.data.gov/dashboard)
 
