@@ -7,3 +7,20 @@ Instance | Url
 Production | [labs.data.gov/dashboard](https://labs.data.gov/dashboard)
 Staging  | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov)
 sandbox | [dashboard.ci.datagov.us](https://dashboard.ci.datagov.us)
+
+
+## Common tasks
+
+### Database dump
+
+Occasionally we need data for development. These commands are run from one of the dashboard-web hosts.
+
+First, set the database credentials from the application in your shell.
+
+    $ source /var/www/dashboard/current/.env
+
+Then, create a compressed archive.
+
+    $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-dashboard.sql.gz
+
+Supply `$DB_PASSWORD` when prompted. You can use `scp` to retrieve the file.
