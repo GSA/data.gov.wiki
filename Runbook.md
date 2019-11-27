@@ -8,7 +8,7 @@ This document describes common procedures for operation of Data.gov.
 Services:
 
 - [[catalog.data.gov]]
-- [dashboard (labs.data.gov/dashboard)](#dashboard-labsdatagovdashboard)
+- [[dashboard (labs.data.gov/dashboard)| Dashboard]]
 - [[inventory.data.gov]]
 - [[www.data.gov]]
 
@@ -16,23 +16,6 @@ Services:
 ## BSP access
 
 In order to access production and staging, you must connect to the jumpbox through the GSA VPN. If you have GSA Furnished Equipment (GFE), use [AnyConnect](https://handbook.18f.gov/anyconnect/). Otherwise, use [[Horizon Desktop]]. Horizon Desktop requires setting up an SSH client and converting your SSH key to PPK format.
-
-
-## dashboard (labs.data.gov/dashboard)
-
-### Database dump
-
-Occasionally we need data for development. These commands are run from one of the dashboard-web hosts.
-
-First, set the database credentials from the application in your shell.
-
-    $ source /var/www/dashboard/current/.env
-
-Then, create a compressed archive.
-
-    $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-dashboard.sql.gz
-
-Supply $DB_PASSWORD when prompted. You can use scp to retrieve the file.
 
 
 ## Alerts
