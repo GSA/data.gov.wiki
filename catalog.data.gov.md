@@ -62,6 +62,26 @@ Columns include:
 ### [[Updating organization logos on Catalog]]
 
 
+## Harvester commands
+
+All harvester commands should be run from one of the harvesters, usually catalog-harvester1p.
+
+### Harvest run
+
+The harvest run command runs every few minutes to manage pending and in-progress harvest jobs. It will (not necessarily in this order):
+
+- Queue jobs that have been scheduled
+- Starts jobs that have been queued
+- Clean up jobs that have completed or errored
+- Email job results to points of contact
+
+Run the job through supervisor.
+
+    $ sudo supervisorctl start harvest-run
+
+The job is logged to `/var/log/ckan/harvest-run.log`.
+
+
 ## Alert conditions
 
 Common alerts we see for catalog.data.gov.
