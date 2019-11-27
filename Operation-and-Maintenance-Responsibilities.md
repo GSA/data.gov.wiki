@@ -71,6 +71,11 @@ Occasionally there is an issue with the agent.
 
 ### System inventory check (report from ISSO)
 
+The monthly inventory report contains a spreadsheet of all of our hosts, their IP addresses, what OS version they are running, and what URL they are serving. We maintain our [System Inventory](https://docs.google.com/spreadsheets/d/1ZYahWuDasufr8VXCHJSlrXHB6-UYk7g2agU87MMKnCk/edit) as a living document. 
+
+- [ ] Check that the report matches the changes in our [living document](https://docs.google.com/spreadsheets/d/1ZYahWuDasufr8VXCHJSlrXHB6-UYk7g2agU87MMKnCk/edit).
+
+
 ### NetSparker compliance scan (report from ISSO)
 
 [Netsparker](https://www.netsparker.com/) scans come in two flavors, authenticated and unauthenticated. Authenticated scans are done with credentials, as a logged in user, while unauthenticated scans involve no credentials, just as the public internet sees the site. GSA policy is to perform unauthenticated scans monthly and authenticated scans annually. For FY20, they are trying to do authenticated scans quarterly.
