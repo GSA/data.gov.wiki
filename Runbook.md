@@ -5,7 +5,7 @@ This document describes common procedures for operation of Data.gov.
 - [BSP access](#bsp-access)
 - [[catalog.data.gov]]
 - [dashboard (labs.data.gov/dashboard)](#dashboard-labsdatagovdashboard)
-- [inventory.data.gov](#inventorydatagov)
+- [[inventory.data.gov]]
 - [www.data.gov](#wwwdatagov)
 - [Alerts](#alerts)
 
@@ -31,7 +31,6 @@ Then, create a compressed archive.
 
 Supply $DB_PASSWORD when prompted. You can use scp to retrieve the file.
 
-## inventory.data.gov
 
 ## www.data.gov
 
