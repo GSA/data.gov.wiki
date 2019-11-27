@@ -3,11 +3,14 @@ This document describes common procedures for operation of Data.gov.
 - [[Keypair Rotation]]
 - [[TLS SSL Certificates]]
 - [BSP access](#bsp-access)
+- [Alerts](#alerts)
+
+Services:
+
 - [[catalog.data.gov]]
 - [dashboard (labs.data.gov/dashboard)](#dashboard-labsdatagovdashboard)
 - [[inventory.data.gov]]
-- [www.data.gov](#wwwdatagov)
-- [Alerts](#alerts)
+- [[www.data.gov]]
 
 
 ## BSP access
@@ -31,22 +34,6 @@ Then, create a compressed archive.
 
 Supply $DB_PASSWORD when prompted. You can use scp to retrieve the file.
 
-
-## www.data.gov
-
-### Database dump
-
-Occasionally we need data for development. These commands are run from one of the wordpress-web hosts.
-
-First, set the database credentials from the application in your shell.
-
-    $ source /var/www/datagov/current/.env
-
-Then, create a compressed archive.
-
-    $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-wordpress.sql.gz
-
-Supply the content of $DB_PASSWORD when prompted. You can use scp to retrieve the file.
 
 ## Alerts
 
