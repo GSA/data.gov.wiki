@@ -3,6 +3,7 @@ This document describes common procedures for operation of Data.gov.
 - [[Keypair Rotation]]
 - [[TLS SSL Certificates]]
 - [BSP access](#bsp-access)
+- [[WAF and rate limiting]]
 - [Alerts](#alerts)
 
 Services:
