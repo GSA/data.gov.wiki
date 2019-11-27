@@ -1,5 +1,22 @@
 The goal is to automate this process so that the system will automatically fix a stuck harvest source after 12 hours (or some amount of fixed time).  This was originally done in the [geodatagov extension](https://github.com/GSA/ckanext-geodatagov/blob/master/ckanext/geodatagov/commands.py#L642), though the process is outdated and needs to be revamped.
 
+
+## Understanding what is stuck
+
+Mostly, harvest jobs get stuck in the fetch stage. To determine what is stuck, consider:
+
+- Are the harvest-fetch workers idle?
+- For harvest jobs in the `Running` state, is the timestamp of `gather_finished`?
+
+Review the `/var/log/harvest-fetch.log` on `catalog-harvest1p`. Are harvest objects being processed, or does it seem like the workers are idle?
+
+Review the harvest jobs in the `Running` state. `SELECT * FROM harvest_job WHERE status = 'Running';`. Is the timestamp of `gather_finished` older than an hour?
+
+If you answer "yes" to both of these, the job is probably stuck. Otherwise, let the fetch workers continue working since "unstucking" the jobs that might finish could cause undesired side effects.
+
+
+## "Unstucking" the jobs
+
 To manually force a completion of a harvest job, the harvest object records in the DB that are not processed (marked as complete or error) will need to be marked as an error, and to save that error. The process looks like this:
 
 1. Create harvest error descriptions for the stuck harvest tasks (fetch or gather tasks).
@@ -8,7 +25,7 @@ To manually force a completion of a harvest job, the harvest object records in t
 1. _(automated)_ `harvest run` will see the errored tasks and cleanup or restart jobs as appropriate.
 
 
-## Create error descriptions for unprocessed/stuck tasks
+### Create error descriptions for unprocessed/stuck tasks
 
 The SQL for saving the unprocessed records is below (replace `harvest_job_id` text with the job that needs to be released).
 
@@ -28,7 +45,7 @@ AND harvest_job_id = '';
 The above query could be improved by extracting the stage of failure by evaluating which timestamp is null: `gathered`, `fetch_started`, `fetch_finished`, `import_started`, `import_finished`, and giving one of these 3 values: `Import`, `Fetch`, and `Validation`.
 
 
-## Mark stuck tasks as errored
+### Mark stuck tasks as errored
 
 The SQL for forcing the complete for a stuck task is below (replace job_id text with the job that needs to be released). Once `harvester run` checks for completed jobs, it will see all the tasks as errored or complete and mark the harvest job complete.
 
@@ -53,7 +70,7 @@ AND import_started < now() - '12 hours'::interval;
 ```
 
 
-## Mark harvest jobs that never started correctly as New
+### Mark harvest jobs that never started correctly as New
 
 There are also use cases where a harvest is started, but the harvesters are so backed up that the gather process is never started, and there are no harvest objects to mark as error. At this point, you can either restart the job or mark it as completed. To force the restart, use the following SQL:
 
