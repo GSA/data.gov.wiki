@@ -18,3 +18,10 @@ Services:
 - redis
 - s3
 - solr
+
+
+## Common tasks
+
+### Importing from data.json
+
+[ckanpyimport](https://github.com/GSA/ckanpyimport) is used in onboarding new agencies to inventory.data.gov. This tool imports datasets from a data.json file.
