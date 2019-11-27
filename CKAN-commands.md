@@ -1,3 +1,5 @@
+Documents common CKAN commands that are used for both [[inventory.data.gov]] and [[catalog.data.gov]].
+
 ## System administrator accounts
 
 To create a system administrator account for CKAN, the user must first exist in the database by first logging into CKAN (through MAX.gov). Users must request access by following the [Account Procedures](https://github.com/GSA/datagov-account-management) first. This command should be run from one of the harvesters, e.g. catalog-harvester2p.
@@ -7,27 +9,10 @@ To create a system administrator account for CKAN, the user must first exist in 
 
 ## Catalog commands
 
-### Harvester commands
-
-All harvester commands should be run from one of the harvesters, usually catalog-harvester1p.
-
-#### Harvest run
-
-The harvest run command runs every few minutes to manage pending and in-progress harvest jobs. It will (not necessarily in this order):
-
-- Queue jobs that have been scheduled
-- Starts jobs that have been queued
-- Clean up jobs that have completed or errored
-- Email job results to points of contact
-
-Run the job through supervisor.
-
-    $ sudo supervisorctl start harvest-run
-
-The job is logged to `/var/log/ckan/harvest-run.log`.
-
 
 ### Other commands
+
+_Note, these commands have not been tested._
 
 `ckan --plugin=ckanext-geodatagov geodatagov harvest-job-cleanup`
 >Harvest jobs can get stuck at Running state and stay that way forever. This will reset them and fix any harvest object issues they cause.
