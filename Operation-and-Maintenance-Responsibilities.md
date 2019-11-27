@@ -85,6 +85,16 @@ The scan is done based on seed URLs. Netsparker then crawls these URLs looking f
 More information, including contact information is available in our [meeting notes](https://docs.google.com/document/d/1CjtZZxtIi1S31IjEuDBilLgR3gBo7dj1Zgsze-OtVhY/edit).
 
 
+### CIS compliance scan (report from ISSO)
+
+This report validates that our hosts meet the 85% compliance rating for the [CIS benchmark](https://www.cisecurity.org/cis-benchmarks/). The [Ubuntu hardening role](https://github.com/GSA/ansible-os-ubuntu-16) applies the controls for the CIS Level 2 benchmark and is applied as part of our [GSA/datagov-deploy-common](https://github.com/GSA/datagov-deploy-common) role. Normally no action is necessary since this role is run as part of every platform deploy.
+
+If compliance is below 85%, apply the `site.yml` playbook.
+
+- [ ] `ansible-playbook site.yml --skip-tags filebeat`
+
+
+
 ## Annually
 
 ### AU-2 (3) Review Auditable Events
