@@ -59,13 +59,26 @@ $ dsh -g catalog-web-v1 -g inventory-web-v1 -M sudo shuf -n 100 /var/log/ckan/ck
 
 Record that the review was performed in our [audit log](https://docs.google.com/spreadsheets/d/1z6lqmyNxC7s5MiTt9f6vT41IS2DLLJl4HwEqXvvft40/edit). If there you find any suspicious activity, follow the [Incident Response Plan](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit).
 
+
 ### Nessus host scan (report from ISSO)
+
+Nessus are OS-level scans for common vulnerability classes. The Nessus agent runs on each host and is installed and configured by [GSA/datagov-deploy-common](https://github.com/GSA/datagov-deploy-common). The agents talk to the GSA Scanning team's infrastructure and they provide a weekly report.
+
+Occasionally there is an issue with the agent.
+
 
 ## Monthly
 
 ### System inventory check (report from ISSO)
 
 ### NetSparker compliance scan (report from ISSO)
+
+[Netsparker](https://www.netsparker.com/) scans come in two flavors, authenticated and unauthenticated. Authenticated scans are done with credentials, as a logged in user, while unauthenticated scans involve no credentials, just as the public internet sees the site. GSA policy is to perform unauthenticated scans monthly and authenticated scans annually. For FY20, they are trying to do authenticated scans quarterly.
+
+The scan is done based on seed URLs. Netsparker then crawls these URLs looking for issues and additional pages. The scan is time-boxed to 8 hours, so the report will only include what was found within that timeframe.
+
+More information, including contact information is available in our [meeting notes](https://docs.google.com/document/d/1CjtZZxtIi1S31IjEuDBilLgR3gBo7dj1Zgsze-OtVhY/edit).
+
 
 ## Annually
 
