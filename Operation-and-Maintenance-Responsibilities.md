@@ -64,6 +64,9 @@ Record that the review was performed in our [audit log](https://docs.google.com/
 
 Nessus are OS-level scans for common vulnerability classes. The Nessus agent runs on each host and is installed and configured by [GSA/datagov-deploy-common](https://github.com/GSA/datagov-deploy-common). The agents talk to the GSA Scanning team's infrastructure and they provide a weekly report.
 
+- [ ] Import the CSV report into the Data.gov team drive
+- [ ] Triage Critical, High, and Moderate items in the report (we ignore Low and Info items).
+
 Occasionally there is an issue with the agent.
 
 
