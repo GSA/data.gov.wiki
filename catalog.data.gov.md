@@ -59,6 +59,9 @@ Columns include:
 - total_datasets
 
 
+### [[Updating organization logos on Catalog]]
+
+
 ## Alert conditions
 
 Common alerts we see for catalog.data.gov.
