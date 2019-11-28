@@ -31,11 +31,15 @@ Inbound requests from the public are sent to datagov@. The customer support folk
 [Snyk](https://app.snyk.io/org/data.gov) and GitHub send daily reports of outdated dependencies with known vulnerabilities. In some cases, a PR is automatically generated. In other cases, we must manually update the dependencies. Because these may represent a security issue to Data.gov, these should be triaged and addressed quickly.
 
 
+### Harvest job report (daily email report)
+
+If items in the queue are older than a few days, the queue should be addressed. See [[Stuck Harvest Fix]].
+
+
 ### Triaging system alerts (ad-hoc email)
 ### Host notifications (ad-hoc email)
 ### Reboot notifications (ad-hoc email)
 ### WordPress broken links report (daily email report)
-### Harvest job report (daily email report)
 ### Dedupe report (daily email report)
 ### Bug bounty report (ad-hoc email)
 ### Update notifications (slack #datagov-notifications)
