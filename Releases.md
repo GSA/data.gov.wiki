@@ -29,7 +29,7 @@ Next, create a **draft** PR for the release branch. Use `master` as the base bra
 
 ### Release the individual applications
 
-Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release \<sprint-ending-date\>" e.g. Release 20191129. Link to the [datagov-deploy][datagov-deploy] release PR for tracking.
+Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release \<sprint-ending-date\>" e.g. Release 20191129. Link to the [datagov-deploy] release PR for tracking.
 
 Using a release branch (e.g. `release/20191129`) is optional, since there are usually only a few commits per app. You may use a release branch at your discretion.
 
@@ -43,7 +43,7 @@ Using a release branch (e.g. `release/20191129`) is optional, since there are us
    - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop) (deployed automatically via Federalist)
    - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop) (deployed automatically via Federalist)
 
-Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step. Application PRs should be merged before continuing although it is okay if we want to finish the platform release and come back to one of the applications later. Discuss with the team in Slack.
+Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step. Application PRs should be merged before continuing although it is okay if we want to finish the platform release and come back to one of the applications later. Discuss with the team in Slack and make a note in the [datagov-deploy] PR.
 
 
 ### Deploy to sandbox
