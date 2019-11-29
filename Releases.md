@@ -7,23 +7,20 @@ As part of platform release, we will release the applications individually. If y
 
 ### Overview
 
-1. Announce the release
 1. Release the individual applications
 1. Create the release PR
 1. Deploy to sandbox
-1. Merge the release PR
+1. Announce the release
 1. Deploy to staging
+1. Merge the release PR
 1. Deploy to production
-
-
-### Announce the release
-
-Announce the release in #datagov-devsecops and start a thread for discussion. Keep any announcements or discussion in this thread where possible. This helps to keep everyone on the same page and easily refer back to discussion on past releases.
 
 
 ### Release the individual applications
 
 Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release \<sprint-ending-date\>" e.g. Release 20191129. Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step.
+
+For applications, a release branch (e.g. `release/20191129`) is not necessary since there are usually only a few commits. You may use a release branch at your discretion.
 
    - [GSA/catalog-app](https://github.com/GSA/catalog-app/compare/master...develop)
    - [GSA/inventory-app](https://github.com/GSA/inventory-app/compare/master...develop)
@@ -35,8 +32,12 @@ Release individual applications as applicable. If the diffs are empty, no releas
    - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop)
    - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop)
 
+Application PRs should be merged before continuing.
+
 
 ### Create the release PR
+
+We make sure to create all the release PRs for the platform ([GSA/datagov-deploy][datagov-deploy]) and the applications.
 
 Create the release branch for [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy).
 
@@ -44,7 +45,7 @@ Create the release branch for [GSA/datagov-deploy](https://github.com/GSA/datago
        $ git checkout -b release/$(date +%Y%m%d) origin/develop
        $ git push -u origin HEAD
 
-Next, create a draft release PR for GSA/datagov-deploy. Use `master` as the base branch.
+Next, create a **draft** PR for the release branch. Use `master` as the base branch ([example](https://github.com/GSA/datagov-deploy/pull/1165)).
 
 
 ### Deploy to sandbox
@@ -52,6 +53,11 @@ Next, create a draft release PR for GSA/datagov-deploy. Use `master` as the base
 Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage) in the ci sandbox environment. You will use the release branch that you just created. If any fixes are necessary, create PRs against the release branch and have them reviewed through the normal review process.
 
 _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
+
+
+### Announce the release
+
+Announce the release in #datagov-devsecops and start a thread for discussion. Keep any announcements or discussion in this thread where possible. This helps to keep everyone on the same page and easily refer back to discussion on past releases.
 
 
 ### Deploy to staging
