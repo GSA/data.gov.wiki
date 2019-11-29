@@ -38,7 +38,7 @@ Using a release branch (e.g. `release/20191129`) is optional, since there are us
    - [GSA/project-open-data-dashboard](https://github.com/GSA/project-open-data-dashboard/compare/master...develop)
    - [GSA/open311-simple-crm](https://github.com/GSA/open311-simple-crm/compare/master...develop)
    - [GSA/datagov-wp-boilerplate](https://github.com/GSA/datagov-wp-boilerplate/compare/master...develop)
-   - [GSA/resources.data.gov](https://github.com/GSA/datagov-wp-boilerplate/compare/master...develop)
+   - [GSA/resources.data.gov](https://github.com/GSA/resources.data.gov/compare/master...develop)
    - [GSA/data-strategy](https://github.com/GSA/data-strategy/compare/master...develop)
    - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop)
    - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop)
