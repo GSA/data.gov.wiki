@@ -55,7 +55,7 @@ From the jumpbox:
 
 ```
 $ dsh -g all -M sudo shuf -n 100 /var/log/auth.log | sort | less
-$ dsh -g all -M sudo shuf -n 100 /var/log/audit/audit.log | sort | less
+$ dsh -g all -M sudo aureport --summary --start week-ago --end yesterday | less
 $ dsh -g dashboard-web -g crm-web -g wordpress-web -M sudo shuf -n 100 /var/log/nginx/error.log | sort | less
 $ dsh -g inventory-web-v1 -M sudo shuf -n 100 /var/log/inventory/ckan.error.log | sort | less
 $ dsh -g catalog-web-v1 -g inventory-web-v1 -M sudo shuf -n 100 /var/log/ckan/ckan.error.log | sort | less
