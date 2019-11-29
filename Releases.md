@@ -29,7 +29,7 @@ Next, create a **draft** PR for the release branch. Use `master` as the base bra
 
 ### Release the individual applications
 
-Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release \<sprint-ending-date\>" e.g. Release 20191129. Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step.
+Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release \<sprint-ending-date\>" e.g. Release 20191129. Link to the [datagov-deploy][datagov-deploy] release PR for tracking.
 
 Using a release branch (e.g. `release/20191129`) is optional, since there are usually only a few commits per app. You may use a release branch at your discretion.
 
@@ -38,12 +38,12 @@ Using a release branch (e.g. `release/20191129`) is optional, since there are us
    - [GSA/project-open-data-dashboard](https://github.com/GSA/project-open-data-dashboard/compare/master...develop)
    - [GSA/open311-simple-crm](https://github.com/GSA/open311-simple-crm/compare/master...develop)
    - [GSA/datagov-wp-boilerplate](https://github.com/GSA/datagov-wp-boilerplate/compare/master...develop)
-   - [GSA/resources.data.gov](https://github.com/GSA/resources.data.gov/compare/master...develop)
-   - [GSA/data-strategy](https://github.com/GSA/data-strategy/compare/master...develop)
-   - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop)
-   - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop)
+   - [GSA/resources.data.gov](https://github.com/GSA/resources.data.gov/compare/master...develop) (deployed automatically via Federalist)
+   - [GSA/data-strategy](https://github.com/GSA/data-strategy/compare/master...develop) (deployed automatically via Federalist)
+   - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop) (deployed automatically via Federalist)
+   - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop) (deployed automatically via Federalist)
 
-Application PRs should be merged before continuing.
+Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step. Application PRs should be merged before continuing although it is okay if we want to finish the platform release and come back to one of the applications later. Discuss with the team in Slack.
 
 
 ### Deploy to sandbox
