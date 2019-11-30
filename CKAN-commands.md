@@ -8,7 +8,7 @@ To create a system administrator account for CKAN, the user must first exist in 
 
 Remove the sysadmin status.
 
-    $ ckan sysadmin remove <email-address>
+    $ sudo ckan sysadmin remove <email-address>
 
 
 ## Catalog commands
