@@ -67,7 +67,6 @@ Columns include:
 
 ### [[Updating organization logos on Catalog]]
 
-
 ## Harvester commands
 
 All harvester commands should be run from one of the harvesters, usually catalog-harvester1p.
