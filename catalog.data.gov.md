@@ -60,7 +60,7 @@ Columns include:
 
 ### Update datasets groups and category tags
 
-[ckan-php-manager's tagging cli](https://github.com/GSA/ckan-php-manager#assign-groups-and-category-tags-to-datasets) takes input from a csv file with headers `dataset`, `group`, `categories`, and assign groups and category tags to datasets, or to remove them from datasets.
+[ckan-php-manager's tagging cli](https://github.com/GSA/ckan-php-manager#assign-groups-and-category-tags-to-datasets) takes input from a csv file with headers `dataset`, `group`, `categories`, and assign groups and category tags to datasets, or remove them from datasets.
 
     $ php cli/tagging/assign_groups_and_tags.php
     $ php cli/tagging/remove_groups_and_tags.php
