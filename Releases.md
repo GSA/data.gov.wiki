@@ -43,12 +43,14 @@ Using a release branch (e.g. `release/20191129`) is optional, since there are us
    - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop) (deployed automatically via Federalist)
    - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop) (deployed automatically via Federalist)
 
-Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step. Application PRs should be merged before continuing although it is okay if we want to finish the platform release and come back to one of the applications later. Discuss with the team in Slack and make a note in the [datagov-deploy] PR.
+Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step.
+
+Application PRs should be merged before continuing although it is okay if we want to finish the platform release and come back to one of the applications later. Discuss with the team in Slack and make a note in the [datagov-deploy] PR.
 
 
 ### Deploy to sandbox
 
-Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage) in the ci sandbox environment. You will use the release branch that you just created. If any fixes are necessary, create PRs against the release branch and have them reviewed through the normal review process.
+Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage) in the ci [sandbox environment](https://github.com/GSA/datagov-deploy#environments). You will use the release branch that you just created. If any fixes are necessary, create PRs against the release branch and have them reviewed through the normal review process.
 
 _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
 
@@ -62,6 +64,7 @@ Announce the release in #datagov-devsecops and start a thread for discussion. Ke
 
 Deploy the release branch to BSP staging. Manually verify that all applications are up and working correctly. Verify MAX.gov authentication is working on applications. Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
 
+
 ### Merge the release PR
 
 Once all release fixes have been reviewed and merged to the release branch, update the draft PR to ready for review. Ping in the release thread on Slack for a reviewer. All work has already been reviewed at least once before, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
@@ -71,24 +74,21 @@ Once all release fixes have been reviewed and merged to the release branch, upda
 
 Deploy the master branch to BSP production. Manually verify that all applications are up and working correctly. Verify that MAX.gov authentication is working on all applications.
 
+Congratulations!
+
 If any additional fixes are necessary, they should be created as hotfixes.
 
 
 ## Application release
 
-As part of the platform release, you will need to release each application individually. You can also release an application as a one-off.
+Instead of releasing the entire platform, you can also release an application as a one-off. If there is a security or compliance fix, we may release an application once the change is merged instead of waiting for the platform deploy at the end of the sprint.
 
-1. Announce the release
 1. Create the release PR
 1. Deploy to sandbox
 1. Merge the release PR
+1. Announce the release
 1. Deploy to staging
 1. Deploy to production
-
-
-### Announce the release
-
-Let the team know you are releasing the application in the release thread.
 
 
 ### Create the release PR
@@ -106,6 +106,11 @@ Once deployed, verify with manual testing the application is up and working corr
 ### Merge the release PR
 
 Once everything is deploying successfully and verified, you can merge the release PR.
+
+
+### Announce the release
+
+Let the team know you are releasing the application in the release thread.
 
 
 ### Deploy to staging
