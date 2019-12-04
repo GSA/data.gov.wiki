@@ -24,4 +24,4 @@ Services:
 
 ### Importing from data.json
 
-[ckanpyimport](https://github.com/GSA/ckanpyimport) is used in onboarding new agencies to inventory.data.gov. This tool imports datasets from a data.json file.
+[ckanpyimport](https://github.com/GSA/ckanpyimport) is used in onboarding new agencies to inventory.data.gov. This tool imports datasets from a data.json file. It's a good idea to test against staging before running against production.
