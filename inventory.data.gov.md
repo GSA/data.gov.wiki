@@ -31,4 +31,8 @@ Services:
 
 ### Importing from data.json
 
-[ckanpyimport](https://github.com/GSA/ckanpyimport) is used in onboarding new agencies to inventory.data.gov. This tool imports datasets from a data.json file. The script can take a while depending on how many packages need to be imported. It's best to run this from the jumpbox using `nohup`. It's a good idea to test against staging before running against production.
+[ckanpyimport](https://github.com/GSA/ckanpyimport) is used in onboarding new agencies to inventory.data.gov. This tool imports datasets from a data.json file.
+
+The import script will happily [create duplicates](https://github.com/GSA/ckanpyimport/issues/4), so if there are any existing datasets in the organization, you probably should delete them all first.
+
+Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your session does not interrupt the script. The script can take a while depending on how many packages need to be imported (~2 hours for 1000 datasets). You should also test against staging before running against production.
