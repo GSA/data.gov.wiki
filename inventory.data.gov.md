@@ -19,6 +19,13 @@ Services:
 - s3
 - solr
 
+## Logs
+
+- /var/log/inventory/ckan.custom.log
+- /var/log/inventory/ckan.error.log
+- /var/log/inventory/datapusher.custom.log
+- /var/log/inventory/datapusher.error.log
+
 
 ## Common tasks
 
