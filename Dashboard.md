@@ -29,7 +29,7 @@ Supply `$DB_PASSWORD` when prompted. You can use `scp` to retrieve the file.
 
 ## Worker tasks
 
-The Dashboard has two nightly jobs that scan the agency data.json files. Quarterly, the dashboard compiles the results into a milestone.
+The Dashboard has two nightly jobs that scan the agency data.json files. Quarterly, the dashboard compiles the results into a milestone. The job does not take the date range as a parameter, so if a job is skipped, that data will never be re-populated (see [#1196](https://github.com/GSA/datagov-deploy/issues/1196)).
 
 
 ## Alerts
