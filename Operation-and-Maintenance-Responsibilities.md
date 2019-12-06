@@ -58,7 +58,7 @@ $ dsh -g all -M sudo shuf -n 100 /var/log/auth.log | sort | less
 $ dsh -g all -M sudo aureport --summary --start week-ago --end yesterday | less
 $ dsh -g dashboard-web -g crm-web -g wordpress-web -M sudo shuf -n 100 /var/log/nginx/error.log | sort | less
 $ dsh -g inventory-web-v1 -M sudo shuf -n 100 /var/log/inventory/ckan.error.log | sort | less
-$ dsh -g catalog-web-v1 -g inventory-web-v1 -M sudo shuf -n 100 /var/log/ckan/ckan.error.log | sort | less
+$ dsh -g catalog-web-v1 -M sudo shuf -n 100 /var/log/ckan/ckan.error.log | sort | less
 ```
 
 Record that the review was performed in our [audit log](https://docs.google.com/spreadsheets/d/1z6lqmyNxC7s5MiTt9f6vT41IS2DLLJl4HwEqXvvft40/edit). If there you find any suspicious activity, follow the [Incident Response Plan](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit).
