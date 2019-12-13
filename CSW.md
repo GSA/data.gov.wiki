@@ -30,3 +30,11 @@ Services:
 [Query dataset by Id](https://gist.github.com/adborden/a27f6eb9951aae71cad4b95bd6e13b89)
 
 [Query datasets by title](https://gist.github.com/adborden/03c4e0010f762bae2d383ed8280b6c4d)
+
+## Alerts
+
+### pycsw-collection not running
+
+New Relic alert alarms when the pycsw-collection or pycsw-all processes are not running. Run the pycsw.yml playbook the jumpbox.
+
+    $ ansible-playbook pycsw.yml
