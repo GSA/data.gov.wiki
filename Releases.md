@@ -18,10 +18,10 @@ As part of platform release, we will release the applications individually. If y
 
 ### Create the release PR
 
-Create the release branch for [GSA/datagov-deploy][datagov-deploy].
+Create the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_date` is the date specifier for the Sprint e.g. 20191213.
 
        $ git fetch
-       $ git checkout -b release/20191213 origin/develop
+       $ git checkout -b release/$release_date origin/develop
        $ git push -u origin HEAD
 
 Next, create a **draft** PR for the release branch. Use `master` as the base branch ([example](https://github.com/GSA/datagov-deploy/pull/1165)).
