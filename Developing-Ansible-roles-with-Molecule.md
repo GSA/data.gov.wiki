@@ -14,6 +14,10 @@ You can log into the machine to inspect it, too.
 
     $ molecule login
 
+If you're working with multiple hosts, pass the `-h` option.
+
+    $ molecule login -h bionic
+
 If you're working with multiple scenarios, just pass the `-s` option.
 
     $ molecule converge -s python
