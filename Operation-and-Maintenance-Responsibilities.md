@@ -36,12 +36,20 @@ Inbound requests from the public are sent to datagov@. The customer support folk
 If items in the queue are older than a few days, the queue should be addressed. See [[Stuck Harvest Fix]].
 
 
+### Bug bounty report (ad-hoc email)
+
+Security researchers may find security vulnerabilities in Data.gov and report them through our [vulnerability disclosure policy](https://hackerone.com/tts). These are reported to HackerOne, our bug bounty service.
+
+When a report comes in, evaluated its severity. If it is non-critical, let the Bug Bounty team triage and confirm it for us. Once confirmed, a tracking issue should be created in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy/issues/new/choose) and link to the bug bounty report. Please keep any sensitive information out of GitHub.
+
+If the report is critical, confirm it is legit before responding to the report.
+
+
 ### Triaging system alerts (ad-hoc email)
 ### Host notifications (ad-hoc email)
 ### Reboot notifications (ad-hoc email)
 ### WordPress broken links report (daily email report)
 ### Dedupe report (daily email report)
-### Bug bounty report (ad-hoc email)
 ### Update notifications (slack #datagov-notifications)
 
 
