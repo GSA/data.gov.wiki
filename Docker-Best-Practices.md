@@ -7,6 +7,7 @@ This describes the features we're after when we add Docker and Docker Compose to
 - Editing of source code can be done on the host. The application should reload automatically when it detects the source files changed.
 - The same docker setup can be used in CI for testing.
 - Majority of the setup is done in the docker build, so that you get a working system with `docker-compose up`.
+- You should be able to get a shell easily within the docker container e.g. `docker-compose run --rm app bash`.
 
 
 ## Use volumes for generated files
