@@ -5,6 +5,10 @@ We use [Slack](https://handbook.18f.gov/slack/) for team communication. This des
 
 Critical alerts are posted here. These alerts require immediate attention in order to prevent downtime.
 
+## #datagov-ckan-multi
+
+Discussion for the CKAN multi-tenant project.
+
 ## #datagov-comms
 
 Channel for social media notifications and outreach.
