@@ -8,7 +8,6 @@ As part of platform release, we will release the applications individually. If y
 ### Overview
 
 1. Create the release PR
-1. Release the individual applications
 1. Deploy to sandbox
 1. Announce the release
 1. Deploy to staging
@@ -25,27 +24,6 @@ Create the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_da
        $ git push -u origin HEAD
 
 Next, create a **draft** PR for the release branch. Use `master` as the base branch ([example](https://github.com/GSA/datagov-deploy/pull/1165)).
-
-
-### Release the individual applications
-
-Release individual applications as applicable. If the diffs are empty, no release is necessary. A PR should be created with title "Release \<sprint-ending-date\>" e.g. Release 20191129. Link to the [datagov-deploy] release PR for tracking.
-
-Using a release branch (e.g. `release/20191129`) is optional, since there are usually only a few commits per app. You may use a release branch at your discretion.
-
-   - [GSA/catalog-app](https://github.com/GSA/catalog-app/compare/master...develop)
-   - [GSA/inventory-app](https://github.com/GSA/inventory-app/compare/master...develop)
-   - [GSA/project-open-data-dashboard](https://github.com/GSA/project-open-data-dashboard/compare/master...develop)
-   - [GSA/open311-simple-crm](https://github.com/GSA/open311-simple-crm/compare/master...develop)
-   - [GSA/datagov-wp-boilerplate](https://github.com/GSA/datagov-wp-boilerplate/compare/master...develop)
-   - [GSA/resources.data.gov](https://github.com/GSA/resources.data.gov/compare/master...develop) (deployed automatically via Federalist)
-   - [GSA/data-strategy](https://github.com/GSA/data-strategy/compare/master...develop) (deployed automatically via Federalist)
-   - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop) (deployed automatically via Federalist)
-   - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop) (deployed automatically via Federalist)
-
-Have a team member review the PR and merge it. Note that the applications will be deployed as part of the platform, so running individual Ansible playbooks is not necessary at this step.
-
-Application PRs should be merged before continuing although it is okay if we want to finish the platform release and come back to one of the applications later. Discuss with the team in Slack and make a note in the [datagov-deploy] PR.
 
 
 ### Deploy to sandbox
@@ -83,17 +61,11 @@ If any additional fixes are necessary, they should be created as hotfixes.
 
 Instead of releasing the entire platform, you can also release an application as a one-off. If there is a security or compliance fix, we may release an application once the change is merged instead of waiting for the platform deploy at the end of the sprint.
 
-1. Create the release PR
 1. Deploy to sandbox
 1. Merge the release PR
 1. Announce the release
 1. Deploy to staging
 1. Deploy to production
-
-
-### Create the release PR
-
-For each application, we start with a PR merging the `develop` branch to `master`. Ping (@-here) in #datagov-devsecops for a request to review the PR. All work has already been reviewed, so an in-depth review is not necessary. The reviewer should looking for any changes that _shouldn't_ be included in the release, or for any changes that might include special rollout procedures (e.g. a PHP upgrade would require coordination with the platform releasing the updated PHP version).
 
 
 ### Deploy to sandbox
