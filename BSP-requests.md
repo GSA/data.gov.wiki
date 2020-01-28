@@ -1,8 +1,20 @@
 Requests to BSP are made through [Service Now](https://gsa.service-now.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) under a "Generic Request".
 
-Specify the Supervisor as another Data.gov team member.
+Specify the Supervisor as any other Data.gov team member.
 
-Please include a comment so it is routed to the correct team. For most requests:
+Fill out the short description.
+
+> Please force reboot catalog-web1p.prod-ocsit.bsp.gsa.gov
+
+Include a simple note for justification.
+
+> Needed for Data.gov
+
+Add a comment with any additional details.
+
+> catalog-web1p.prod-ocsit.bsp.gsa.gov is unresponsive over SSH, please force reboot.
+
+Include a comment so it is routed to the correct team. For most requests:
 > Please route to BSP.Infrastructure
 
 For NetScaler changes:
