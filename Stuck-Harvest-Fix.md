@@ -8,14 +8,34 @@ Mostly, harvest jobs get stuck in the fetch stage. To determine what is stuck, c
 - Are the harvest-fetch workers idle?
 - For harvest jobs in the `Running` state, is the timestamp of `gather_finished`?
 
-Review the `/var/log/harvest-fetch.log` on `catalog-harvest1p`. Are harvest objects being processed, or does it seem like the workers are idle?
+Review the output of the following query:
 
-Review the harvest jobs in the `Running` state. `SELECT * FROM harvest_job WHERE status = 'Running';`. Is the timestamp of `gather_finished` older than an hour?
+```
+SELECT 
+harvest_source.title, 
+harvest_object.state, 
+COUNT(*),
+MAX(harvest_object.fetch_started) AS last_fetched,
+MAX(harvest_object.gathered) AS last_gathered
+FROM harvest_object 
+LEFT JOIN harvest_source 
+ON harvest_source.id = harvest_object.harvest_source_id 
+WHERE 
+harvest_job_id IN (SELECT id FROM harvest_job WHERE status = 'Running') 
+GROUP BY 
+harvest_source.title, 
+harvest_object.state
+ORDER BY last_gathered DESC;
+```
+
+Are there any jobs that have recent activity? Then the harvester is probably still running and processing. If a harvester was started but has no recent activity, then it probably is stuck.
+
+Review the `/var/log/harvest-fetch.log` on `catalog-harvest1p`. Are harvest objects being processed, or does it seem like the workers are idle?
 
 If you answer "yes" to both of these, the job is probably stuck. Otherwise, let the fetch workers continue working since "unstucking" the jobs that might finish could cause undesired side effects.
 
 
-## "Unstucking" the jobs
+## "Unsticking" the jobs
 
 To manually force a completion of a harvest job, the harvest object records in the DB that are not processed (marked as complete or error) will need to be marked as an error, and to save that error. The process looks like this:
 
