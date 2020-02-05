@@ -3,7 +3,7 @@ Data.gov uses smtp.gsa.gov to send all email within the BSP environment. [BOD 18
 
 ## Sender Policy Framework (SPF)
 
-SPF must be configured as per BOD 18-01. It authorizes smpt.gsa.gov (and its SPF record) as authorized senders for the Data.gov domain. That means that **any email we send must use the From address of @data.gov**. Mail From localhost or the BSP hostname will be rejected. We have some sender rewrite rules in the postfix config to rewrite sender addresses to @data.gov in some cases.
+SPF must be configured as per BOD 18-01. It authorizes smtp.gsa.gov (and its SPF record) as authorized senders for the Data.gov domain. That means that **any email we send must use the From address of @data.gov**. Mail From localhost or the BSP hostname will be rejected. We have some sender rewrite rules in the postfix config to rewrite sender addresses to @data.gov in some cases.
 
 ```
 $ dig +noall +answer TXT data.gov | grep v=spf1
