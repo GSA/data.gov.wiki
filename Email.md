@@ -25,6 +25,11 @@ _dmarc.data.gov.        10799   IN      TXT     "v=DMARC1; p=reject; fo=1; pct=1
 To update the record, you must open a [[DNS]] ticket with GSA.
 
 
+### Agari
+
+We use Agari provided through TTS (see [#admins-dmarc](https://gsa-tts.slack.com/archives/CNDTG5ML5)) which processes DMARC aggregate and forensic reports. See @adborden for access.
+
+
 ## DomainKeys Identified Mail (DKIM)
 
 DKIM is not implemented.
