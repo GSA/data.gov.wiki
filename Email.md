@@ -27,7 +27,7 @@ To update the record, you must open a [[DNS]] ticket with GSA.
 
 ### Agari
 
-We use Agari provided through TTS (see [#admins-dmarc](https://gsa-tts.slack.com/archives/CNDTG5ML5)) which processes DMARC aggregate and forensic reports. See @adborden for access.
+We use [Agari](https://gsa-tts.bp.agari.com/) provided through TTS which processes DMARC aggregate and forensic report analysis and alerting. See (see [#admins-dmarc](https://gsa-tts.slack.com/archives/CNDTG5ML5)) or @adborden for access.
 
 
 ## DomainKeys Identified Mail (DKIM)
