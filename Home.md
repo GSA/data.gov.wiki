@@ -11,6 +11,8 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 - [[Releases]]
 - [[Slack]]
 - [[DNS]]
+- [[Email]]
+- [[TLS/SSL Certificates]]
 
 
 ## CKAN harvesting
