@@ -32,6 +32,10 @@ Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/da
 
 _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
 
+The actual command to deploy to sandbox is slightly different than the BSP environments.
+
+    $ ansible-playbook site.yml --inventory inventories/ci --skip-tags database
+
 
 ### Announce the release
 
@@ -40,7 +44,7 @@ Announce the release in #datagov-devsecops and start a thread for discussion. Ke
 
 ### Deploy to staging
 
-Deploy the release branch to BSP staging. Manually verify that all applications are up and working correctly. Verify MAX.gov authentication is working on applications. Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
+Deploy the release branch to BSP staging following instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Manually verify that all applications are up and working correctly. Verify MAX.gov authentication is working on applications. Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
 
 
 ### Merge the release PR
@@ -50,7 +54,7 @@ Once all release fixes have been reviewed and merged to the release branch, upda
 
 ### Deploy to production
 
-Deploy the master branch to BSP production. Manually verify that all applications are up and working correctly. Verify that MAX.gov authentication is working on all applications.
+Deploy the master branch to BSP production following instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Manually verify that all applications are up and working correctly. Verify that MAX.gov authentication is working on all applications.
 
 Congratulations!
 
