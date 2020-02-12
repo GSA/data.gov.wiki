@@ -94,13 +94,16 @@ The monthly inventory report contains a spreadsheet of all of our hosts, their I
 
 ### NetSparker compliance scan (report from ISSO)
 
+When this report is received, upload the PDF reports to the [Data.gov Drive](https://drive.google.com/drive/folders/1hIhACD62lOJpjEgQdTsPNnp7rrYDUkzH) and create an [assessment document](https://drive.google.com/drive/folders/1cIeRyvUnvyX4r-BGOhJVlUDd7zExEBoO). For any Medium, High, or Critical issues, create GitHub issues in [GSA/datagov-deploy] and link to relevant bookmark within the assessment document. This allows us to keep private details secure but still track the issue on our public Kanban board.
+
+
+#### Background
+
 [Netsparker](https://www.netsparker.com/) scans come in two flavors, authenticated and unauthenticated. Authenticated scans are done with credentials, as a logged in user, while unauthenticated scans involve no credentials, just as the public internet sees the site. GSA policy is to perform unauthenticated scans monthly and authenticated scans annually. For FY20, they are trying to do authenticated scans quarterly.
 
 The scan is done based on seed URLs. Netsparker then crawls these URLs looking for issues and additional pages. The scan is time-boxed to 8 hours, so the report will only include what was found within that timeframe.
 
 More information, including contact information is available in our [meeting notes](https://docs.google.com/document/d/1CjtZZxtIi1S31IjEuDBilLgR3gBo7dj1Zgsze-OtVhY/edit).
-
-When this report is received, upload the PDF reports to the [Data.gov Drive](https://drive.google.com/drive/folders/1hIhACD62lOJpjEgQdTsPNnp7rrYDUkzH) and create an [assessment document](https://drive.google.com/drive/folders/1cIeRyvUnvyX4r-BGOhJVlUDd7zExEBoO). For any Medium, High, or Critical issues, create GitHub issues in [GSA/datagov-deploy] and link to relevant bookmark within the assessment document. This allows us to keep private details secure but still track the issue on our public Kanban board.
 
 
 ### CIS compliance scan (report from ISSO)
