@@ -64,6 +64,10 @@ Branches should be named `datagov/{upstream-version}` which allows us to easily 
 
 When there are "internal" bugfixes or features, they should be squash merged onto the fork branch to keep the number of patches small and the related changes together. When rebasing onto upstream, it can be hard to resolve merge conflicts if related changes are spread across multiple commits. Using squash commits should help.
 
+
 ## Use verbose code comments
+
+When making changes, be verbose in your comments. Remember, this repo might require it's own domain expertise and it's only touched occasionally. Assume the reader needs to be brought up to speed on how the upstream code works, why your change is necessary.
+
 ## Use clean interfaces
 ## Track the fork
