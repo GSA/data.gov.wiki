@@ -67,7 +67,13 @@ When there are "internal" bugfixes or features, they should be squash merged ont
 
 ## Use verbose code comments
 
-When making changes, be verbose in your comments. Remember, this repo might require it's own domain expertise and it's only touched occasionally. Assume the reader needs to be brought up to speed on how the upstream code works, why your change is necessary.
+When making changes, be verbose in your comments. Remember, this repo might require it's own domain expertise and it's only touched occasionally. Assume the reader needs to be brought up to speed on how the upstream code works and how your change accomplishes its goal.
 
 ## Use clean interfaces
+
+Where possible, use clean and appropriate interfaces when making changes. For example, use configuration options instead of hardcoding values. Move forked code to a helper module and import the helper where needed to reduce merge conflicts.
+
+
 ## Track the fork
+
+Create a GitHub issue to track the fork so that we can prioritize the work to upstream it against our backlog. Be sure to document _why_ the fork exists (what are the features/bugs you're addressing). It's easy to lose track of why something was forked in the first place. The original reason might not be valid anymore.
