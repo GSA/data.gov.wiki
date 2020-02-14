@@ -12,6 +12,7 @@ Managing forks requires a lot of time and resources that could be spent on deliv
 That said, we have a lot of existing forks to maintain, so here is how we should manage them.
 
 1. [Push customizations upstream](#push-customizations-upstream)
+1. [Treat a fork as any other repo](#treat-a-fork-as-any-other-repo)
 1. [Subscribe to release notifications](#subscribe-to-release-notifications)
 1. [Manage forks as a set of patches, rebase commits onto new versions](#use-rebase-instead-of-merge)
 1. [Code comments help identify what/why something was done custom](#use-verbose-code-comments)
@@ -39,6 +40,15 @@ Once the new fork branch is passing tests, it's ready to be incorporated downstr
 The goal of the fork is to get rid of the fork. We should be pushing all of our customizations upstream so that we don't have to maintain them. Ultimately it is upstream's discretion on what changes to accept or not, but there might be other ways to get rid of our forks than pushing upstream. For example, bugfixes are likely to be accepted upstream. New features might be more appropriate in a separate plugin. Maybe there is a different feature upstream that approximates what we need.
 
 Submit bug reports and feature requests upstream and keep an open dialog about the best approach to getting your changes incorporated.
+
+
+## Treat a fork as any other repo
+
+Forks are code we own and maintain. They should meet the same quality that we have for app repos that we wrote ourselves. That means forks should have automated tests with continuous integration.
+
+_TODO link to repo checklist._
+
+We should follow in the path of upstream using their existing test infrastructure where possible. If no tests exist then we should open an issue with upstream to add them, and consider implementing them ourselves.
 
 
 ## Subscribe to release notifications
