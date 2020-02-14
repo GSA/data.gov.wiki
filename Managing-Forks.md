@@ -11,12 +11,12 @@ Managing forks requires a lot of time and resources that could be spent on deliv
 
 That said, we have a lot of existing forks to maintain, so here is how we should manage them.
 
-1. Subscribe to release notifications
-1. Manage forks as a set of patches, rebase commits onto new versions
-1. Look for opportunities to get our customization merged upstream
-1. Keep in communication with upstream
-1. Code comments help identify what/why something was done custom
-1. Create clean interfaces between the core code and our modifications where possible
+1. [Push customizations upstream](#push-customizations-upstream)
+1. [Subscribe to release notifications](#subscribe-to-release-notifications)
+1. [Manage forks as a set of patches, rebase commits onto new versions](#use-rebase-instead-of-merge)
+1. [Code comments help identify what/why something was done custom](#use-verbose-code-comments)
+1. [Use clean interfaces](#use-clean-interfaces)
+1. [Track the fork in an issue](#track-the-fork)
 
 
 ### Example
@@ -34,6 +34,12 @@ _Note: There is some opaqueness to rebasing since you can't really diff two reba
 Once the new fork branch is passing tests, it's ready to be incorporated downstream.
 
 
+## Push customizations upstream
+
+The goal of the fork is to get rid of the fork. We should be pushing all of our customizations upstream so that we don't have to maintain them. Ultimately it is upstream's discretion on what changes to accept or not, but there might be other ways to get rid of our forks than pushing upstream. For example, bugfixes are likely to be accepted upstream. New features might be more appropriate in a separate plugin. Maybe there is a different feature upstream that approximates what we need.
+
+Submit bug reports and feature requests upstream and keep an open dialog about the best approach to getting your changes incorporated.
+
 
 ## Subscribe to release notifications
 
@@ -48,12 +54,6 @@ Branches should be named `datagov/{upstream-version}` which allows us to easily 
 
 When there are "internal" bugfixes or features, they should be squash merged onto the fork branch to keep the number of patches small and the related changes together. When rebasing onto upstream, it can be hard to resolve merge conflicts if related changes are spread across multiple commits. Using squash commits should help.
 
-
-
-
-## Submit PRs to be merged upstream
-
-
-## Keep in communication with upstream
-
-
+## Use verbose code comments
+## Use clean interfaces
+## Track the fork
