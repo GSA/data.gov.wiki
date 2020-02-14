@@ -1,22 +1,59 @@
-Managing forks requires a lot of time and resources. To manage a fork successfully, you need to have a lot of knowledge of the internals of a project. If you have a lot of forks, you need to know a lot of things. When the upstream releases a new version, that could be a lot of new things to learn. Instead, try to avoid forking.
+Data.gov should avoid creating forks that it then has to own and maintain. These guidelines describe how we should manage our forks in order to:
+
+- Reduce operation and maintenance burden
+- Leverage the open source community and easily incorporate fixes and improvements from upstream
+- Focus on delivering value to customers and the Data.gov mission
+
+
+## Avoid forking
+
+Managing forks requires a lot of time and resources that could be spent on delivering value to customers and building toward the Data.gov mission. To manage a fork successfully, you need to have a non-trivial amount of knowledge on the internals of a project. If you have a lot of forks, you need to know a lot of things. When the upstream releases a new version, that could be a lot of new things to learn or you might miss out on bug fixes, security improvements, and new features. Instead, try to avoid forking.
 
 That said, we have a lot of existing forks to maintain, so here is how we should manage them.
 
-1. Subscribe to release notifications.
-1. Manage custom commits as patches, using rebase instead of merge.
-1. Look for opportunities to get our customization merged upstream.
-1. Keep in communication with upstream.
-1. Code comments help identify what/why something was done custom.
-1. Create clean interfaces between the core code and our modifications where possible.
+1. Subscribe to release notifications
+1. Manage forks as a set of patches, rebase commits onto new versions
+1. Look for opportunities to get our customization merged upstream
+1. Keep in communication with upstream
+1. Code comments help identify what/why something was done custom
+1. Create clean interfaces between the core code and our modifications where possible
+
+
+### Example
+
+_TODO link to a real example to demonstrate how this works (and that it does work)._
+
+Suppose we have two features we are trying to upstream to ckanext-harvest. One feature is to allow custom templating to harvest email reports (`feature/email-templates` branch). The other is to add timeouts and retry limits to job execution (`bugfix/timeouts` branch). Each of those should be submitted upstream as separate PRs. While we are waiting for the PRs to get merged, we create two PRs for our fork branch `datagov/v1.2.0` and squash commit each onto our fork branch `datagov/v1.2.0`.
+
+Upstream requests some changes to `feature/email-templates`. If the changes are minor, we might make the change to `feature/email-templates` but not to `datagov/v1.2.0`. We'll get those changes once the feature branch is merged upstream. If the changes are major, we might want to do another PR to our fork branch and squash commit.
+
+Now suppose upstream has accepted our `bugfix/timeouts` PR. A new version is released, `v1.2.1` and we get a notification of the new version. We create a branch (`datagov/v1.2.1`) from this tag and then rebase `datagov/v1.2.0` onto `datagov/v1.2.1`. Since `bugfix/timeouts` is now already included, that commit will be dropped. Congratulations! That's one less commit we have to maintain. During this rebase, we might decide to combine a few commits or alter them so they make logical sense.
+
+_Note: There is some opaqueness to rebasing since you can't really diff two rebases between versions in a PR (although you could link to a separate diff that better summarizes changes between versions). As an alternative, it might make sense to create individual PRs for each bugfix/feature onto the fork branch, again, for each upstream release. It's a lot of work but might be more clear. We will assess this process and re-evaluate as we try it out._
+
+Once the new fork branch is passing tests, it's ready to be incorporated downstream.
+
 
 
 ## Subscribe to release notifications
 
+We should be notified of new versions of upstream via [#datagov-notifications](https://gsa-tts.slack.com/archives/CLDSWEML1). This allows us to keep up with security updates, bug fixes, and new features.
+
 
 ## Use rebase instead of merge
+
+With a fork, we are really maintaining a set of patches on top of a stable version of upstream. When a new version of upstream is released, we should be rebasing our patches on top of the new version rather than doing a traditional merge.
+
+Branches should be named `datagov/{upstream-version}` which allows us to easily switch to new versions downstream by specifying the new branch. This also keeps our fork branches separate from feature or bugfix branches which we should be submitting upstream.
+
+When there are "internal" bugfixes or features, they should be squash merged onto the fork branch to keep the number of patches small and the related changes together. When rebasing onto upstream, it can be hard to resolve merge conflicts if related changes are spread across multiple commits. Using squash commits should help.
+
+
 
 
 ## Submit PRs to be merged upstream
 
 
 ## Keep in communication with upstream
+
+
