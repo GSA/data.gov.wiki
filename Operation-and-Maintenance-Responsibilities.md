@@ -96,6 +96,12 @@ The monthly inventory report contains a spreadsheet of all of our hosts, their I
 
 When this report is received, upload the PDF reports to the [Data.gov Drive](https://drive.google.com/drive/folders/1hIhACD62lOJpjEgQdTsPNnp7rrYDUkzH) and create an [assessment document](https://drive.google.com/drive/folders/1cIeRyvUnvyX4r-BGOhJVlUDd7zExEBoO). For any Medium, High, or Critical issues, create GitHub issues in [GSA/datagov-deploy] and link to relevant bookmark within the assessment document. This allows us to keep private details secure but still track the issue on our public Kanban board.
 
+- [ ] Identify if there are any Medium, High, or Critical severity issues.
+- [ ] Upload reports to the [Data.gov Drive](https://drive.google.com/drive/folders/1hIhACD62lOJpjEgQdTsPNnp7rrYDUkzH).
+- [ ] Create an [assessment document](https://drive.google.com/drive/folders/1cIeRyvUnvyX4r-BGOhJVlUDd7zExEBoO) for summary and discussion of issues.
+- [ ] Create GitHub issues for each item in order to track progress. Keep any sensitive details in the assessment document.
+- [ ] Assign each issue to a [compliance milestone](https://github.com/GSA/datagov-deploy/milestones)
+- [ ] Create a 
 
 #### Background
 
