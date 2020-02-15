@@ -1,13 +1,14 @@
 Data.gov should avoid creating forks that it then has to own and maintain. These guidelines describe how we should manage our forks in order to:
 
-- Reduce operation and maintenance burden
 - Leverage the open source community and easily incorporate fixes and improvements from upstream
 - Focus on delivering value to customers and the Data.gov mission
+- Reduce our need for forks and contribute improvements back to the open source community
+- Reduce maintenance burden when forking is our only option
 
 
 ## Avoid forking
 
-Managing forks requires a lot of time and resources that could be spent on delivering value to customers and building toward the Data.gov mission. To manage a fork successfully, you need to have a non-trivial amount of knowledge on the internals of a project. If you have a lot of forks, you need to know a lot of things. When the upstream releases a new version, that could be a lot of new things to learn or you might miss out on bug fixes, security improvements, and new features. Instead, try to avoid forking.
+Managing forks requires a lot of time and resources that could be spent on delivering value to customers and building toward the Data.gov mission. To manage a fork successfully, you need to have a non-trivial amount of knowledge on the internals of the upstream project. If you have a lot of forks, there's a lot of code to understand and keep inyour head. When the upstream releases a new version, that could be a lot of new things to learn or you might miss out on bug fixes, security improvements, and new features. Instead, try to avoid forking.
 
 That said, we have a lot of existing forks to maintain, so here is how we should manage them.
 
