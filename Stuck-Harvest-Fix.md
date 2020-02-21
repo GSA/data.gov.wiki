@@ -37,7 +37,7 @@ If you answer "yes" to both of these, the job is probably stuck. Otherwise, let 
 ## "Unsticking" the jobs
 
 ### Restart Supervisor
-Sometimes jobs are stalled out simply because supervisor didn't restart the jobs properly, and they are no longer picking up objects in the queue. *Only restart supervisor if no objects are being processed, otherwise they will be lost and you will have to use the queries below to fix the state*. To restart supervisor, simply run `sudo supervisorctl restart all`.
+Sometimes jobs are stalled out simply because supervisor didn't restart the jobs properly, and they are no longer picking up objects in the queue. **Only restart supervisor if no objects are being processed, otherwise they will be lost and you will have to use the queries below to fix the state**. To restart supervisor, simply run `sudo supervisorctl restart all`.
 
 ### Manual SQL intervention
 
