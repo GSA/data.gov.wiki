@@ -71,6 +71,11 @@ $ dsh -g catalog-web-v1 -M sudo shuf -n 100 /var/log/ckan/ckan.error.log | sort 
 
 Record that the review was performed in our [audit log](https://docs.google.com/spreadsheets/d/1z6lqmyNxC7s5MiTt9f6vT41IS2DLLJl4HwEqXvvft40/edit). If there you find any suspicious activity, follow the [Incident Response Plan](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit).
 
+#### Issue Triage Notes
+If the aureport job never completes, here are some tips and tricks to try:
+ - Use the -c in the job like `dsh -c -g all ...` to run all boxes concurrently and record the boxes that respond. The ones that do not respond are keeping the command from finishing. You can find a complete list of machines at `/etc/dsh/group/all`
+ - If you can isolate the machines that are blocking, investigate them. Check the size of the `/var/log/audit/` folder by running `du -h /var/log/audit/`. Normal sizes that respond in a reasonable amount of time are 1-4G. If you need to remove data older than x days, use this (replace `+x` with `+30` for removing files more than 30 days old): `sudo find /var/log/audit/* -mtime +x -exec rm {} \;`
+
 
 ### Nessus host scan (report from ISSO)
 
