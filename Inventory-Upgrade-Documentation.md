@@ -18,6 +18,16 @@ No schema changes noted, very light level of improvements/fixes done. Most commi
 
 ## CKAN extension integration (necessary for inventory)
 
+Extensions
+
+* usmetadata
+
+* datajson
+
+*datastore
+
+*datapusher
+
 ## Inventory 2.8 deployment
 
 ## Inventory 2.8 production data load
