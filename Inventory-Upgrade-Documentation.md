@@ -16,17 +16,21 @@ No schema changes noted, very light level of improvements/fixes done. Most commi
 
 ## CKAN 2.8 installation
 
+Find the current working version of Inventory with CKAN 2.8 [here](https://github.com/GSA/inventory-app/tree/779d43f1ea63d9d6b18eee1460158a8a22fb2d97).
+
 ## CKAN extension integration (necessary for inventory)
 
-Extensions
+**Extension Lists with Details**
 
 * usmetadata
 
 * datajson
 
-*datastore
+* datastore
 
-*datapusher
+* datapusher
+
+* googleanalytics basic
 
 ## Inventory 2.8 deployment
 
