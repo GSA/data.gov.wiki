@@ -22,7 +22,7 @@ Find the current working version of Inventory with CKAN 2.8 [here](https://githu
 
 **Extension Lists with Details**
 
-* usmetadata
+* usmetadata - Unsuccessful: Current Branch [here](https://github.com/GSA/inventory-app/tree/usmetadata_ext)
 
 * datajson
 
