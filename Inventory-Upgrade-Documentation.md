@@ -24,6 +24,8 @@ Find the current working version of Inventory with CKAN 2.8 [here](https://githu
 
 * usmetadata - Unsuccessful: Current Branch [here](https://github.com/GSA/inventory-app/tree/usmetadata_ext)
 
+**Known error/blocker**: "[redirect](https://github.com/GSA/USMetadata/blob/master/ckanext/usmetadata/plugin.py)" is no longer a function in the ckan [base library](https://github.com/ckan/ckan/blob/master/ckan/lib/base.py) that was called in the script. 
+
 * datajson
 
 * datastore
