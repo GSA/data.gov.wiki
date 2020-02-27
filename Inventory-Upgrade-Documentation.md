@@ -26,8 +26,8 @@ Find the current working version of Inventory with CKAN 2.8 [here](https://githu
 |     datajson   |                |                |                          |
 |     datastore  |     Successful |       Merging to CKAN 2.8 branch     |         None                 |
 |     datapusher |                |                |                          |
-|     googleanalyticsbase |                |                |                          |
-
+|     googleanalyticsbase |      Successful(ish)  |     [here](https://github.com/GSA/inventory-app/tree/googleanalytics_base)           |           Are there supposed to be id's set? See [documentation](https://github.com/GSA/ckanext-googleanalyticsbasic)               |
+ 
 ## Inventory 2.8 deployment
 
 ## Inventory 2.8 production data load
