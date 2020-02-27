@@ -26,7 +26,7 @@ Find the current working version of Inventory with CKAN 2.8 [here](https://githu
 |     datajson   |     Successful |    Merging to CKAN 2.8 branch        |         None                 |
 |     datastore  |     Successful |       Merging to CKAN 2.8 branch     |         None                 |
 |     datapusher |     Pending Tests |   [here](https://github.com/GSA/inventory-app/tree/datapusher_ext)    | None   |
-|     googleanalyticsbase |      Successful  |     Merging to production           |        None       |
+|     googleanalyticsbase |      Successful  |     Merging to CKAN 2.8 Branch           |        None       |
  
 ## Inventory 2.8 deployment
 
