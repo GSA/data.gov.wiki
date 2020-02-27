@@ -23,7 +23,7 @@ Find the current working version of Inventory with CKAN 2.8 [here](https://githu
 | Extension Name | Current Status | Current Branch | Known Blockers (if any) |
 | -------------- | -------------- | -------------- | ----------------------- |
 |   usmetadata   |  Unsuccessful  | [here](https://github.com/GSA/inventory-app/tree/usmetadata_ext)|   "[redirect](https://github.com/GSA/USMetadata/blob/master/ckanext/usmetadata/plugin.py)" is no longer a function in the [ckan base library](https://github.com/ckan/ckan/blob/master/ckan/lib/base.py) that was called in the script.      |
-|     datajson   |                |                |                          |
+|     datajson   |     Successful |    Merging to CKAN 2.8 branch        |         None                 |
 |     datastore  |     Successful |       Merging to CKAN 2.8 branch     |         None                 |
 |     datapusher |                |                |                          |
 |     googleanalyticsbase |      Successful(ish)  |     [here](https://github.com/GSA/inventory-app/tree/googleanalytics_base)           |           Are there supposed to be id's set? See [documentation](https://github.com/GSA/ckanext-googleanalyticsbasic)               |
