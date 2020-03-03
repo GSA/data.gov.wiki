@@ -37,7 +37,7 @@ If you answer "yes" to both of these, the job is probably stuck. Otherwise, let 
 ## "Unsticking" the jobs
 
 ### Restart Supervisor
-Sometimes jobs are stalled out simply because supervisor didn't restart the jobs properly, and they are no longer picking up objects in the queue. **Only restart supervisor if no objects are being processed, otherwise they will be lost and you will have to use the queries below to fix the state**. To restart supervisor, simply run `sudo supervisorctl restart all`.
+Sometimes jobs are stalled out simply because supervisor didn't restart the jobs properly, and they are no longer picking up objects in the queue. **Only restart supervisor if no objects are being processed, otherwise they will be lost and you will have to use the queries below to fix the state** (see log files in `/var/log/`, check latest log date). To restart supervisor, simply run `sudo supervisorctl restart all`. If a gather or harvest_run jobs are running (check the log files `/var/log/gather-consumer.log` and `/var/log/harvest_run.log`), you can restart just the fetch processes: `sudo supervisorctl restart harvest-fetch:*`
 
 ### Manual SQL intervention
 
