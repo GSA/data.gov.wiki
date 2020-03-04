@@ -20,13 +20,15 @@ Find the current working version of Inventory with CKAN 2.8 [here](https://githu
 
 ## CKAN extension integration (necessary for inventory)
 
-| Extension Name | Current Status | Current Branch | Known Blockers (if any) | Tests Created? |
-| -------------- | -------------- | -------------- | ----------------------- | -------------- |
-|   usmetadata   |  Unsuccessful  | [here](https://github.com/GSA/inventory-app/tree/usmetadata_ext)|   "[redirect](https://github.com/GSA/USMetadata/blob/master/ckanext/usmetadata/plugin.py)" is no longer a function in the [ckan base library](https://github.com/ckan/ckan/blob/master/ckan/lib/base.py) that was called in the script.      | No |
-|     datajson   |     Successful |    Merging to CKAN 2.8 branch        |         None                 | No |
-|     datastore  |  Unsuccessful |   [here](https://github.com/GSA/inventory-app/tree/datastore_ext)    |  Needs db created/configured | No |
-|     datapusher |     Pending Tests |   [here](https://github.com/GSA/inventory-app/tree/datapusher_ext)  | None   | No |
-| googleanalyticsbase |      Successful  |     Merging to CKAN 2.8 Branch           |        None       | Yes |
+Each extension has been tested. The reduce fork tickets are being worked as part of the "reduce fork ticket" epic. Others are part of the "Inventory CKAN 2.8" epic.
+
+| Extension Name | Current Status | Current Branch | Known Blockers (if any) | Tests Created? | Reduce Fork Ticket |
+| -------------- | -------------- | -------------- | ----------------------- | -------------- | ------------------ |
+|   usmetadata   |  Reduce Fork Ticket  | [here](https://github.com/GSA/inventory-app/tree/usmetadata_ext)|   "[redirect](https://github.com/GSA/USMetadata/blob/master/ckanext/usmetadata/plugin.py)" is no longer a function in the [ckan base library](https://github.com/ckan/ckan/blob/master/ckan/lib/base.py) that was called in the script.      | No | [Ticket](https://github.com/GSA/datagov-deploy/issues/1424) |
+|     datajson   |     Needs Tests |    [here](https://github.com/GSA/inventory-app/tree/datajson_ext)        |         None                 | No | None |
+|     datastore  |  See Blocker |   [here](https://github.com/GSA/inventory-app/tree/datastore_ext)    |  Needs db created/configured | No | None |
+|     datapusher |    Reduce Fork Ticket |   [here](https://github.com/GSA/inventory-app/tree/datapusher_ext)  | None   | No | [Ticket](https://github.com/GSA/datagov-deploy/issues/1422) |
+| googleanalyticsbase |      Done  |     Merged      |        None       | Yes | None |
  
 ## Inventory 2.8 deployment
 
