@@ -26,7 +26,7 @@ Each extension has been tested. The reduce fork tickets are being worked as part
 | -------------- | -------------- | -------------- | ----------------------- | -------------- | ------------------ |
 |   usmetadata   |  Reduce Fork Ticket  | [here](https://github.com/GSA/inventory-app/tree/usmetadata_ext)|   "[redirect](https://github.com/GSA/USMetadata/blob/master/ckanext/usmetadata/plugin.py)" is no longer a function in the [ckan base library](https://github.com/ckan/ckan/blob/master/ckan/lib/base.py) that was called in the script.      | No | [Ticket](https://github.com/GSA/datagov-deploy/issues/1424) |
 |     datajson   |     Reduce Fork Ticket |    [here](https://github.com/GSA/inventory-app/tree/datajson_ext)        |         None                 | No | [Ticket](https://github.com/GSA/datagov-deploy/issues/1429) |
-|     datastore  |  See Blocker |   [here](https://github.com/GSA/inventory-app/tree/datastore_ext)    |  Needs db created/configured | No | None |
+|     datastore  |  See Blocker |   Create with [this ticket](https://github.com/GSA/datagov-deploy/issues/1435)    |  Needs db created/configured | No | None |
 |     datapusher |    Reduce Fork Ticket |   [here](https://github.com/GSA/inventory-app/tree/datapusher_ext)  | None   | No | [Ticket](https://github.com/GSA/datagov-deploy/issues/1422) |
 | googleanalyticsbase |      Done  |     Merged      |        None       | Yes | None |
  
