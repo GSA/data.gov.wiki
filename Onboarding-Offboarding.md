@@ -17,6 +17,9 @@ Team members are required to read these. In some cases they describe essential p
 
 
 ## Resources
+
+These resources are _optional_ but helpful background reading. It's good to know these exist so you can reach for them when needed.
+
 - [18F Handbook](https://handbook.18f.gov/) contains useful information about TTS, how we work, and tools we use.
 - [datagov-deploy](https://github.com/GSA/datagov-deploy) is our primary GitHub repository.
 - The [Runbook](https://github.com/GSA/datagov-deploy/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
