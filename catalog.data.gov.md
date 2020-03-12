@@ -103,7 +103,7 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
 
       $ ansible -m service -a 'name=apache2 state=reloaded' -f 1 catalog-web-v1
 
-- [ ] For any individual failed hosts, use `retry_ssh.sh` to repeatedly retry the apache2 restart on the host. Run this in a tmux session to prevent disconnects.
+- [ ] For any individual failed hosts, use `retry_ssh.sh` ([source](https://gist.github.com/adborden/45b999e37f872aaeeab98724099ca6cf)) to repeatedly retry the apache2 restart on the host. Run this in a tmux session to prevent disconnects.
 
       $ ./retry_ssh.sh $host sudo service apache2 restart
 
