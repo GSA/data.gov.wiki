@@ -45,7 +45,7 @@ When a report comes in, evaluated its severity. If it is non-critical, let the B
 If the report is critical, confirm it is legit before responding to the report.
 
 
-## Automated dependency updates (ad-hoc GitHub PRs)
+### Automated dependency updates (ad-hoc GitHub PRs)
 
 GitHub offers a service ([dependabot](https://dependabot.com/)) that will scan the dependencies of our GitHub repos and publish [Pull Requests](https://github.com/GSA/inventory-app/pull/16) to update dependencies. In some cases, these address security vulnerabilities and should be reviewed and merged as soon as possible.
 
