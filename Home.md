@@ -13,6 +13,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 - [[DNS]]
 - [[Email]]
 - [[TLS/SSL Certificates]]
+- [[Metrics]]
 
 
 ## CKAN harvesting
