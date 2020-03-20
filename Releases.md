@@ -91,12 +91,12 @@ Let the team know you are releasing the application in the release thread.
 
 ### Deploy to staging
 
-Deploy to staging, following the same deploy instructions as before. Verify the application is up.
+Deploy to staging, following the same deploy instructions as before. Verify the application is up. If any hosts were down during the deploy, open an issue to track this. When the host recovers, we should deploy the latest software to it immediately to avoid any mismatched versions in service.
 
 
 ### Deploy to production
 
-Deploy to production, following the same deploy instructions as before. Verify the application is up.
+Deploy to production, following the same deploy instructions as before. Verify the application is up. If any hosts were down during the deploy, open an issue to track this. When the host recovers, we should deploy the latest software to it immediately to avoid any mismatched versions in service.
 
 Congratulations!
 
