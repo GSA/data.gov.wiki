@@ -1,6 +1,6 @@
 We release to production at the end of every sprint (usually the last Tuesday/Wednesday). There are a few steps that need to happen in order to release.
 
-As part of platform release, we will release the applications individually. If you only want to release a single application, jump to [application release](#application-release).
+The platform release includes deployment of the individual applications. If you only want to release a single application, jump to [application release](#application-release).
 
 
 ## Platform release
