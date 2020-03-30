@@ -66,7 +66,6 @@ If any additional fixes are necessary, they should be created as hotfixes.
 Instead of releasing the entire platform, you can also release an application as a one-off. If there is a security or compliance fix, we may release an application once the change is merged instead of waiting for the platform deploy at the end of the sprint.
 
 1. Deploy to sandbox
-1. Merge the release PR
 1. Announce the release
 1. Deploy to staging
 1. Deploy to production
@@ -77,11 +76,6 @@ Instead of releasing the entire platform, you can also release an application as
 Deploy to the sandbox environment. Instructions for deploying are provided in [datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Instead of running the `site.yml` playbook which deploys the entire platform, you only need to run the appropriate [application playbook](https://github.com/GSA/datagov-deploy#application-playbooks).
 
 Once deployed, verify with manual testing the application is up and working correctly. If any fixes are necessary, submit them as PRs.
-
-
-### Merge the release PR
-
-Once everything is deploying successfully and verified, you can merge the release PR.
 
 
 ### Announce the release
