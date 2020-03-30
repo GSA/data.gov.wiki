@@ -1,3 +1,5 @@
+_This page is no longer up to date. Please see [#1461](https://github.com/gsa/datagov-deploy/issues/1461)._
+
 This page describes our ongoing notes and planning around upgrading Catalog to CKAN 2.8.
 
 
