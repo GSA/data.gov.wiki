@@ -17,7 +17,7 @@ The platform release includes deployment of the individual applications. If you 
 
 ### Create the release PR
 
-Create the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_date` is the date specifier for the Sprint e.g. 20191213.
+Before creating the release PR, you should make sure that the `requirements-freeze` file has been updated in the catalog app. If it has, then create the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_date` is the date specifier for the Sprint e.g. 20191213.
 
        $ git fetch
        $ git checkout -b release/$release_date origin/develop
