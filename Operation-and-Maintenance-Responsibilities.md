@@ -71,11 +71,26 @@ The jumpboxes are excluded from this playbook. Once the playbook completes, rebo
     $ sudo shutdown -r now
 
 
-### Triaging system alerts (ad-hoc email)
+### Update notifications (slack #datagov-notifications)
+
+In order to keep up-to-date with third-party open source libraries, we subscribe to updates. GitHub [dependabot](https://dependabot.com/) handles some of these, but not all. The goal is not to be on the bleeding edge of these technologies. The goal is to not lag so far behind that when we _must_ update, the work is not insurmountable.
+
+- [ ] Assess if the library/dependency/role should be updated. Emoji :heavy_check_mark: the notification so we know it's been triaged.
+- [ ] Create a GH issue if the work involved is non-trivial.
+
+
 ### Host notifications (ad-hoc email)
+
+Each host in the BSP environment generates email notifications for various OS processes. The most common of these is errors in cron jobs.
+
+- [ ] Create a GH issue to track.
+- [ ] If urgent, raise the issue in [#datagov-deploy].
+
+
+### Triaging system alerts (ad-hoc email)
 ### WordPress broken links report (daily email report)
 ### Dedupe report (daily email report)
-### Update notifications (slack #datagov-notifications)
+
 
 
 ## Weekly
