@@ -26,6 +26,7 @@ The Triage person is expected to be dedicated, full-time, to the Triage role ove
 Inbound requests from the public are sent to datagov@. The customer support folks manage and respond to these requests. When a technical fix or response is needed it is escalated to datagovhelp@ where the Operations and Maintenance (O&M) point of contact should triage the request.
 
 - [ ] Create a [GH issue](https://github.com/GSA/datagov-deploy/issues/new/choose) for any support issue requiring more than 30 minutes of work.
+- [ ] If urgent, raise the issue in [#datagov-devsecops](https://gsa-tts.slack.com/archives/C2N85536E).
 
 
 ### Vulnerable dependency notifications (daily email reports)
