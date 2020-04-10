@@ -25,13 +25,17 @@ The Triage person is expected to be dedicated, full-time, to the Triage role ove
 
 Inbound requests from the public are sent to datagov@. The customer support folks manage and respond to these requests. When a technical fix or response is needed it is escalated to datagovhelp@ where the Operations and Maintenance (O&M) point of contact should triage the request.
 
+- [ ] If urgent, raise the issue in [#datagov-devsecops].
 - [ ] Create a [GH issue](https://github.com/GSA/datagov-deploy/issues/new/choose) for any support issue requiring more than 30 minutes of work.
-- [ ] If urgent, raise the issue in [#datagov-devsecops](https://gsa-tts.slack.com/archives/C2N85536E).
+
 
 
 ### Vulnerable dependency notifications (daily email reports)
 
 [Snyk](https://app.snyk.io/org/data.gov) and GitHub send daily reports of outdated dependencies with known vulnerabilities. In some cases, a PR is automatically generated. In other cases, we must manually update the dependencies. Because these may represent a security issue to Data.gov, these should be triaged and addressed quickly.
+
+- [ ] Create a pull request to update the affected dependencies.
+- [ ] If the vulnerability is valid and critical, or if the dependencies cannot be addressed immediately, raise this in [#datagov-devsecops]
 
 
 ### Harvest job report (daily email report)
@@ -43,9 +47,11 @@ If items in the queue are older than a few days, the queue should be addressed. 
 
 Security researchers may find security vulnerabilities in Data.gov and report them through our [vulnerability disclosure policy](https://hackerone.com/tts). These are reported to HackerOne, our bug bounty service.
 
-When a report comes in, evaluated its severity. If it is non-critical, let the Bug Bounty team triage and confirm it for us. Once confirmed, a tracking issue should be created in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy/issues/new/choose) and link to the bug bounty report. Please keep any sensitive information out of GitHub.
+When a report comes in, evaluate its severity. 
 
-If the report is critical, confirm it is legit before responding to the report.
+- [ ] If it is non-critical, let the Bug Bounty team triage and confirm it for us. Once confirmed, a tracking issue should be created in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy/issues/new/choose) and link to the bug bounty report. Please keep any sensitive information out of GitHub.
+- [ ] If the report is critical, confirm it is legit and raise it in [#datagov-devsecops].
+
 
 
 ### Automated dependency updates (ad-hoc GitHub PRs)
@@ -171,4 +177,6 @@ Our ISSO usually initiates this exercise. This is a table-top exercise where we 
 
 The next test is scheduled for Friday, Nov 22, 2019.
 
+
+[#datagov-devsecops]: https://gsa-tts.slack.com/archives/C2N85536E
 [GSA/datagov-deploy]: https://github.com/GSA/datagov-deploy
