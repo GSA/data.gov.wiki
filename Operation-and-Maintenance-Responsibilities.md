@@ -16,7 +16,7 @@ The Triage person is responsible for watching notifications and triaging any req
 
 The Triage role is not about _doing_ the work of O&M but making sure the work is _tracked_ and scheduled appropriately.
 
-The Triage person is expected to be dedicated, full-time, to the Triage role over the course of the week. If there are no notifications to respond to, the Triage person should look at tech debt stories that make it easier for themselves and others to perform the triage role. The Triage person may also pick up feature work as long as they have bandwidth to do so.
+The Triage person is expected to be dedicated, full-time, to the Triage role over the course of the week. Majority of the work involves watching notification channels (email and slack). If there are no notifications to respond to, the Triage person should look at tech debt stories that make it easier for themselves and others to perform the triage role. The Triage person may also pick up feature work as long as they have bandwidth to do so.
 
 
 ## Ad-hoc/daily
