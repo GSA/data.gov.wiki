@@ -36,6 +36,7 @@ The actual command to deploy to sandbox is slightly different than the BSP envir
 
     $ ansible-playbook site.yml --inventory inventories/ci --skip-tags database
 
+*Note:* Until [this issue](https://github.com/GSA/datagov-deploy/issues/1552) gets resolved, the command to run playbooks in sandbox is `pipenv run ansible-playbook site.yml --inventory inventories/ci --skip-tags database --limit '!inventory-2-8-web1tf.internal.ci.datagov.us'`.
 
 ### Announce the release
 
