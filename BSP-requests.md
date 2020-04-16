@@ -23,4 +23,4 @@ For NetScaler changes:
 
 ## Urgent requests
 
-For urgent issues, like a production outage, file an [Incident](https://gsa.service-now.com/sp?id=get_help&sys_id=6a0129e16f08060092239d4eae3ee46c) (Report Something Broken) instead. Include "Please route to BSP.Infrastructure" in the description. If you don't get a quick response, email bsp-support@ with "[Urgent]" in the subject line and include the ticket number and description of the issue.
+For urgent issues, like a production outage or a server being offline (even if backup is working), file an [Incident](https://gsa.service-now.com/sp?id=get_help&sys_id=6a0129e16f08060092239d4eae3ee46c) (Report Something Broken) instead. Include "Please route to BSP.Infrastructure" in the description. If you don't get a quick response, email bsp-support@ with "[Urgent]" in the subject line and include the ticket number and description of the issue.
