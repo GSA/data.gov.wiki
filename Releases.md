@@ -32,11 +32,10 @@ Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/da
 
 _TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
 
-The actual command to deploy to sandbox is slightly different than the BSP environments.
+The actual command to deploy to sandbox is slightly different than the BSP environments. The Inventory app is not in a fully working state, so we run a subset of playbooks. See issues [#1552](https://github.com/GSA/datagov-deploy/issues/1552) [#1061](https://github.com/gsa/datagov-deploy/issues/1061)
 
-    $ ansible-playbook site.yml --inventory inventories/ci --skip-tags database
+    $ ansible-playbook --inventory inventories/ci --limit '!inventory-2-8-web1tf.internal.ci.datagov.us' common.yml dashboard.yml wordpress.yml catalog.yml 
 
-*Note:* Until [this issue](https://github.com/GSA/datagov-deploy/issues/1552) gets resolved, the command to run playbooks in sandbox is `pipenv run ansible-playbook site.yml --inventory inventories/ci --skip-tags database --limit '!inventory-2-8-web1tf.internal.ci.datagov.us'`.
 
 ### Announce the release
 
