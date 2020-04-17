@@ -6,8 +6,8 @@ This document describes what secret credentials we maintain and how to rotate th
 
 ## Ansible Vault
 
-_TODO maintain one key per environment, with playbook level vault encrypted with all keys._
-
+You'll need both the existing key and the new key. Run this command in `datagov-deploy`. 
+`find . -name vault.yml | xargs ansible-vault rekey`
 
 ## SSH root keys
 
