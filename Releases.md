@@ -39,8 +39,7 @@ The actual command to deploy to sandbox is slightly different than the BSP envir
 
 ### Announce the release
 
-Announce the release in #datagov-devsecops and start a thread for discussion. Keep any announcements or discussion in this thread where possible. This helps to keep everyone on the same page and easily refer back to discussion on past releases.
-
+Announce the release in #datagov-devsecops and start a thread for discussion. Make sure to announce the date of the release to make it easier for the next person to find this thread. Keep any announcements or discussion in this thread where possible. This helps to keep everyone on the same page and easily refer back to discussion on past releases.
 
 ### Deploy to staging
 
