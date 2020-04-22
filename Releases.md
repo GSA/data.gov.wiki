@@ -7,6 +7,7 @@ The platform release includes deployment of the individual applications. If you 
 
 ### Overview
 
+1. Familiarize yourself with the previous release notes
 1. Create the release PR
 1. Deploy to sandbox
 1. Announce the release
@@ -14,6 +15,8 @@ The platform release includes deployment of the individual applications. If you 
 1. Merge the release PR
 1. Deploy to production
 
+### Skim Previous Release's Notes
+Familiarize yourself with the previous release notes issue ticket and the threads for the sandbox, staging, and production release threads in #datagov-devsecops. These will be great reference points when you encounter errors.
 
 ### Create the release PR
 
