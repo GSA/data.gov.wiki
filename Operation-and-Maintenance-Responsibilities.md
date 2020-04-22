@@ -45,7 +45,7 @@ If items in the queue are older than a few days, the queue should be addressed. 
 
 ### Bug bounty report (ad-hoc email)
 
-Security researchers may find security vulnerabilities in Data.gov and report them through our [vulnerability disclosure policy](https://hackerone.com/tts). These are reported to HackerOne, our bug bounty service.
+Security researchers may find security vulnerabilities in Data.gov and report them through our [vulnerability disclosure policy](https://hackerone.com/tts). These are reported to HackerOne, our bug bounty service. Many reports are false positives, out of scope, or mis-assigned to data.gov, so it is important to triage before taking action.
 
 When a report comes in, evaluate its severity. 
 
