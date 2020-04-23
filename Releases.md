@@ -37,7 +37,7 @@ _TODO: this should be unnecessary with [Continuous Deployment](https://github.co
 
 The actual command to deploy to sandbox is slightly different than the BSP environments. The Inventory app is not in a fully working state, so we run a subset of playbooks. See issues [#1552](https://github.com/GSA/datagov-deploy/issues/1552) [#1061](https://github.com/gsa/datagov-deploy/issues/1061)
 
-    $ ansible-playbook --inventory inventories/ci --limit '!inventory-2-8-web1tf.internal.ci.datagov.us' common.yml dashboard-web.yml catalog.yml 
+    $ ansible-playbook --inventory inventories/ci --limit '!inventory-2-8-web1tf.internal.ci.datagov.us' common.yml dashboard-web.yml catalog.yml datagov-web.yml
 
 
 ### Announce the release
