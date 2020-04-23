@@ -58,6 +58,8 @@ Once all release fixes have been reviewed and merged to the release branch, upda
 
 Deploy the master branch to BSP production following instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Manually verify that all applications are up and working correctly. Verify that MAX.gov authentication is working on all applications.
 
+If any changes were made to the release branch throughout the deployment process, then create a back-merge PR into develop. [Example](https://github.com/GSA/datagov-deploy/pull/1566)
+
 Congratulations!
 
 If any additional fixes are necessary, they should be created as hotfixes.
