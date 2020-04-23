@@ -8,6 +8,7 @@ The platform release includes deployment of the individual applications. If you 
 ### Overview
 
 1. Familiarize yourself with the previous release notes
+1. Release static sites
 1. Create the release PR
 1. Deploy to sandbox
 1. Announce the release
@@ -17,6 +18,16 @@ The platform release includes deployment of the individual applications. If you 
 
 ### Skim Previous Release's Notes
 Familiarize yourself with the previous release notes issue ticket and the threads for the sandbox, staging, and production release threads in #datagov-devsecops. These will be great reference points when you encounter errors.
+
+### Release static sites
+
+Data.gov maintains a handful of static websites that are hosted on [Federalist](https://federalist.18f.gov/) and are released outside of the platform deploy. Their deployment is controlled entirely by GitHub branches. In order to release, just create a PR from `develop` -> `master`, have a team member approve, and merge the PR.
+
+   - [GSA/resources.data.gov](https://github.com/GSA/resources.data.gov/compare/master...develop)	
+   - [GSA/data-strategy](https://github.com/GSA/data-strategy/compare/master...develop)	
+   - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop)	
+   - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop)
+
 
 ### Create the release PR
 
