@@ -39,7 +39,7 @@ Once those 2 PR's are created (can ignore if no changes occurred), then create t
        $ git checkout -b release/$release_date origin/develop
        $ git push -u origin HEAD
 
-Next, create a **draft** PR for the release branch. Use `master` as the base branch ([example](https://github.com/GSA/datagov-deploy/pull/1165)).
+Next, create a **draft** PR for the release branch into `master` ([example](https://github.com/GSA/datagov-deploy/pull/1165)).
 
 
 ### Deploy to sandbox
