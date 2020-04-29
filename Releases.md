@@ -31,7 +31,7 @@ Data.gov maintains a handful of static websites that are hosted on [Federalist](
 
 ### Create the release PR
 
-Before creating the release PR, you will need to create a PR for inventory-app and catalog-app. You will need to validate that master is in a working state for both by running `make test`. Once that is validated, use `make requirements` to update the production requirements file (validate that the new file is correct in respect to `repoze` library!). Make a PR with those changes into master.
+Before creating the release PR, you will need to create a PR for inventory-app and catalog-app. You will need to validate that master is in a working state for both by running `make test`. Once that is validated, use `make requirements` to update the production requirements file ([validate that the new file is correct in respect to `repoze` library!](https://github.com/GSA/inventory-app#docker-compose-commands)). Make a PR with those changes into master.
 
 Once those 2 PR's are created (can ignore if no changes occurred), then create the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_date` is the date specifier for the Sprint e.g. 20191213.
 
