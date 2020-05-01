@@ -48,7 +48,7 @@ To manually force a completion of a harvest job, the harvest object records in t
 1. Mark any harvest jobs that were not started properly as New.
 1. _(automated)_ `harvest run` will see the errored tasks and cleanup or restart jobs as appropriate.
 
-### Get harvest_job_id's for running jobs
+#### Get harvest_job_id's for running jobs
 A few of the queries below require a unique harvest_job_id. Below is the query to get id's by job.
 
 ```sql
