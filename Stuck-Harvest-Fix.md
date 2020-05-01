@@ -48,6 +48,21 @@ To manually force a completion of a harvest job, the harvest object records in t
 1. Mark any harvest jobs that were not started properly as New.
 1. _(automated)_ `harvest run` will see the errored tasks and cleanup or restart jobs as appropriate.
 
+### Get harvest_job_id's for running jobs
+A few of the queries below require a unique harvest_job_id. Below is the query to get id's by job.
+
+```sql
+SELECT harvest_source.title,
+harvest_object.state,
+harvest_object.harvest_job_id,
+COUNT(*)
+FROM harvest_object
+LEFT JOIN harvest_source
+ON harvest_source.id = harvest_object.harvest_source_id
+WHERE
+harvest_job_id IN (SELECT id FROM harvest_job WHERE status = 'Running')
+GROUP BY 1, 2, 3;
+```
 
 #### Create error descriptions for unprocessed/stuck tasks
 
