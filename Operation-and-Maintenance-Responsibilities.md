@@ -125,8 +125,9 @@ Nessus are OS-level scans for common vulnerability classes. The Nessus agent run
 - [ ] Triage Critical, High, and Moderate items in the report (we ignore Low and Info items).
 - [ ] If any GH issues are created, link to the report in Google Drive.
 
-Occasionally there is an issue with the agent.
+Occasionally there is an issue with the agent. 
 
+The report may only provide an IP address for the given issue. Reference [this google sheet](https://docs.google.com/spreadsheets/d/1ZYahWuDasufr8VXCHJSlrXHB6-UYk7g2agU87MMKnCk/edit#gid=1724757408) for the appropriate host.
 
 ## Monthly
 
