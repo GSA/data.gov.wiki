@@ -88,6 +88,13 @@ Each host in the BSP environment generates email notifications for various OS pr
 
 
 ### Triaging system alerts (ad-hoc email)
+
+You will get system alerts if any of the conditions are met that warn of an upcoming outage. If there is an outage, address accordingly and triage. Acknowledge the alarm in the #datagov-alerts slack channel.
+
+For catalog memory, follow the [steps in this guide](https://github.com/GSA/datagov-deploy/wiki/catalog.data.gov#rapid-consumption-of-memory)
+
+You may need to create a ticket with BSP. These are the steps for [submitting a BSP request](https://github.com/GSA/datagov-deploy/wiki/BSP-requests)
+
 ### WordPress broken links report (daily email report)
 ### Dedupe report (daily email report)
 
