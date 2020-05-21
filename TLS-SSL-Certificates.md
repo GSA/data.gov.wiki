@@ -52,9 +52,20 @@ Open a Service Now ticket for [GSA SSL certificate](https://gsa.service-now.com/
 
 For production site certificates, you want to request an **external** certificate. For all other certificates, you want to request an **internal** certificate.
 
-You will be filling in a lot of redundant information that is included in the CSR.
+You will be filling in a lot of redundant information that is included in the CSR. You can inspect the CSR for this information:
 
-Attach the CSR to the ticket.
+    $ openssl req -text -noout -in gen-csr-out/data.gov.csr
+
+Some additional fields not in the CSR:
+
+Field | Value
+----- | -----
+Enhanced Key Usage | Server Authentication (1.3.6.1.5.5.7.3.1)
+Responsible SSO | Federal Acquisition Services (Q)
+FISMA System | Data.gov
+Application Team | FCS Team Approval
+
+Submit the form. Once the request is created you can attach the CSR. _Note: On May 20th, 2020 it was not accepting `.csr` extensions, so I appended `.txt` before I could upload the CSR._
 
 
 ## 3. Installing the certificate and key
