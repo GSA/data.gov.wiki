@@ -19,6 +19,8 @@ Each environment will need a site certificate and a host certificate. Wildcard c
 
 `gen-csr.sh` reads Subject Alternative Names (SANs) from stdin to create a single certificate. Files are generated in `gen-csr-out`, including the key and CSR.
 
+Once generated, upload the `.key` file to [Google Drive](https://drive.google.com/drive/folders/1vMCI5YXvVklSZTEohfnZke04upo8qdJc). Use Drive's file versioning feature to update the existing file rather than creating a new one (right-click and select Manage Versions).
+
 
 ### SANs for site certificates
 
@@ -70,8 +72,8 @@ Submit the form. Once the request is created you can attach the CSR. _Note: On M
 
 ## 3. Installing the certificate and key
 
-Provisioning the certificate may take a few days. Once provisioned, the certificate will be attached to the Service Now ticket. The GSA certificate is in PEM format and should be installed with the key generated in step 1.
+Provisioning the certificate may take a few days. Once provisioned, the certificate will be attached to the Service Now ticket. The GSA certificate is in PEM format and should be installed with the key generated in step 1. Make sure the certificate and key are uploaded to [Google Drive](https://drive.google.com/drive/folders/1vMCI5YXvVklSZTEohfnZke04upo8qdJc). 
 
-Host certificate and keys should be added to the ansible inventory as `default_tls_host_certificate` and `default_tls_host_key`, respectively.
+Host certificate and keys should be added to the Ansible inventory as `default_tls_host_certificate` and `default_tls_host_key`, respectively.
 
 Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
