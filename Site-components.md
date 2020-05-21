@@ -98,12 +98,7 @@ Production | [labs.data.gov/dashboard](https://labs.data.gov/dashboard)
 Staging  | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov)
 CI | [dashboard.ci.datagov.us](https://dashboard.ci.datagov.us)
 
-## Static sites
+## [[Static sites]]
 
 These static sites are hosted on [Federalist](https://federalist.18f.gov).
-
-- [federation.data.gov](https://federation.data.gov/) ([staging](https://federation-staging.data.gov/))
-- [resources.data.gov](https://resources.data.gov/) ([staging](https://resources-staging.data.gov/))
-- [sdg.data.gov](https://sdg.data.gov/) ([staging](https://sdg-staging.data.gov/))
-- [strategy.data.gov](https://strategy.data.gov/) ([staging](https://strategy-staging.data.gov/))
 
