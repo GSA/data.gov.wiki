@@ -2,7 +2,7 @@ _Note: This document mostly applies to the BSP environment. For AWS Sandbox envi
 
 For Data.gov, we use GSA provisioned certificates in the BSP environment. Site certificates cover "public" network facing components like load balancers or CDNs. Host certificates are installed on each host to provide transport encryption between hosts within the network, which is required for security compliance.
 
-Production site certificates are _external_ GSA certificates while non-production site certificates are _internal_ GSA certificates. All host certificates are _internal_ GSA certificates.
+Production site certificates are _external_ GSA certificates while non-production/staging site certificates are _internal_ GSA certificates. All host certificates are _internal_ GSA certificates.
 
 The process for getting (or updating) a certificate is as follows:
 
