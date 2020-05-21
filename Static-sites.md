@@ -13,6 +13,8 @@ Static sites are statically generated websites hosted on [Federalist](https://fe
 
 Common alerts we see for static sites.
 
-Check recent builds in the [Federalist](https://federalistapp.18f.gov/sites) app.
+Check recent builds for errors in the [Federalist](https://federalistapp.18f.gov/sites) app.
 
-Check with [#federalist-support](https://gsa-tts.slack.com/archives/C1NUUGTT5) or [federalist-support@gsa.gov](mailto:federalist-support@gsa.gov).
+Consider triggering a manual rebuild.
+
+Reach out to [#federalist-support](https://gsa-tts.slack.com/archives/C1NUUGTT5) or [federalist-support@gsa.gov](mailto:federalist-support@gsa.gov).
