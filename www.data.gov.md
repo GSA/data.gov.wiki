@@ -25,3 +25,6 @@ Then, create a compressed archive.
     $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-wordpress.sql.gz
 
 Supply the content of `$DB_PASSWORD` when prompted. You can use `scp` to retrieve the file.
+
+
+## Alert conditions
