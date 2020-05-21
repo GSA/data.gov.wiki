@@ -36,3 +36,6 @@ Services:
 The import script will happily [create duplicates](https://github.com/GSA/ckanpyimport/issues/4), so if there are any existing datasets in the organization, you probably should delete them all first.
 
 Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your session does not interrupt the script. The script can take a while depending on how many packages need to be imported (~2 hours for 1000 datasets). You should also test against staging before running against production.
+
+
+## Alert conditions
