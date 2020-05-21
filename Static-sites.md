@@ -1,0 +1,18 @@
+Static sites are statically generated websites hosted on [Federalist](https://federalist.18f.gov).
+
+
+## Environments
+
+- [federation.data.gov](https://federation.data.gov/) ([staging](https://federation-staging.data.gov/))
+- [resources.data.gov](https://resources.data.gov/) ([staging](https://resources-staging.data.gov/))
+- [sdg.data.gov](https://sdg.data.gov/) ([staging](https://sdg-staging.data.gov/))
+- [strategy.data.gov](https://strategy.data.gov/) ([staging](https://strategy-staging.data.gov/))
+
+
+## Alert conditions
+
+Common alerts we see for static sites.
+
+Check recent builds in the [Federalist](https://federalistapp.18f.gov/sites) app.
+
+Check with [#federalist-support](https://gsa-tts.slack.com/archives/C1NUUGTT5) or [federalist-support@gsa.gov](mailto:federalist-support@gsa.gov).
