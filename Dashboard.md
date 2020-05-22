@@ -7,7 +7,7 @@ Instance | Url
 -------- | ---
 Production | [labs.data.gov/dashboard](https://labs.data.gov/dashboard)
 Staging  | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov)
-sandbox | [dashboard.ci.datagov.us](https://dashboard.ci.datagov.us)
+sandbox | [dashboard.sandbox.datagov.us](https://dashboard.sandbox.datagov.us)
 
 
 ## Common tasks
