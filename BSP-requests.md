@@ -1,4 +1,4 @@
-Requests to BSP are made through [Service Now](https://gsa.service-now.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) under a "Generic Request".
+Requests to BSP are made through [Service Now](https://gsa.servicenowservices.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) under a "Generic Request".
 
 Specify the Supervisor as any other Data.gov team member.
 
@@ -23,4 +23,4 @@ For NetScaler changes:
 
 ## Urgent requests
 
-For urgent issues, like a production outage or a server being offline (even if backup is working), file an [Incident](https://gsa.service-now.com/sp?id=get_help&sys_id=6a0129e16f08060092239d4eae3ee46c) (Report Something Broken) instead. Include "Please route to BSP.Infrastructure" in the description. Include "Reboot ASAP" to void messaging back and forth for best time to reboot. If you don't get a quick response, email bsp-support@ with "[Urgent]" in the subject line and include the ticket number and description of the issue.
+For urgent issues, like a production outage or a server being offline (even if backup is working), file an [Incident](https://gsa.servicenowservices.com/sp?id=get_help&sys_id=6a0129e16f08060092239d4eae3ee46c) (Report Something Broken) instead. Include "Please route to BSP.Infrastructure" in the description. Include "Reboot ASAP" to void messaging back and forth for best time to reboot. If you don't get a quick response, email bsp-support@ with "[Urgent]" in the subject line and include the ticket number and description of the issue.
