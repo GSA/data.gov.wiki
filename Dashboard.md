@@ -26,6 +26,8 @@ Then, create a compressed archive.
 
 Supply `$DB_PASSWORD` when prompted. You can use `scp` to retrieve the file.
 
+To reduce the size of the resulting file, you can run load it up, run "DELETE FROM ci_logs;" and make a new dump.
+
 
 ## Worker tasks
 
