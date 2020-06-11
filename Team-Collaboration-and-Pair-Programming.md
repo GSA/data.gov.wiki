@@ -1,1 +1,3 @@
-test
+[Google Meeting](https://meet.google.com/) and Slack Call are both great conferencing tools for collaboration. Announce your meeting in the slack thread or give the call the short title. It will help other team members to decide whether it is an interesting topic to them and join the meeting.
+
+In sandbox and BSP environments, from the jumpbox, after assuming `ubuntu` user role, it is encouraged to always connect to an existing `tmux` session. There should be a general purpose tmux session running all the time, unless the jumpbox has been restarted recently. 
