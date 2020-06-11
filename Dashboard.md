@@ -22,11 +22,11 @@ First, set the database credentials from the application in your shell.
 
 Then, create a compressed archive.
 
-    $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-dashboard.sql.gz
+    $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | grep -v 'INSERT INTO \`ci_logs\` VALUES'  | gzip > $(date +%Y-%m-%d)-staging-dashboard.sql.gz
 
 Supply `$DB_PASSWORD` when prompted. You can use `scp` to retrieve the file.
 
-To reduce the size of the resulting file, you can run load it up, run "DELETE FROM ci_logs;" and make a new dump.
+(Note that this command will omit the content of the `ci_logs` table to make the dump smaller. If you need the content of `ci_logs`, omit the `grep` from the pipe.)
 
 
 ## Worker tasks
