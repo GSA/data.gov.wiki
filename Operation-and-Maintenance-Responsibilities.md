@@ -91,9 +91,11 @@ Each host in the BSP environment generates email notifications for various OS pr
 
 You will get system alerts if any of the conditions are met that warn of an upcoming outage. Acknowledge the alarm in the #datagov-alerts slack channel. If there is an outage, address accordingly, triage, and take actions if possible. Here are some common action items:
 
-For catalog memory, follow the [steps in this guide](https://github.com/GSA/datagov-deploy/wiki/catalog.data.gov#rapid-consumption-of-memory)
+For catalog memory, follow the [steps in this guide](https://github.com/GSA/datagov-deploy/wiki/catalog.data.gov#rapid-consumption-of-memory).
 
-You may need to create a ticket with BSP. These are the steps for [submitting a BSP request](https://github.com/GSA/datagov-deploy/wiki/BSP-requests)
+You may need to create a ticket with BSP. These are the steps for [submitting a BSP request](https://github.com/GSA/datagov-deploy/wiki/BSP-requests).
+
+If it seems that it's an FCS issue, you can follow up about the ticket and get other details via the [google chat channel](https://chat.google.com/u/2/room/AAAAcJQgkd8).
 
 ### WordPress broken links report (daily email report)
 ### Dedupe report (daily email report)
