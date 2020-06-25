@@ -89,7 +89,7 @@ Each host in the BSP environment generates email notifications for various OS pr
 
 ### Triaging system alerts (ad-hoc email)
 
-You will get system alerts if any of the conditions are met that warn of an upcoming outage. Acknowledge the alarm in the #datagov-alerts slack channel. If there is an outage, address accordingly, triage, and take actions if possible. Here are some common action items:
+You will get system alerts if any of the conditions are met that warn of an upcoming outage. Acknowledge the alarm in the #datagov-alerts slack channel. If there is an outage, address accordingly, triage, and take actions if possible. Not all alerts come through the slack channel. You should review the [new relic alerts](https://alerts.newrelic.com/accounts/1601367/incidents) daily. Here are some common action items:
 
 For catalog memory, follow the [steps in this guide](https://github.com/GSA/datagov-deploy/wiki/catalog.data.gov#rapid-consumption-of-memory).
 
