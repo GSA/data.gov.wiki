@@ -132,6 +132,7 @@ Nessus are OS-level scans for common vulnerability classes. The Nessus agent run
 
 - [ ] Import the CSV report into the Data.gov team drive.
 - [ ] Triage Critical, High, and Moderate items in the report (we ignore Low and Info items).
+- [ ] Determine if the issue has already been triaged
 - [ ] If any GH issues are created, link to the report in Google Drive.
 
 Occasionally there is an issue with the agent. 
