@@ -1,18 +1,15 @@
-VMWare Horizon Desktop is a virtual desktop provided by GSA. The virtual desktop is a Windows machine on the GSA VPN, allowing access to the BSP environment.
+The BSP environments are only accessible from the GSA VPN.
 
 If you have GSA Furnished Equipment (GFE), we recommend using [AnyConnect](https://handbook.18f.gov/anyconnect/) to access the VPN directly.
 
-
-## Getting access
-
-The [18F Handbook](https://handbook.18f.gov/vmware-horizon/) describes how to request access to Horizon. You may use the [web interface](https://horizon.gsa.gov/) or the desktop client.
+Alternatively, Citrix VDI is a virtual desktop provided by GSA. The virtual desktop is a Windows machine on the GSA VPN, allowing access to the BSP environments. The [GSA Insite](https://insite.gsa.gov/employee-resources/information-technology/do-it-yourself-self-help/telework-technology/citrix/citrix-and-citrix-workspace) describes how to request access to Citrix.
 
 
-## Setting up SSH
+## Setting up SSH on the Virtual Desktop
 
-On the Horizon Desktop, download the [portable version](https://portableapps.com/apps/internet/putty_portable) of Putty and follow the instructions for installation.
+On the Virtual Desktop, download the [portable version](https://portableapps.com/apps/internet/putty_portable) of Putty and follow the instructions for installation.
 
-Copy your private SSH key to the Horizon Desktop (this is the private key paired with the public key you added to [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy) Ansible vault). You can upload the key to Google Drive, then download it to the Horizon Dekstop. You may need to rename the file to give it an extension `.txt` if the download is blocked. _TODO: document how to share a local drive to Horizon Desktop so upload to Google Drive is not necessary._
+Copy your private SSH key to the Virtual Desktop (this is the private key paired with the public key you added to [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy) Ansible vault). You can upload the key to Google Drive, then download it to the Virtual Desktop. You may need to rename the file to give it an extension `.txt` if the download is blocked. _TODO: document how to share a local drive to Virtual Desktop so upload to Google Drive is not necessary._
 
 Then use the Putty keygen tool (PUTTYGEN) to convert your SSH key to PPK format. From the menu, select "Conversions" -> "Import key". Select your the private SSH key. You will be prompted for your SSH passphrase.
 
