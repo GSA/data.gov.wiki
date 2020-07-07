@@ -10,7 +10,7 @@ Instance | Url
 -------- | ---
 Production | [catalog.data.gov/csw](https://catalog.data.gov/csw)
 Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/csw)
-sandbox | [catalog.ci.datagov.us/csw](https://catalog.ci.datagov.us/csw)
+sandbox | [catalog.sandbox.datagov.us/csw](https://catalog.sandbox.datagov.us/csw)
 
 
 ## Dependencies
