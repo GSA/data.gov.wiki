@@ -5,7 +5,7 @@ Instance | Url
 -------- | ---
 Production | [inventory.data.gov](https://inventory.data.gov)
 Staging  | [inventory-datagov.dev-ocsit.bsp.gsa.gov](https://inventory-datagov.dev-ocsit.bsp.gsa.gov)
-ci | [inventory.ci.datagov.us](https://inventory.ci.datagov.us)
+sandbox | [inventory.sandbox.datagov.us](https://inventory.sandbox.datagov.us)
 
 ## Dependencies
 Sub-components:
