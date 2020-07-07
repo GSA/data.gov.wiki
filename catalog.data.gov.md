@@ -7,7 +7,7 @@ Instance | Url
 -------- | ---
 Production | [catalog.data.gov](https://catalog.data.gov/dataset)
 Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset)
-ci | [catalog.ci.datagov.us](https://catalog.ci.datagov.us)
+ci | [catalog.sandbox.datagov.us](https://catalog.ci.datagov.us)
 
 
 ## Dependencies
