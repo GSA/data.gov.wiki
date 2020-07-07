@@ -41,3 +41,16 @@ Under "Session", enter a name for the session under "Saved Sessions", e.g. Data.
 You can repeat these steps for each BSP environment (production and staging). Select a session, then click Load. Then click Open to launch the session. You will be prompted for your SSH key passphrase.
 
 ![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-password-prompt.png)
+
+## [Optional] Keep PuTTY sessions
+
+Windows keeps PuTTY sessions in its registry. It is lost evert time you log off the Windows virtual desktop. Here is the way to save the session data so you don't have to re-enter the data over and over. 
+
+1. Click on **Start** and then type **cmd** to open Command Prompt window, and enter the following command to run.
+```
+   regedit /e "%USERPROFILE%\datagov-putty.reg" HKEY_CURRENT_USER\Software\Simontatham\PuTTY\Sessions
+```
+
+2. Click Windows **File Explorer** and type %USERPROFILE% in the address bar. Or equivalently go to folder C:\Users\[your-user-name]. You will see the file `datagov-putty.reg` created in step 1. Move the file to your Desktop.
+
+3. Next time you log into the new virtual desktop session, double click the file `datagov-putty.reg` on your Desktop, your putty sessions will be auto imported. No more typing. 
