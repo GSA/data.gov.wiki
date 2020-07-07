@@ -7,7 +7,7 @@ Instance | URL
 -------- | ---
 Production | [www.data.gov](https://www.data.gov/)
 Staging  | [wordpress-datagov.dev-ocsit.bsp.gsa.gov](https://wordpress-datagov.dev-ocsit.bsp.gsa.gov/)
-ci | [wordpress.ci.datagov.us](http://wordpress.ci.datagov.us/)
+sandbox | [wordpress.sandbox.datagov.us](https://wordpress.sandbox.datagov.us)
 
 
 ## Common tasks
