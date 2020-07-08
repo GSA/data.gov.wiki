@@ -9,7 +9,7 @@ Instance | Url
 -------- | ---
 Production | [www.data.gov](https://www.data.gov/)
 Staging  | [wordpress-datagov.dev-ocsit.bsp.gsa.gov](https://wordpress-datagov.dev-ocsit.bsp.gsa.gov/)
-CI | [wordpress.ci.datagov.us](http://wordpress.ci.datagov.us/)
+Sandbox | [wordpress.sandbox.datagov.us](http://wordpress.sandbox.datagov.us/)
 
 ## [[catalog.data.gov]]
 
@@ -19,7 +19,7 @@ Instance | Url
 -------- | ---
 Production | [catalog.data.gov](https://catalog.data.gov/dataset)
 Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset)
-CI | [catalog.ci.datagov.us](https://catalog.ci.datagov.us)
+Sandbox | [catalog.sandbox.datagov.us](https://catalog.sandbox.datagov.us)
 
 ### Subcomponents
 - ckan
@@ -44,7 +44,7 @@ Instance | Url
 -------- | ---
 Production | [catalog.data.gov/csw](https://catalog.data.gov/csw)
 Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/csw)
-CI | [catalog.ci.datagov.us/csw](https://catalog.ci.datagov.us/csw)
+Sandbox | [catalog.sandbox.datagov.us/csw](https://catalog.sandbox.datagov.us/csw)
 
 ### Subcomponents
 - pycsw
@@ -75,7 +75,7 @@ Instance | Url
 -------- | ---
 Production | [inventory.data.gov](https://inventory.data.gov)
 Staging  | [inventory-datagov.dev-ocsit.bsp.gsa.gov](https://inventory-datagov.dev-ocsit.bsp.gsa.gov)
-CI | [inventory.ci.datagov.us](https://inventory.ci.datagov.us)
+Sandbox | [inventory.sandbox.datagov.us](https://inventory.sandbox.datagov.us)
 
 
 ## CRM
@@ -86,7 +86,7 @@ Instance | Url
 -------- | ---
 Production | [labs.data.gov/crm](https://labs.data.gov/crm)
 Staging  | [crm-datagov.dev-ocsit.bsp.gsa.gov](https://crm-datagov.dev-ocsit.bsp.gsa.gov)
-CI | [crm.ci.datagov.us](https://crm.ci.datagov.us)
+Sandbox | [crm.sandbox.datagov.us](https://crm.sandbox.datagov.us)
 
 ## [[Dashboard]]
 
@@ -96,7 +96,7 @@ Instance | Url
 -------- | ---
 Production | [labs.data.gov/dashboard](https://labs.data.gov/dashboard)
 Staging  | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov)
-CI | [dashboard.ci.datagov.us](https://dashboard.ci.datagov.us)
+Sandbox | [dashboard.sandbox.datagov.us](https://dashboard.sandbox.datagov.us)
 
 ## [[Static sites]]
 
