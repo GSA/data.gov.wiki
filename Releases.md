@@ -31,9 +31,7 @@ Data.gov maintains a handful of static websites that are hosted on [Federalist](
 
 ### Create the release PR
 
-Before creating the release PR, you will need to create a PR for inventory-app and catalog-app. You will need to validate that master is in a working state for both by running `make test`. Once that is validated, use `make requirements` to update the production requirements file ([validate that the new file is correct in respect to `repoze` library!](https://github.com/GSA/inventory-app#docker-compose-commands)). Make a PR with those changes into master.
-
-Once those 2 PR's are created (can ignore if no changes occurred), then create the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_date` is the date specifier for the Sprint e.g. 20191213.
+Before creating the release PR, you will need to update the requirements for [inventory-app](https://github.com/GSA/inventory-app#docker-compose-commands) and [catalog-app](https://github.com/GSA/catalog-app#workflow). Once those changes (if any) are pushed to master, then the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_date` is the date specifier for the Sprint e.g. 20191213.
 
        $ git fetch
        $ git checkout -b release/$release_date origin/develop
@@ -42,15 +40,8 @@ Once those 2 PR's are created (can ignore if no changes occurred), then create t
 Next, create a **draft** PR for the release branch into `master` ([example](https://github.com/GSA/datagov-deploy/pull/1165)).
 
 
-### Deploy to sandbox
-
-Follow the deploy instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage) in the ci [sandbox environment](https://github.com/GSA/datagov-deploy#environments). You will use the release branch that you just created. If any fixes are necessary, create PRs against the release branch and have them reviewed through the normal review process.
-
-_TODO: this should be unnecessary with [Continuous Deployment](https://github.com/GSA/datagov-deploy/issues/1004), since the `develop` branch would have automatically been deployed already._
-
-The actual command to deploy to sandbox is slightly different than the BSP environments. The Inventory app is not in a fully working state, so we run a subset of playbooks. See issues [#1552](https://github.com/GSA/datagov-deploy/issues/1552) [#1061](https://github.com/gsa/datagov-deploy/issues/1061)
-
-    $ ansible-playbook --inventory inventories/sandbox --limit '!inventory-2-8-web1tf.internal.sandbox.datagov.us' common.yml dashboard-web.yml catalog.yml datagov-web.yml
+### Validate sandbox in working state
+We want to validate that all of [the sandbox sites](https://github.com/GSA/datagov-deploy/wiki/Site-components) are accessible, as well as the [latest deployments from Jenkins](https://ci.sandbox.datagov.us/) all ran smoothly.
 
 
 ### Announce the release
@@ -59,7 +50,7 @@ Announce the release in #datagov-devsecops and start a thread for discussion. Ma
 
 ### Deploy to staging
 
-Deploy the release branch to BSP staging following instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Manually verify that all applications are up and working correctly. Verify MAX.gov authentication is working on applications. Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
+Deploy the release branch to BSP staging following instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Manually verify that [all applications](https://github.com/GSA/datagov-deploy/wiki/Site-components) are up and working correctly. Verify MAX.gov authentication is working on applications. Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
 
 
 ### Merge the release PR
