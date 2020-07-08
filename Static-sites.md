@@ -1,12 +1,13 @@
 Static sites are statically generated websites hosted on [Federalist](https://federalist.18f.gov). Data.gov serves as technical owners and _stewards_ of these sites, but we are not necessarily the owners of the content.
 
 
-## Environments
+## Sites
 
-- [federation.data.gov](https://federation.data.gov/) ([staging](https://federation-staging.data.gov/))
-- [resources.data.gov](https://resources.data.gov/) ([staging](https://resources-staging.data.gov/))
-- [sdg.data.gov](https://sdg.data.gov/) ([staging](https://sdg-staging.data.gov/))
-- [strategy.data.gov](https://strategy.data.gov/) ([staging](https://strategy-staging.data.gov/))
+
+- [federation.data.gov](https://federation.data.gov/) ([staging](https://federation-staging.data.gov/)) (Owners: 10x Data Federation, Data.gov)
+- [resources.data.gov](https://resources.data.gov/) ([staging](https://resources-staging.data.gov/)) (Owners: OMB, OGIS, Data.gov)
+- [sdg.data.gov](https://sdg.data.gov/) ([staging](https://sdg-staging.data.gov/)) (Owners: ???)
+- [strategy.data.gov](https://strategy.data.gov/) ([staging](https://strategy-staging.data.gov/)) (Owners: OMB, Data.gov)
 
 
 ## Alert conditions
