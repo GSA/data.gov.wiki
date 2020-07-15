@@ -16,7 +16,7 @@ Once the triage is done, create ticket(s) if appropriate and/or update the `.sny
 
 The [Snyk site](https://app.snyk.io/org/data.gov/) has a number of useful configurations. We have setup both periodic scans and PR scans for various repositories. We don't scan our CKAN extensions, as the requirements/libraries utilized in those repositories are not shipped to staging or production: only the requirements in [catalog-app](https://github.com/GSA/catalog-app) (to be [catalog.data.gov](https://github.com/GSA/catalog.data.gov)) and [inventory-app](https://github.com/GSA/inventory-app).
 
-All repositories should be have the `GitHub` Integration as seen on the [Projects page](https://app.snyk.io/org/data.gov/projects), except for [datagov-deploy](https://github.com/GSA/datagov-deploy). This repository we were able to mark as open source via the configuration settings, and should not count against private tests.
+All repositories should have the `GitHub` Integration as seen on the [Projects page](https://app.snyk.io/org/data.gov/projects), except for [datagov-deploy](https://github.com/GSA/datagov-deploy). This repository we were able to mark as open source via the configuration settings, and should not count against private tests.
 
 The [Infrastructure as Code scanning](https://support.snyk.io/hc/en-us/articles/360011018938-Configure-your-integration-to-find-security-issues-in-your-Terraform-files) is still in beta and did not work to setup for [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live). Could be useful to setup in the future.
 
