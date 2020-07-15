@@ -53,7 +53,7 @@ When a report comes in, evaluate its severity.
 
 GitHub offers a service ([dependabot](https://dependabot.com/)) that will scan the dependencies of our GitHub repos and publish [Pull Requests](https://github.com/GSA/inventory-app/pull/16) to update dependencies. In some cases, these address security vulnerabilities and should be reviewed and merged as soon as possible.
 
-[Snyk](https://snyk.io/) also publishes PRs for dependency updates for security vulnerabilities. Follow [these triage steps for snky](https://github.com/GSA/datagov-deploy/wiki/Snyk-configuration-notes).
+[Snyk](https://snyk.io/) also publishes PRs for dependency updates for security vulnerabilities. Follow [this guide for triaging snyk alerts](https://github.com/GSA/datagov-deploy/wiki/Snyk-configuration-notes).
 
 
 ### Reboot notifications (ad-hoc email)
