@@ -10,7 +10,7 @@ We [currently](https://github.com/GSA/datagov-deploy/pull/1853) have two Ansible
 
 You'll need both the existing key and the new key. Adjust the parameters for the new secret and run `ansible rekey` in `datagov-deploy`.
 
-For production, you'll want to rekey all the vault files for production (i.e. filter out the sandbox vault files).
+For production, you'll want to rekey all the vault files for production, staging, mgmt, and local inventories (i.e. filter out the sandbox vault files).
 
     $ vault_id=production
     $ vault_password_file=.secrets/production-v2.txt
