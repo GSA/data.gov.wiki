@@ -6,8 +6,21 @@ This document describes what secret credentials we maintain and how to rotate th
 
 ## Ansible Vault
 
-You'll need both the existing key and the new key. Run this command in `datagov-deploy`. 
-`find . -name vault.yml | xargs ansible-vault rekey`
+We [currently](https://github.com/GSA/datagov-deploy/pull/1853) have two Ansible Vaults: production and sandbox, each with their own vault password. 
+
+You'll need both the existing key and the new key. Adjust the parameters for the new secret and run `ansible rekey` in `datagov-deploy`.
+
+For production, you'll want to rekey all the vault files for production (i.e. filter out the sandbox vault files).
+
+    $ vault_id=production
+    $ vault_password_file=.secrets/production-v2.txt
+    $ find . -name vault.yml | grep -v sandbox | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
+
+To rekey the sandbox vault:
+
+    $ vault_id=sandbox
+    $ vault_password_file=.secrets/sandbox-v2.txt
+    $ find . -name vault.yml | grep sandbox | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
 
 Vault re-keys should be done as a [hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) to minimize the chance of merge conflicts within vaults and so all branches (`master` and `develop`) aren't using multiple key versions.
 
