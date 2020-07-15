@@ -1,5 +1,17 @@
 Snyk scans and reviews public repositories for free. Since data.gov makes all repositories public by default, this is a useful tool for us to make sure our systems have no security holes.
 
+## Triage Walkthrough
+When a report comes through of a security risk on a dependency, the following approach should be used:
+
+- Review remediation provided by Snyk, see if easily implementable
+    - If easy implementation/upgrade (ie < 2 hour white noise threshold), do upgrade and create PR, essentially done
+- If there are no remediation steps, review ticket description and links for more detail. Looking for the answer to the following questions:
+    - Can we mitigate the risks (ie sanitize user input before using SQL library, etc)
+    - Is the risk acceptable? If so, why?
+- If there are remediation steps but the upgrade is not tenable, please note along with the answers to the questions above
+
+Once the triage is done, create ticket(s) if appropriate and/or update the `.snyk` file for the relevant repository with the updated issue and ignore notes. The expiration date should follow our triage guidelines: 15 days for critical, 30 days for high, 90 days for medium.
+
 ## Snyk App Setup
 
 The [Snyk site](https://app.snyk.io/org/data.gov/) has a number of useful configurations. We have setup both periodic scans and PR scans for various repositories. We don't scan our CKAN extensions, as the requirements/libraries utilized in those repositories are not shipped to staging or production: only the requirements in [catalog-app](https://github.com/GSA/catalog-app) (to be [catalog.data.gov](https://github.com/GSA/catalog.data.gov)) and [inventory-app](https://github.com/GSA/inventory-app).
