@@ -28,11 +28,15 @@ Inbound requests from the public are sent to datagov@. The customer support folk
 - [ ] If urgent, raise the issue in [#datagov-devsecops].
 - [ ] Create a [GH issue](https://github.com/GSA/datagov-deploy/issues/new/choose) for any support issue requiring more than 30 minutes of work.
 
-
-
 ### Vulnerable dependency notifications (daily email reports)
 
-[Snyk](https://app.snyk.io/org/data.gov) and GitHub send daily reports of outdated dependencies with known vulnerabilities. In some cases, a PR is automatically generated. In other cases, we must manually update the dependencies. Because these may represent a security issue to Data.gov, these should be triaged and addressed quickly. Follow these steps on how to [triage synk](https://github.com/GSA/datagov-deploy/wiki/Snyk-configuration-notes). If the vulnerability is valid and critical, or if the dependencies cannot be addressed immediately, raise this in [#datagov-devsecops]
+[Snyk](https://app.snyk.io/org/data.gov) and GitHub send daily reports of outdated dependencies with known vulnerabilities. In some cases, a PR is automatically generated. In other cases, we must manually update the dependencies. Because these may represent a security issue to Data.gov, these should be triaged and addressed quickly. Follow these steps on how to [triage synk](https://github.com/GSA/datagov-deploy/wiki/Snyk-configuration-notes). If the vulnerability is valid and critical, or if the dependencies cannot be addressed immediately, raise this in [#datagov-devsecops].
+
+### Automated dependency updates (ad-hoc GitHub PRs)
+
+GitHub offers a service ([dependabot](https://dependabot.com/)) that will scan the dependencies of our GitHub repos and publish [Pull Requests](https://github.com/GSA/inventory-app/pull/16) to update dependencies. In some cases, these address security vulnerabilities and should be reviewed and merged as soon as possible.
+
+[Snyk](https://snyk.io/) also publishes PRs for dependency updates for security vulnerabilities. Follow [this guide for triaging snyk alerts](https://github.com/GSA/datagov-deploy/wiki/Snyk-configuration-notes).
 
 ### Harvest job report (daily email report)
 
@@ -47,14 +51,6 @@ When a report comes in, evaluate its severity.
 
 - [ ] If it is non-critical, let the Bug Bounty team triage and confirm it for us. Once confirmed, a tracking issue should be created in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy/issues/new?labels%5B%5D=bug&labels%5B%5D=compliance&template=compliance.md) and link to the bug bounty report. _Please keep any sensitive information out of GitHub._
 - [ ] If the report is critical, confirm it is legit and raise it in [#datagov-devsecops].
-
-
-### Automated dependency updates (ad-hoc GitHub PRs)
-
-GitHub offers a service ([dependabot](https://dependabot.com/)) that will scan the dependencies of our GitHub repos and publish [Pull Requests](https://github.com/GSA/inventory-app/pull/16) to update dependencies. In some cases, these address security vulnerabilities and should be reviewed and merged as soon as possible.
-
-[Snyk](https://snyk.io/) also publishes PRs for dependency updates for security vulnerabilities. Follow [this guide for triaging snyk alerts](https://github.com/GSA/datagov-deploy/wiki/Snyk-configuration-notes).
-
 
 ### Reboot notifications (ad-hoc email)
 
