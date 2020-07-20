@@ -50,7 +50,7 @@ You can inspect the CSR with `openssl`.
 
 ## 2. Requesting the certificate
 
-Open a Service Now ticket for [GSA SSL certificate](https://gsa.service-now.com/sp/?id=sc_cat_item_guide&sys_id=fff2d18bdb5553400dc9ff621f9619bf) request. Fill out the required information.
+Open a Service Now ticket for [GSA SSL certificate](https://gsa.servicenowservices.com/sp/?id=sc_cat_item_guide&sys_id=fff2d18bdb5553400dc9ff621f9619bf) request. Fill out the required information.
 
 For production site certificates, you want to request an **external** certificate. For all other certificates, you want to request an **internal** certificate.
 
