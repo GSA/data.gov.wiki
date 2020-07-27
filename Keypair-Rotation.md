@@ -14,13 +14,13 @@ For production, you'll want to rekey all the vault files for production, staging
 
     $ vault_id=production
     $ vault_password_file=.secrets/production-v2.txt
-    $ find . -name vault.yml | grep -v sandbox | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
+    $ find . -name vault.yml | grep -v 'sandbox|local' | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
 
 To rekey the sandbox vault:
 
     $ vault_id=sandbox
     $ vault_password_file=.secrets/sandbox-v2.txt
-    $ find . -name vault.yml | grep sandbox | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
+    $ find . -name vault.yml | grep 'sandbox|local' | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
 
 Vault re-keys should be done as a [hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) to minimize the chance of merge conflicts within vaults and so all branches (`master` and `develop`) aren't using multiple key versions.
 
