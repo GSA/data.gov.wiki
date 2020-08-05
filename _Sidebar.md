@@ -5,6 +5,7 @@
   - [[www.data.gov]]
   - [[Dashboard]]
   - [[CSW]]
+  - [[Static sites]]
 - [[Runbook]]
 - [[Operation and Maintenance Responsibilities]]
 - [[Onboarding Offboarding]]
