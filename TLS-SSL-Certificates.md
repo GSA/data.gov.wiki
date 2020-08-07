@@ -77,8 +77,20 @@ Provisioning the certificate may take a few days. Once provisioned, the certific
 
 Host certificate and keys should be added to the Ansible inventory as `default_tls_host_certificate` and `default_tls_host_key`, respectively.
 
+For production site certificates:
 Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
 
+For staging site certificates:
+For production:
+Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
+
+For staging:
+There are no CDN's and WAF's for staging. So, you will need to open a ticket with BSP to install the cert on Netscaler. Follow these steps:
+
+Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) using these values:
+`Short Description`: Install certificate on Netscaler
+`Justification for request`: Current certificate is expired. Please install new certificate on netscaler.
+Needed for data.gov. Urls are: `insert all urls here` -> You should be able to get this list from pervious service now ticket.
 
 ## 4. Set a reminder before expiration
 
