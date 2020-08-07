@@ -81,10 +81,6 @@ For production site certificates:
 Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
 
 For staging site certificates:
-For production:
-Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
-
-For staging:
 There are no CDN's and WAF's for staging. So, you will need to open a ticket with BSP to install the cert on Netscaler. Follow these steps:
 
 Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) using these values:
