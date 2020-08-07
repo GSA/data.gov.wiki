@@ -9,6 +9,7 @@ The process for getting (or updating) a certificate is as follows:
 1. Create a new key and CSR
 1. Open a ticket in [Service Now](https://gsa.service-now.com/) and attach the CSR
 1. Install the certificate and key
+1. Expiration reminder
 
 Each environment will need a site certificate and a host certificate. Wildcard certificates are not allowed by GSA, so we include all hosts/domains via Subject Alternate Names (SANs).
 
@@ -77,3 +78,8 @@ Provisioning the certificate may take a few days. Once provisioned, the certific
 Host certificate and keys should be added to the Ansible inventory as `default_tls_host_certificate` and `default_tls_host_key`, respectively.
 
 Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
+
+
+## 4. Set a reminder before expiration
+
+We're currently manually tracking certificate expiration. Check when the new certificate is due to expire. Add a reminder to the data.gov calendar 60 days before the expiration date.
