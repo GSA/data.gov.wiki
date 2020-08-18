@@ -9,6 +9,7 @@ The platform release includes deployment of the individual applications. If you 
 
 1. Familiarize yourself with the previous release notes
 1. Release static sites
+1. Update catalog & inventory dependencies
 1. Create the release PR
 1. Deploy to sandbox
 1. Announce the release
@@ -27,6 +28,13 @@ Data.gov maintains a handful of static websites that are hosted on [Federalist](
    - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop)	
    - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop)
 
+
+### Update catalog & inventory dependencies
+
+Both [inventory](https://github.com/GSA/inventory-app) and [catalog](https://github.com/GSA/catalog-app) need to have their dependencies updated. The steps are:
+
+- [inventory updated dependencies](https://github.com/GSA/inventory-app#update-dependencies)
+- [catalog update dependencies](https://github.com/GSA/catalog-app#update-dependencies)
 
 ### Create the release PR
 
