@@ -26,7 +26,7 @@ Data.gov maintains a handful of static websites that are hosted on [Federalist](
 
    - [GSA/resources.data.gov](https://github.com/GSA/resources.data.gov/compare/master...develop)	
    - [GSA/us-data-federation](https://github.com/GSA/us-data-federation/compare/master...develop)	
-   - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators/compare/master...develop)
+   - [GSA/sdg-indicators](https://github.com/GSA/sdg-indicators-usa/compare/master...develop)
 
 
 ### Update catalog & inventory dependencies
