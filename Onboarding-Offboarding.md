@@ -14,6 +14,7 @@ Team members are required to read these. In some cases they describe essential p
 - [Data.gov Account Management policy](https://docs.google.com/document/d/1ipn-RX2Py1-jAAI_dbc6OdrK1j4Z8jKaya9C8RPyDa4/edit)
 - [System Security Plan FY19](https://drive.google.com/a/gsa.gov/file/d/110hUAi5gmJ5sGMkNMWefssQBOKhn2wLx/view?usp=drive_open)
 - [Data.gov Incident Response procedures](https://github.com/GSA/datagov-incident-response/blob/master/README.md)
+- [Before You Ship guide](https://before-you-ship.18f.gov/)
 
 
 ## Resources
