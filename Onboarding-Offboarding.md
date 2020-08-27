@@ -45,6 +45,8 @@ These resources are _optional_ but helpful background reading. It's good to know
 - ckan-dev and ckan-announce [mailing lists](https://ckan.org/2019/11/22/migrating-our-mailing-lists/) for discussing development and announcements for CKAN.
 - [ckan gitter](https://gitter.im/ckan/chat) Gitter chat room for real-time discussion of CKAN development.
 - [FAS Cloud Services documentation](https://sites.google.com/a/gsa.gov/gsafcs/) contains information from our infrastructure provider.
+- Data.gov [History] (https://docs.google.com/document/d/1H3yx1LrSNtuR9AkPNMs1gfhbILXB2xFKC00kM2CS7P4/edit?usp=sharing).
+- Data.gov [Mission and Responsibilities] (https://docs.google.com/document/d/18a0f7bVXiFHaBotkGPR-ILn2YMoZmCzC361ZwMV_pxg/edit?usp=sharing)
 
 ## Checklists
 
