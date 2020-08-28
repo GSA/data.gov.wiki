@@ -10,7 +10,7 @@ Access to Inventory is historically confusing. There are several mechanisms refe
 
 Resources, the actual data files uploaded to individual datasets, do not have a concept of private and inherit visibility settings from the dataset. Since almost all datasets are open data and marked `private: false`, nearly all resources in Inventory are visible to the public.
 
-Why are datasets not visible to the public? 🤷 maybe because the confusion around Publishing Status.
+Why are datasets not visible to the public? 🤷 maybe because the confusion around Publishing Status. See [GSA/datagov-deploy#2095](https://github.com/GSA/datagov-deploy/issues/2095).
 
 
 ## Environments
