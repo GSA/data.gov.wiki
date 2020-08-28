@@ -1,5 +1,18 @@
 a.k.a Inventory is used by federal agencies to manage metadata for their datasets. Inventory is used to generate the agency's data.json which must be hosted on the agency's website (e.g. agency.gov/data.json). Inventory is a [CKAN](https://ckan.org/) instance and can be used to host datasets in addition to metadata.
 
+## Access
+
+Access to Inventory is historically confusing. There are several mechanisms referring to public/private and each means something different. Since Inventory houses open data, all data within Inventory _should_ be publicly accessible. However for historical reasons, datasets are only visible to authenticated users while resources are publicly visible.
+
+- [CKAN `private: true`](https://docs.ckan.org/en/2.9/api/index.html#ckan.logic.action.create.package_create) a property on the dataset which is seen on the [organization datasets listing](https://inventory.data.gov/organization/bulk_process/general-services-administration) and affects visibility within CKAN. Only members of an organization can see private datasets within their own organizations. Since Inventory only houses open data, there is never a reason to mark a dataset as private.
+- [DCAT-US “public access level”](https://resources.data.gov/resources/dcat-us/#accessLevel) doesn’t mean anything to CKAN and does not affect how the dataset is displayed within Inventory. A dataset with `"accessLevel": "non-public"` will still appear in the data.json inventory.
+- Publishing status (draft or published) is an Inventory concept which affects whether or not the dataset is included in the data.json when exporting from Inventory. It does not affect visibility within CKAN. Any authenticated users will still be able to see draft datasets. Public users be able to see resources of draft datasets. _TODO: is this defined in ckanext-datajson?_
+
+Resources, the actual data files uploaded to individual datasets, do not have a concept of private and inherit visibility settings from the dataset. Since almost all datasets are open data and marked `private: false`, nearly all resources in Inventory are visible to the public.
+
+Why are datasets not visible to the public? 🤷 maybe because the confusion around Publishing Status.
+
+
 ## Environments
 Instance | Url
 -------- | ---
