@@ -105,7 +105,7 @@ SET state='ERROR'
 WHERE 
 state <> 'COMPLETE' AND state <> 'ERROR' 
 AND import_finished IS NULL 
-AND import_started < now() - '12 hours'::interval;
+AND fetch_started < now() - '12 hours'::interval;
 ```
 
 
