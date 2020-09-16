@@ -37,27 +37,7 @@ Worker (harvest) instances:
 
 ## Jobs
 
-An incomplete list of jobs (worker tasks) that catalog.data.gov performs.
-
-- ckan-clean-deleted
-- ckan-combine-feeds
-- ckan-db-solr-sync
-- ckan-export-csv
-- ckan-harvest-job-cleanup
-- ckan-jsonl-export
-- ckan-metrics-csv
-- ckan-report
-- ckan-sitemap
-- ckan-tracking-update
-- qa-update-sel
-
-### ckan-metrics-csv
-
-Generates a CSV containing all datasets and how many page views they've had.
-https://filestore.data.gov/gsa/catalog/metrics/metrics-2019-04-30.csv
-
-There is a "master" file on catalog.data.gov. The master file has to be appended each month.
-
+All available jobs are listed on the [CKAN commands](https://github.com/GSA/datagov-deploy/wiki/CKAN-commands#catalog-commands) page
 
 ## Common tasks
 
