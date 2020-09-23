@@ -1,6 +1,6 @@
 Data.gov's DNS is hosted by GSA. In order to make any updates, we must submit a Service Now ticket to the DNS team.
 
-1. Open https://gsa.service-now.com/
+1. Open https://gsa.servicenowservices.com/sp/?id=sc_home
 1. Search for "DNS"
 1. For Group, select OCSIT
 
