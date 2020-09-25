@@ -4,4 +4,6 @@ Data.gov's DNS is hosted by GSA. In order to make any updates, we must submit a 
 1. Search for "DNS"
 1. For Group, select OCSIT
 
+There is also a [GSA how-to for DNS requests](https://gsa.servicenowservices.com/sp/?id=kb_article&sys_id=075cd185db26578058c2fd721f96193b)
+
 _Note: we would like to manage our own DNS in the future as there have been disadvantages to relying on a third-party team for any changes._
