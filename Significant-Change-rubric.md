@@ -1,5 +1,3 @@
-## Significant change rubric
-
 We follow this rubric for changes before they are deployed to production. This is part of the [Security Impact Analysis](https://github.com/GSA/datagov-deploy/blob/develop/.github/ISSUE_TEMPLATE/user-story.md#security-considerations-required) routinely performed when considering any new functionality. This rubric supports controls including CA-6 &#40;c), CM-2 (1), and RA-3.
 
 ### When no discussion or SCR (Significant Change Request) is needed for a change
