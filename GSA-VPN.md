@@ -60,3 +60,32 @@ Windows keeps PuTTY sessions in its registry. It is lost every time you log off 
 3. Click Windows **File Explorer** and type %USERPROFILE% in the address bar. Or equivalently go to folder `C:\Users\[your-user-name]`. You will see the file `datagov-putty.reg` created in step 1. Move the file to your Desktop.
 
 4. Next time you log into the new virtual desktop session, double click the file `datagov-putty.reg` on your Desktop, your putty sessions will be auto imported. No more typing. 
+
+## Transfer files between BSP hosts and your local machine
+
+First, go to putty.org and follow the download link to download [pscp.exe](https://the.earth.li/~sgtatham/putty/latest/w64/pscp.exe) 64-bit (an SCP client, i.e. command-line secure file copy) to your Citrix DVI Windows VM machine. Save to exe file to your **Desktop**. Also make sure your PuTTY private key file `id_rsa.ppk` is saved on your Windows Desktop.
+
+Here are the steps to transfer a file from a BSP host to your local machine. For example, there is a file on `catalog-web1p:/tmp/trendmicro.deb`.
+
+
+1. SSH into datagov-jumpbox1p. Use rsync/scp to copy file from host catalog-web1p to jumpbox. 
+```
+rsync catalog-web1p:/tmp/trendmicro.deb /tmp/
+```
+The file `trendmicro.deb` is now copied to jumpbox as `/tmp/trendmicro.deb`. Make sure your Linux user have read access to it.
+
+2. On your Windows, Type `cmd` in the search bar, it will bring up **Command Prompt**.
+
+3. Type following commands into the Command Prompt.
+
+```
+set DESKTOP=%UEMProfileArchives%
+set DESKTOP=%DESKTOP:archives=Desktop%
+set DESKTOP=%DESKTOP:ProfSZ=RedirSZ%
+
+%DESKTOP%\pscp.exe -i %DESKTOP%\id_rsa.ppk your-user-name@datagov-jump2p.prod-ocsit.bsp.gsa.gov:/tmp/trendmicro.deb %DESKTOP%\
+```
+
+![pscp.exe Command](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/pcsp-exe.png)
+
+4. Now the file is saved to your Windows Desktop. You can copy it to your local machine using Google Drive, or even email it to yourself.
