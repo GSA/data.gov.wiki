@@ -86,7 +86,7 @@ set DESKTOP=%DESKTOP:ProfSZ=RedirSZ%
 %DESKTOP%\pscp.exe -i %DESKTOP%\id_rsa.ppk your-user-name@datagov-jump2p.prod-ocsit.bsp.gsa.gov:/tmp/trendmicro.deb %DESKTOP%\
 ```
 
-![pscp.exe Command](https://raw.githubusercontent.com/GSA/datagov-deploy/pscp-exe-screenshot/docs/images/pcsp-exe.png)
+![pscp.exe Command](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/pcsp-exe.png)
 
 4. Now the file is saved to your Windows Desktop. You can transfer it to your local machine using Google Drive, or even email it to yourself.
 
