@@ -28,3 +28,8 @@ Supply the content of `$DB_PASSWORD` when prompted. You can use `scp` to retriev
 
 
 ## Alert conditions
+
+## CDN and Health Checks
+The netscaler configuration verifies that sites are working and directs traffic only to working machines. To check that the server is responding appropriately, Netscaler checks the `{server_ip}/wp-json` endpoint to verify it is working as expected.
+
+A cache is created via CloudFront for the entire website to ensure traffic is served quickly and efficiently. The cache may need to be cleared from time to time for various reasons (ie the front page was updated)
