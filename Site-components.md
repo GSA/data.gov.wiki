@@ -78,16 +78,6 @@ Staging  | [inventory-datagov.dev-ocsit.bsp.gsa.gov](https://inventory-datagov.d
 Sandbox | [inventory.sandbox.datagov.us](https://inventory.sandbox.datagov.us)
 
 
-## CRM
-
-The public Data.gov Help Desk (customer relationship management) system. Issues with datasets, requests for datasets, and general questions are submitted here. We are in the process of phasing out CRM.
-
-Instance | Url
--------- | ---
-Production | [labs.data.gov/crm](https://labs.data.gov/crm)
-Staging  | [crm-datagov.dev-ocsit.bsp.gsa.gov](https://crm-datagov.dev-ocsit.bsp.gsa.gov)
-Sandbox | [crm.sandbox.datagov.us](https://crm.sandbox.datagov.us)
-
 ## [[Dashboard]]
 
 Dashboard from Project Open Data scans the 24 CFO act agency for compliance with M-13-13. This system needs work to meet the Open Government Data Act.
