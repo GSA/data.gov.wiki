@@ -1,4 +1,4 @@
-Data.gov's DNS is hosted by GSA. In order to make any updates, we must submit a Service Now ticket to the DNS team.
+Data.gov's production DNS is hosted by GSA (*.data.gov). *.bsp.gsa.gov DNS requests should go to BSP as a generic ticket. In order to make any updates, we must submit a Service Now ticket to the DNS team.
 
 1. Open https://gsa.servicenowservices.com/sp/?id=sc_home
 1. Search for "DNS"
