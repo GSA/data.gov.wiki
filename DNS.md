@@ -4,7 +4,8 @@ In order to make any updates, we must submit a Service Now ticket to the DNS tea
 
 1. Open https://gsa.servicenowservices.com/sp/?id=sc_home
 1. Search for "DNS"
-1. For Group, select OCSIT
+1. Answer Yes for "Do you know the FISMA system?"
+1. Select "Data.gov" for the "FISMA Group"
 
 There is also a [GSA how-to for DNS requests](https://gsa.servicenowservices.com/sp/?id=kb_article&sys_id=075cd185db26578058c2fd721f96193b)
 
