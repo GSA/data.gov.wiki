@@ -8,7 +8,7 @@ Data.gov should avoid creating forks that it then has to own and maintain. These
 
 ## Avoid forking
 
-Managing forks requires a lot of time and resources that could be spent on delivering value to customers and building toward the Data.gov mission. To manage a fork successfully, you need to have a non-trivial amount of knowledge on the internals of the upstream project. If you have a lot of forks, there's a lot of code to understand and keep in your head. When the upstream releases a new version, that could be a lot of new things to learn or you might miss out on bug fixes, security improvements, and new features. Instead, try to avoid forking.
+Managing forks requires a lot of time and resources that could be spent on delivering value to customers and building toward the Data.gov mission. To manage a fork successfully, you need to have a non-trivial amount of knowledge on the internals of the upstream project. If you have a lot of forks, there's a lot of code to understand and keep in your head. When the upstream releases a new version, that could be a lot of new things to learn. Otherwise, you might miss out on bug fixes, security improvements, and new features. Instead, try to avoid forking.
 
 That said, we have a lot of existing forks to maintain, so here is how we should manage them.
 
@@ -49,7 +49,7 @@ Forks are code we own and maintain. They should meet the same quality that we ha
 
 _TODO link to repo checklist._
 
-We should follow in the path of upstream using their existing test infrastructure where possible. If no tests exist then we should open an issue with upstream to add them, and consider implementing them ourselves.
+We should existing automated tests where possible. We must use a GSA approved CI system (CircleCI or GitHub Actions). If no tests exist then we should open an issue with upstream to add them, and consider implementing them ourselves.
 
 
 ## Subscribe to release notifications
@@ -61,18 +61,19 @@ We should be notified of new versions of upstream via [#datagov-notifications](h
 
 With a fork, we are really maintaining a set of patches on top of a stable version of upstream. When a new version of upstream is released, we should be rebasing our patches on top of the new version rather than doing a traditional merge.
 
-Branches should be named `datagov/{upstream-version}` which allows us to easily switch to new versions downstream by specifying the new branch. This also keeps our fork branches separate from feature or bugfix branches which we should be submitting upstream.
+Branches we ship should be named `datagov/{upstream-version}` which allows us to easily switch to new versions downstream by specifying the new branch. This also keeps our fork branches separate from feature or bugfix branches which we should be submitting upstream. These branches are **not** for upstream.
 
-When there are "internal" bugfixes or features, they should be squash merged onto the fork branch to keep the number of patches small and the related changes together. When rebasing onto upstream, it can be hard to resolve merge conflicts if related changes are spread across multiple commits. Using squash commits should help.
+When there are Data.gov-specific bugfixes or features, they should be squash merged onto the shipping branch to keep the number of patches small and the related changes together. When rebasing onto upstream, it can be hard to resolve merge conflicts if related changes are spread across multiple commits. Using squash commits should help.
 
 
 ## Use verbose code comments
 
-When making changes, be verbose in your comments. Remember, this repo might require it's own domain expertise and it's only touched occasionally. Assume the reader needs to be brought up to speed on how the upstream code works and how your change accomplishes its goal.
+When making changes, be verbose in your comments. Remember, this repo might require its own domain expertise and might be rarely touched. Assume the reader needs to be brought up to speed on how the upstream code works and how your change accomplishes its goal.
+
 
 ## Use clean interfaces
 
-Where possible, use clean and appropriate interfaces when making changes. For example, use configuration options instead of hardcoding values. Move forked code to a helper module and import the helper where needed to reduce merge conflicts.
+Where possible, use clean and appropriate interfaces when making changes. For example, use configuration options instead of hardcoding values. Move custom code to a helper module and import the helper where needed to reduce merge conflicts.
 
 
 ## Track the fork
