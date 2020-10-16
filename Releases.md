@@ -78,6 +78,7 @@ If at anytime during the release to production, you need to roll back changes fo
 1. Revert the changes via [github](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/reverting-a-pull-request)
 1. This creates a new branch. Run `git checkout <your-revert-branch-name>`
 1. Run `git pull` just to make sure you have all the changes you need
+1. Follow the initial steps under [datagov-deploy usage](https://github.com/GSA/datagov-deploy/wiki/Operation-and-Maintenance-Responsibilities#reboot-notifications-ad-hoc-email)
 1. Run the [ansible playbook for the affected application(s)](https://github.com/GSA/datagov-deploy#application-playbooks)
 1. Check that all systems back to functioning
 
