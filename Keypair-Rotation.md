@@ -32,7 +32,7 @@ For all environments, update the jumpbox with the new key. Add a new file for th
 
     $ ln -snf sandbox-v20200709.txt /etc/datagov/ansible-secret.txt
 
-Validate the change with ansible.
+Validate the change with ansible and remove all old keys.
 
     $ pipenv run ansible -m ping all
 
