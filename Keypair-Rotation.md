@@ -26,9 +26,14 @@ To rekey the sandbox vault:
 
 Vault re-keys should be done as a [hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) to minimize the chance of merge conflicts within vaults and so all branches (`master` and `develop`) aren't using multiple key versions.
 
+Before merging, give a heads up to other developers. Any in-progress vault changes will need to be rebased in order to pick up the new key by the author.
+
+
 ### Update deployment environments
 
-For all environments, update the jumpbox with the new key. Add a new file for the key (e.g. `/etc/datagov/sandbox-v20200709.txt`) with permissions `root:operators 0640`. Update the symlink to point to the new key file.
+Immediately after merging, all environments must be updated with the new secret.
+
+For each environment, update the jumpbox with the new key. Add a new file for the key (e.g. `/etc/datagov/sandbox-v20200709.txt`) with permissions `root:operators 0640`. Update the symlink to point to the new key file.
 
     $ ln -snf sandbox-v20200709.txt /etc/datagov/ansible-secret.txt
 
