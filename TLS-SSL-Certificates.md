@@ -20,8 +20,6 @@ Each environment will need a site certificate and a host certificate. Wildcard c
 
 `gen-csr.sh` reads Subject Alternative Names (SANs) from stdin to create a single certificate. Files are generated in `gen-csr-out`, including the key and CSR.
 
-Once generated, upload the `.key` file to [Google Drive](https://drive.google.com/drive/folders/1vMCI5YXvVklSZTEohfnZke04upo8qdJc). Use Drive's file versioning feature to update the existing file rather than creating a new one (right-click and select Manage Versions).
-
 
 ### SANs for site certificates
 
@@ -30,7 +28,7 @@ There should be a text file next to `gen-csr.sh` for production and staging.
     $ cd ansible
     $ bin/gen-csr.sh data.gov < bin/production-sans.txt
 
-`ansible/gen-csr-out/data.gov.csr` will be attached to the Service Now request. Save the key file for later, it will be installed to the load balancers and CDNs once the certificate is provisioned by GSA.
+`ansible/gen-csr-out/data.gov.csr` will be attached to the Service Now request. Upload the `.key` file to [Google Drive](https://drive.google.com/drive/folders/1vMCI5YXvVklSZTEohfnZke04upo8qdJc) and save it for later. It will be installed to the load balancers and CDNs once the certificate is provisioned by GSA. Use Google Drive's file versioning feature to update the existing file rather than creating a new one (right-click and select Manage Versions).
 
 You can inspect the CSR with `openssl`.
 
@@ -43,6 +41,8 @@ Host certificates get the SANs from the Ansible inventory. Run the `gen-csr.sh` 
 
     $ cd ansible
     $ bin/gen-csr.sh $inventory < <(ansible-inventory -i "inventories/$inventory" --list | jq -r '.[].hosts[]?' | sort | uniq)
+
+`ansible/gen-csr-out/${inventory}.csr` will be attached to the Service Now request. Save the `.key` file to the Ansible Vault.
 
 You can inspect the CSR with `openssl`.
 
@@ -73,9 +73,12 @@ Submit the form. Once the request is created you can attach the CSR. _Note: On M
 
 ## 3. Installing the certificate and key
 
-Provisioning the certificate may take a few days. Once provisioned, the certificate will be attached to the Service Now ticket. The GSA certificate is in PEM format and should be installed with the key generated in step 1. Make sure the certificate and key are uploaded to [Google Drive](https://drive.google.com/drive/folders/1vMCI5YXvVklSZTEohfnZke04upo8qdJc). 
+Provisioning the certificate may take a few days. Once provisioned, the certificate will be attached to the Service Now ticket. The GSA certificate is in PEM format and should be installed with the key generated in step 1.
+
+For site certificates, upload the certificate and key to [Google Drive](https://drive.google.com/drive/folders/1vMCI5YXvVklSZTEohfnZke04upo8qdJc). 
 
 Host certificate and keys should be added to the Ansible inventory as `default_tls_host_certificate` and `default_tls_host_key`, respectively.
+
 
 **For production site certificates:**
 
@@ -90,6 +93,7 @@ Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item
 - `Short Description`: Install certificate on Netscaler
 - `Justification for request`: Current certificate is expired. Please install new certificate on netscaler.
 Needed for data.gov. Urls are: `insert all urls here` -> You should be able to get this list from pervious service now ticket.
+
 
 ## 4. Set a reminder before expiration
 
