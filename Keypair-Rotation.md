@@ -10,6 +10,8 @@ We [currently](https://github.com/GSA/datagov-deploy/pull/1853) have two Ansible
 
 You'll need both the [existing key](https://docs.google.com/document/d/1detdsnIuwmqz6asrIfUWrmxCr56MGschY1yV0UeC_24/edit) and the new key. Adjust the parameters for the new secret and run `ansible rekey` in `datagov-deploy`. Don't forget to add the new key to Google Drive.
 
+Vault re-keys should be done as a [hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) to minimize the chance of merge conflicts within vaults and so all branches (`master` and `develop`) aren't using multiple key versions.
+
 For production, you'll want to rekey all the vault files for production, staging, and mgmt inventories (i.e. filter out the sandbox vault files).
 
     $ vault_id=production
@@ -23,8 +25,6 @@ To rekey the sandbox vault:
     $ vault_password_file=.secrets/sandbox-v$(date +%Y%m%d).txt
     $ pwgen -s 64 1 > ${vault_password_file}  # Generate a random 64-character string and put it in the key file.
     $ find . -name vault.yml | grep 'sandbox\|local' | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
-
-Vault re-keys should be done as a [hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) to minimize the chance of merge conflicts within vaults and so all branches (`master` and `develop`) aren't using multiple key versions.
 
 Before merging, give a heads up to other developers. Any in-progress vault changes will need to be rebased in order to pick up the new key by the author.
 
