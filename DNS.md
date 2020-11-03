@@ -10,3 +10,7 @@ In order to make any updates, we must submit a Service Now ticket to the DNS tea
 There is also a [GSA how-to for DNS requests](https://gsa.servicenowservices.com/sp/?id=kb_article&sys_id=075cd185db26578058c2fd721f96193b)
 
 _Note: we would like to manage our own DNS in the future as there have been disadvantages to relying on a third-party team for any changes._
+
+### Making changes to Netscaler
+
+Note that when adding **new** domains to Netscaler, there is a catch-all rule `*.data.gov` that FCS should be aware of. New entries should have higher precedence than the *.data.gov rule, otherwise it will seem like the new domain hasn't been added.
