@@ -91,9 +91,10 @@ There are no CDN's or WAF's for staging. So, you will need to open a ticket with
 Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) using these values:
 
 - `Short Description`: Install certificate on Netscaler
-- `Justification for request`: Current certificate is expired. Please install new certificate on netscaler.
+- `Justification for request`: [Current certificate is expired] OR [SANs list is modified]. Please install new certificate on Netscaler.
 Needed for data.gov. Urls are: `insert all urls here` -> You should be able to get this list from pervious service now ticket.
-
+- `Attachments`: Attach both the key file you generated and certificate file you received from previous steps.
+- `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on PA due to recent decryption policy change on the Firewalls.
 
 ## 4. Set a reminder before expiration
 
