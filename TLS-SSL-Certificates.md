@@ -94,7 +94,7 @@ Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item
 - `Justification for request`: [Current certificate is expired] OR [SANs list is modified]. Please install new certificate on Netscaler.
 Needed for data.gov. Urls are: `insert all urls here` -> You should be able to get this list from pervious service now ticket.
 - `Attachments`: Attach both the key file you generated and certificate file you received from previous steps.
-- `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on PA due to recent decryption policy change on the Firewalls.
+- `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on Palo Alto appliance due to recent decryption policy change on the Firewalls.
 
 ## 4. Set a reminder before expiration
 
