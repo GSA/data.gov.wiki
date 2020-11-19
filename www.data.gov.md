@@ -14,18 +14,24 @@ sandbox | [wordpress.sandbox.datagov.us](https://wordpress.sandbox.datagov.us)
 
 ### Database dump
 
-Occasionally we need data for development. These commands are run from one of the wordpress-web hosts.
+Occasionally we need data for development (run before running DB migration as immediate backup, for instance). These commands are run from one of the wordpress-web hosts.
 
 First, set the database credentials from the application in your shell.
 
     $ source /var/www/datagov/current/.env
 
-Then, create a compressed archive.
+Then, create a compressed archive (you may need to add the `--add-drop-table` flag to the mysqldump command).
 
     $ mysqldump -h $DB_HOST -u $DB_USER -p $DB_NAME | gzip > $(date +%Y-%m-%d)-staging-wordpress.sql.gz
 
-Supply the content of `$DB_PASSWORD` when prompted. You can use `scp` to retrieve the file.
+Supply the content of `$DB_PASSWORD` when prompted (see .env file). You can use `scp` to retrieve the file.
 
+If you need to restore this database backup, simply run the following 2 commands (in a tmux session, as it may take a while)
+    
+    $ tar -zxvf $(date +%Y-%m-%d)-staging-wordpress.sql.gz
+    $ mysql -h $DB_HOST -u $DB_USER -p $DB_NAME < $(date +%Y-%m-%d)-staging-wordpress.sql
+
+You should remove these files if they are stale, so as not to waste space on the machine (FCS maintains regular backups)
 
 ## Alert conditions
 
