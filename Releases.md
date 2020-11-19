@@ -57,7 +57,9 @@ Announce the release in #datagov-devsecops and start a thread for discussion. Ma
 
 ### Deploy to staging
 
-Deploy the release branch to BSP staging following instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Manually verify that [all applications](https://github.com/GSA/datagov-deploy/wiki/Site-components) are up and working correctly. Verify MAX.gov authentication is working on applications. Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
+Deploy the release branch to BSP staging following instructions in [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy#usage). Manually verify that [all applications](https://github.com/GSA/datagov-deploy/wiki/Site-components) are up and working correctly. Verify MAX.gov authentication is working on applications. Verify on [staging wordpress](https://wordpress-datagov.dev-ocsit.bsp.gsa.gov/wp/wp-admin/plugins.php) that there are no outstanding database migrations (to manually mitigate https://github.com/GSA/datagov-deploy/issues/2446). If there are, run the migrations to validate if process should work on production. Follow [backup process](https://github.com/GSA/datagov-deploy/wiki/www.data.gov#database-dump) for ease of fixing/rollback.
+
+Any fixes for the release should be branched from the release branch and go through the standard PR process. Once the release PR contains all fixes and has been reviewed, it should be merged to master.
 
 
 ### Merge the release PR
