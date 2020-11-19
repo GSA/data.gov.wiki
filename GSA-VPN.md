@@ -38,7 +38,7 @@ Under "Session", enter a name for the session under "Saved Sessions", e.g. Data.
 
 ![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-session.png)
 
-You can repeat these steps for each BSP environment (production and staging). Select a session, then click Load. Then click Open to launch the session. You will be prompted for your SSH key passphrase.
+You can repeat these steps for each BSP environment (production and staging). **At this point, you may want to set a color for the different environments so you know if you are on staging or production**. Select a session, then click Load. Then click Open to launch the session. You will be prompted for your SSH key passphrase.
 
 ![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-password-prompt.png)
 
