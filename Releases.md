@@ -73,6 +73,11 @@ Deploy the master branch to BSP production following instructions in [GSA/datago
 
 If any changes were made to the release branch throughout the deployment process, then create a back-merge PR into develop. [Example](https://github.com/GSA/datagov-deploy/pull/1566)
 
+
+Congratulations!
+
+If any additional fixes are necessary, they should be created as hotfixes.
+
 ### Rollback Changes
 
 If at anytime during the release to production, you need to roll back changes follow these steps:
@@ -83,11 +88,6 @@ If at anytime during the release to production, you need to roll back changes fo
 1. Follow the initial steps under [datagov-deploy usage](https://github.com/GSA/datagov-deploy/wiki/Operation-and-Maintenance-Responsibilities#reboot-notifications-ad-hoc-email)
 1. Run the [ansible playbook for the affected application(s)](https://github.com/GSA/datagov-deploy#application-playbooks)
 1. Check that all systems back to functioning
-
-
-Congratulations!
-
-If any additional fixes are necessary, they should be created as hotfixes.
 
 
 ## Application release
