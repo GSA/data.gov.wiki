@@ -11,6 +11,7 @@ App | Name | Description | Recipients
 catalog.data.gov | harvest report | Report of the latest harvest job | Agency data managers
 www.data.gov | contact form | General questions from the [Contact Us](https://www.data.gov/contact) form | Data.gov support
 www.data.gov | topic contact form | [Topic-related contact form](https://www.data.gov/food/contact) | [[Topics]] contacts
+postfix | localhost email | All kinds of email notifications generated from the system | Data.gov technical team
 
 
 ## Sender Policy Framework (SPF)
