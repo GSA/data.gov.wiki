@@ -3,6 +3,7 @@ Data.gov maintains several data "Topics" to highlight and improve discoverabilit
 Topics consist of:
 1. Point of contact
 1. List of datasets
+1. Icon
 
 ## Point of contact
 
