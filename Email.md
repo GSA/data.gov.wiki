@@ -1,6 +1,16 @@
-Data.gov uses smtp.gsa.gov to send all email within the BSP environment. [BOD 18-01](https://cyber.dhs.gov/bod/18-01/) governs some of our configuration. This includes SPF and DMARC.
+Data.gov uses postfix with smtp.gsa.gov as a relay to send all email within the BSP environment. [BOD 18-01](https://cyber.dhs.gov/bod/18-01/) governs some of our configuration and includes SPF and DMARC.
 
 _Note: In October 2020, our sending address was [changed](https://github.com/GSA/datagov-deploy/issues/507#issuecomment-716686962) to data.gsa.gov for compatibility with GSA's SMTP servers. Eventually, we'd like to be using [data.gov again](https://github.com/GSA/datagov-deploy/issues/2321)._
+
+## Services sending email
+
+Most email we send uses Postfix installed on localhost. Postfix includes some rewrite rules to map mail from localhost to @data.gsa.gov. Some applications still need configuration to work, mostly a correct FROM address.
+
+App | Name | Description | Recipients
+--- | ---- | ----------- | ----------
+catalog.data.gov | harvest report | Report of the latest harvest job | Agency data managers
+www.data.gov | contact form | General questions from the [Contact Us](https://www.data.gov/contact) form | Data.gov support
+www.data.gov | topic contact form | [Topic-related contact form](https://www.data.gov/food/contact) | [[Topics]] contacts
 
 
 ## Sender Policy Framework (SPF)
