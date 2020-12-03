@@ -1,5 +1,7 @@
 Data.gov uses smtp.gsa.gov to send all email within the BSP environment. [BOD 18-01](https://cyber.dhs.gov/bod/18-01/) governs some of our configuration. This includes SPF and DMARC.
 
+_Note: In October 2020, our sending address was [changed](https://github.com/GSA/datagov-deploy/issues/507#issuecomment-716686962) to data.gsa.gov for compatibility with GSA's SMTP servers. Eventually, we'd like to be using [data.gov again](https://github.com/GSA/datagov-deploy/issues/2321)._
+
 
 ## Sender Policy Framework (SPF)
 
