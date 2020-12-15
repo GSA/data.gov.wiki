@@ -52,3 +52,6 @@ Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your ses
 
 
 ## Alert conditions
+
+## Health Checks
+The netscaler configuration verifies that sites are working and directs traffic only to working machines. To check that the server is responding appropriately, Netscaler checks with request `HEAD https://{host_name}/api/action/status_show` endpoint, expecting a `200` response code, to verify it is working as expected. [Latest health check configuration](https://docs.google.com/spreadsheets/d/1Qee_TQuLGEASnZ08v1rLBf47kes2KDSoPPTphfXNfc4). 
