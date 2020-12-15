@@ -39,3 +39,6 @@ The Dashboard has two nightly jobs that scan the agency data.json files. Quarter
 ### Cron failures
 
 If the jobs (e.g. dashboard-cfo-act-full-scan) repeatedly fail ([example](https://github.com/GSA/datagov-deploy/issues/1099)), this should be investigated immediately because the dashboard will become more and more out of date.
+
+## Health Checks
+The netscaler configuration verifies that sites are working and directs traffic only to working machines. To check that the server is responding appropriately, Netscaler checks with request `HEAD https://{host_name}/dashboard/healthcheck` endpoint, expecting a `200` response code, to verify it is working as expected. [Latest health check configuration](https://docs.google.com/spreadsheets/d/1Qee_TQuLGEASnZ08v1rLBf47kes2KDSoPPTphfXNfc4). 
