@@ -3,7 +3,7 @@ This is a description of all the components make up data.gov.
 
 ## [[www.data.gov]]
 
-Wordpress site. This is the front page of Data.gov and contains resources for the public and agencies about Open Data.
+WordPress site, fondly known as "www". This is the front page of Data.gov and contains resources for the public and agencies about open data.
 
 Instance | Url
 -------- | ---
