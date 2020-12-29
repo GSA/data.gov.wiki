@@ -4,11 +4,12 @@ We use MAX.gov for authenticating agency staff on most of our data.gov applicati
 
 Here's a quick overview of how SAML2 single sign-on works. You might want to get into more detail [here](https://www.componentspace.com/documentation/samlv20-core/ComponentSpace%20SAML%20v2.0%20Primer.pdf). If you need to debug one of the SAML2 libraries, you'll probably want to dig deeper into the [SAML2 spec](https://www.oasis-open.org/standards#samlv2.0).
 
-Data.gov acts as a Service Provider (SP) and MAX.gov is the Identity Provider (IdP).
+Data.gov acts as a Service Provider (SP) and MAX.gov/Login.gov is the Identity Provider (IdP).
 
 SPs and IdPs need to know some basic information about each other which is provided in the form of XML metadata. This designates which endpoints to use and how to communicate with those endpoints (e.g. POST vs redirect).
 
-When the SP needs to authenticate a user (subject), it makes an AuthnRequest to the IdP, requesting specific attributes about the subject. The process is asynchronous, so when the SP initiates the request, it records some information about it's request, and then when it receives the SAML response, it can record the session as authenticated.
+When the SP needs to authenticate a user (subject), it makes an AuthnRequest to the IdP and requests specific attributes about the subject. The process is asynchronous, so when the SP initiates the request, it records some information about its request, and then when it receives the SAML response, it can record the session as authenticated.
+
 
 ## Working with MAX.gov
 
@@ -20,6 +21,16 @@ Instance    | Application | Host | Metadata attachment
 ----------- | ----------- | ---- | -------------------
 production  | *           | *    | [production.consolidated.xml](https://community.max.gov/download/attachments/1109066197/production.consolidated.xml?api=v2)
 staging     | *           | *    | [staging.consolidated.xml](https://community.max.gov/download/attachments/1109066197/staging.consolidated.xml?api=v2)
+
+
+## Login.gov
+
+- [Developer Documentation](https://developers.login.gov/)
+- [Sandbox Dashboard](https://dashboard.int.identitysandbox.gov/)
+
+Login.gov has a self-service [application dashboard](https://dashboard.int.identitysandbox.gov/) where you can configure your SAML2 sandbox applications. Login.gov also supports OpenID Connect, but we are currently only using SAML2 authentication.
+
+Before applications move from the sandbox to production, Assertion Encryption must be enabled. Contact the Login.gov team to promote your sandbox application to production.
 
 
 ## CKAN applications
@@ -45,13 +56,3 @@ Once configured and the application is running, you can fetch the SP metadata di
     $ curl 'https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/module.php/saml/sp/metadata.php/max?output=xhtml' > sp.xml
 
 `sp.xml` should be submitted to MAX.gov.
-
-
-## Login.gov
-
-- [Developer Documentation](https://developers.login.gov/)
-- [Sandbox Dashboard](https://dashboard.int.identitysandbox.gov/)
-
-Login.gov has a self-service [application dashboard](https://dashboard.int.identitysandbox.gov/) where you can configure your SAML2 sandbox applications. Login.gov also supports OpenID Connect, but we are currently only using SAML2 authentication.
-
-Before applications move from the sandbox to production, Assertion Encryption must be enabled. Contact the Login.gov team to promote your sandbox application to production.
