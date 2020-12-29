@@ -35,6 +35,7 @@ Both [inventory](https://github.com/GSA/inventory-app) and [catalog](https://git
 
 - [inventory updated dependencies](https://github.com/GSA/inventory-app#update-dependencies)
 - [catalog update dependencies](https://github.com/GSA/catalog-app#update-dependencies)
+- Until the [inventory-next epic](https://github.com/gsa/datagov-deploy/issues/993) is complete, we also need to [update the dependencies for inventory-next](https://github.com/GSA/inventory-app/tree/inventory_ckan_2.8#update-dependencies). Branch to merge into for inventory-next is `inventory_ckan_2.8`
 
 ### Create the release PR
 
