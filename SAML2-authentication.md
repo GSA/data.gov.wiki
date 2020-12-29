@@ -1,4 +1,4 @@
-We use MAX.gov for authenticating agency staff on most of our data.gov applications.
+We use MAX.gov for authenticating agency staff on most of our data.gov applications and migrating to Login.gov.
 
 ## SAML2 SSO primer
 
@@ -45,3 +45,13 @@ Once configured and the application is running, you can fetch the SP metadata di
     $ curl 'https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/module.php/saml/sp/metadata.php/max?output=xhtml' > sp.xml
 
 `sp.xml` should be submitted to MAX.gov.
+
+
+## Login.gov
+
+- [Developer Documentation](https://developers.login.gov/)
+- [Sandbox Dashboard](https://dashboard.int.identitysandbox.gov/)
+
+Login.gov has a self-service [application dashboard](https://dashboard.int.identitysandbox.gov/) where you can configure your SAML2 sandbox applications. Login.gov also supports OpenID Connect, but we are currently only using SAML2 authentication.
+
+Before applications move from the sandbox to production, Assertion Encryption must be enabled. Contact the Login.gov team to promote your sandbox application to production.
