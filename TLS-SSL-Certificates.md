@@ -40,6 +40,7 @@ You can inspect the CSR with `openssl`.
 Host certificates get the SANs from the Ansible inventory. Run the `gen-csr.sh` with the inventory name and feed the hostnames from ansible-inventory to stdin.
 
     $ cd ansible
+    $ inventory=staging
     $ bin/gen-csr.sh $inventory < <(ansible-inventory -i "inventories/$inventory" --list | jq -r '.[].hosts[]?' | sort | uniq)
 
 `ansible/gen-csr-out/${inventory}.csr` will be attached to the Service Now request. Save the `.key` file to the Ansible Vault.
