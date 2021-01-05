@@ -1,4 +1,4 @@
-Snyk scans and reviews public repositories for free. Since data.gov makes all repositories public by default, this is a useful tool for us to make sure our systems have no security holes.
+Snyk and Dependabot scan and review public repositories for free. Since data.gov makes all repositories public by default, this is a useful tool for us to make sure the dependencies we use have no security vulnerabilities.
 
 ## Triage Walkthrough
 When a report comes through of a security risk on a dependency, the following approach should be used:
