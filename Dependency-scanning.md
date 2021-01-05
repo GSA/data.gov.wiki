@@ -1,16 +1,44 @@
 Snyk and Dependabot scan and review public repositories for free. Since data.gov makes all repositories public by default, this is a useful tool for us to make sure the dependencies we use have no security vulnerabilities.
 
-## Triage Walkthrough
-When a report comes through of a security risk on a dependency, the following approach should be used:
+## Triage walkthrough
 
-- Review remediation provided by Snyk, see if easily implementable
-    - If easy implementation/upgrade (ie < 2 hour white noise threshold), do upgrade and create PR, essentially done
-- If there are no remediation steps, review ticket description and links for more detail. Looking for the answer to the following questions:
-    - Can we mitigate the risks (ie sanitize user input before using SQL library, etc)
-    - Is the risk acceptable? If so, why?
-- If there are remediation steps but the upgrade is not tenable, please note along with the answers to the questions above
+When a report comes through of a security risk on a dependency, the following approach should be used to resolve the issue.
 
-Once the triage is done, create ticket(s) if appropriate and/or update the `.snyk` file for the relevant repository with the updated issue and ignore notes. The expiration date should follow our triage guidelines: 15 days for critical, 30 days for high, 90 days for medium.
+1. Is an update available?
+2. Document an alternative resolution:
+    - Are we affected by the vulnerability?
+    - Is there a patch to our code to resolve the vulnerability?
+    - Is there a patch to the dependency available?
+    - Is there some other mitigation in code or otherwise to reduce risk?
+
+Updating the dependency is usually the simplest solution and is preferred. Any other resolution requires us to document how we're resolving the issue for compliance. Documenting the exception also hints to Snyk and Dependabot the issue is resolved.
+
+As with all things, use the white-noise rule. If the resolution would take more than 2 hours, create an issue to capture the work.
+
+Resolution follows our usual Service Level Agreement (SLA) of 10 days for critical issues, 30 days for high severity issues, and 90 days for moderate and lower.
+
+
+### Update dependencies
+
+Review the remediation provided by Snyk/Dependabot PR, see if easily implementable. In most cases, if automated checks are passing, then the PR can be merged.
+
+In some cases, code changes are necessary to work with the updated dependency (like for major version bumps).
+
+
+### Alternative resolutions
+
+Alternative resolutions should be documented in the `.snyk` file. Once the triage is done, create ticket(s) if appropriate and/or update the `.snyk` file for the relevant repository with the updated issue and ignore notes. We should always set a short expiration as exceptions should be reviewed regularly. The expiration date should follow our SLA guidelines.
+
+Are we affected by the vulnerability? Check the CVE or description of the vulnerability to understand the underlying issue. Is our code using the dependency in a way that we would be vulnerable? If not, we can safely ignore the vulnerability and document the exception.
+
+Is there a code patch to resolve the vulnerability? Sometimes changing configuration or adding input validation can mitigate the vulnerability. Check the CVE for details.
+
+Is there a patch available for the dependency? If a patch is available, we can fork the dependency so that our code is secure. Forking is not ideal and we must also include a plan to get back onto upstream. See [[Managing Forks]] for more info.
+
+Is there some other mitigation to reduce the risk? Sometimes there are other ways to reduce or mitigate the risk without addressing the vulnerability. This could be like disabling a feature temporarily or changing a related application/system.
+
+If there are remediation steps but the upgrade is not tenable, please note along with the answers to the questions above
+
 
 ### datagov-deploy specific notes
 When triaging issues with datagov-deploy, the default branch is not the master/production version (as in most other repositories). In order to get Snyk to recognize on the dashboard that a security issue is ignored/mitigated, the changes need to be pushed [as a hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) into master.
