@@ -2,7 +2,7 @@ Snyk and Dependabot scan and review public repositories for free. Since data.gov
 
 ## Triage walkthrough
 
-When a report comes through of a security risk on a dependency, the following approach should be used to resolve the issue.
+When a report comes through of a security risk on a dependency, the following approach should be used to resolve the issue. As with all triage, use the white-noise rule. If the resolution would take more than 2 hours, [create an issue](https://github.com/GSA/datagov-deploy/issues/new?labels%5B%5D=bug&labels%5B%5D=compliance&template=compliance.md) to capture the work and keep any sensitive details in [Google Drive](https://docs.google.com/document/d/1rW0VOzfCrjXOI0O1gTAOm225_fTbu5Cjrg7yJTYYBBg/edit).
 
 1. Is an update available?
 2. Document an alternative resolution:
@@ -12,8 +12,6 @@ When a report comes through of a security risk on a dependency, the following ap
     - Is there some other mitigation in code or otherwise to reduce risk?
 
 Updating the dependency is usually the simplest solution and is preferred. Any other resolution requires us to document how we're resolving the issue for compliance. Documenting the exception also hints to Snyk and Dependabot the issue is resolved.
-
-As with all things, use the white-noise rule. If the resolution would take more than 2 hours, create an issue to capture the work.
 
 Resolution follows our usual Service Level Agreement (SLA) of 10 days for critical issues, 30 days for high severity issues, and 90 days for moderate and lower.
 
