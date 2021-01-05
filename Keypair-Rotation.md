@@ -18,6 +18,7 @@ For production, you'll want to rekey all the vault files for production, staging
     $ vault_password_file=.secrets/production-v$(date +%Y%m%d).txt
     $ pwgen -s 64 1 > ${vault_password_file}  # Generate a random 64-character string and put it in the key file.
     $ find . -name vault.yml | grep -v 'sandbox\|local' | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
+    $ pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file} ansible/files/mgmt/saml-key.jks
 
 To rekey the sandbox vault:
 
@@ -25,6 +26,7 @@ To rekey the sandbox vault:
     $ vault_password_file=.secrets/sandbox-v$(date +%Y%m%d).txt
     $ pwgen -s 64 1 > ${vault_password_file}  # Generate a random 64-character string and put it in the key file.
     $ find . -name vault.yml | grep 'sandbox\|local' | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
+    $ pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file} ansible/files/sandbox/saml-key.jks
 
 Before merging, give a heads up to other developers. Any in-progress vault changes will need to be rebased in order to pick up the new key by the author.
 
