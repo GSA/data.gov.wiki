@@ -11,8 +11,6 @@ When a report comes through of a security risk on a dependency, the following ap
     - Is there a patch to the dependency available?
     - Is there some other mitigation in code or otherwise to reduce risk?
 
-Updating the dependency is usually the simplest solution and is preferred. Any other resolution requires us to document how we're resolving the issue for compliance. Documenting the exception also hints to Snyk and Dependabot the issue is resolved.
-
 Resolution follows our usual Service Level Agreement (SLA) of 10 days for critical issues, 30 days for high severity issues, and 90 days for moderate and lower.
 
 
@@ -24,6 +22,8 @@ In some cases, code changes are necessary to work with the updated dependency (l
 
 
 ### Alternative resolutions
+
+Updating the dependency is usually the simplest solution and is preferred. Any other resolution requires us to document how we're resolving the issue for compliance. Documenting the exception also hints to Snyk and Dependabot the issue is resolved.
 
 Alternative resolutions should be documented in the `.snyk` file. Once the triage is done, create ticket(s) if appropriate and/or update the `.snyk` file for the relevant repository with the updated issue and ignore notes. We should always set a short expiration as exceptions should be reviewed regularly. The expiration date should follow our SLA guidelines.
 
