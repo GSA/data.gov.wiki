@@ -15,11 +15,14 @@ Sandbox | [wordpress.sandbox.datagov.us](http://wordpress.sandbox.datagov.us/)
 
 CKAN app containing an index (or catalog) for many Federal, State, and Municipal datasets.
 
-Instance | Url
--------- | ---
-Production | [catalog.data.gov](https://catalog.data.gov/dataset)
-Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset)
-Sandbox | [catalog.sandbox.datagov.us](https://catalog.sandbox.datagov.us)
+Environment | Type | Url
+-------- | --- | ---
+Production | Classic | [catalog.data.gov](https://catalog.data.gov/dataset)
+Production | Next | [catalog-next.data.gov](https://catalog-next.data.gov/dataset)
+Staging  | Classic | [catalog-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/dataset)
+Staging  | Next | [catalog-next-datagov.dev-ocsit.bsp.gsa.gov](https://catalog-next-datagov.dev-ocsit.bsp.gsa.gov/dataset)
+Sandbox | Classic | [catalog.sandbox.datagov.us](https://catalog.sandbox.datagov.us)
+Sandbox | Next | [catalog-next.sandbox.datagov.us](https://catalog-next.sandbox.datagov.us)
 
 ### Subcomponents
 - ckan
@@ -40,11 +43,14 @@ CSW or [PyCSW](https://github.com/GSA/pycsw) provides the [Catalog Service for W
 
 CSW comes in two flavors, csw-all (`/csw-all`) and csw-collection (`/csw`). csw-all exposes all 3+ million datasets while csw-collection only exposes the top-level [[Collections]].
 
-Instance | Url
--------- | ---
-Production | [catalog.data.gov/csw](https://catalog.data.gov/csw)
-Staging  | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/csw)
-Sandbox | [catalog.sandbox.datagov.us/csw](https://catalog.sandbox.datagov.us/csw)
+Environment | Type | Url
+-------- | --- | ---
+Production | Classic | [catalog.data.gov/csw](https://catalog.data.gov/csw)
+Production | Next | [catalog-next.data.gov/csw](https://catalog-next.data.gov/csw)
+Staging  | Classic | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/csw)
+Staging  | Next | [catalog-next-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-next-datagov.dev-ocsit.bsp.gsa.gov/csw)
+Sandbox | Classic | [catalog.sandbox.datagov.us/csw](https://catalog.sandbox.datagov.us/csw)
+Sandbox | Next | [catalog-next.sandbox.datagov.us/csw](https://catalog-next.sandbox.datagov.us/csw)
 
 ### Subcomponents
 - pycsw
@@ -71,11 +77,14 @@ Inventory consumes these services:
 - redis
 - solr
 
-Instance | Url
--------- | ---
-Production | [inventory.data.gov](https://inventory.data.gov)
-Staging  | [inventory-datagov.dev-ocsit.bsp.gsa.gov](https://inventory-datagov.dev-ocsit.bsp.gsa.gov)
-Sandbox | [inventory.sandbox.datagov.us](https://inventory.sandbox.datagov.us)
+Environment | Type | Url
+-------- | --- | ---
+Production | Classic | [inventory.data.gov](https://inventory.data.gov)
+Production | Next | [inventory-next.data.gov](https://inventory-next.data.gov)
+Staging  | Classic |[inventory-datagov.dev-ocsit.bsp.gsa.gov](https://inventory-datagov.dev-ocsit.bsp.gsa.gov)
+Staging  | Next |[inventory-next-datagov.dev-ocsit.bsp.gsa.gov](https://inventory-next-datagov.dev-ocsit.bsp.gsa.gov)
+Sandbox | Classic |[inventory.sandbox.datagov.us](https://inventory.sandbox.datagov.us)
+Sandbox | Next |[inventory-next.sandbox.datagov.us](https://inventory-next.sandbox.datagov.us)
 
 
 ## [[Dashboard]]
