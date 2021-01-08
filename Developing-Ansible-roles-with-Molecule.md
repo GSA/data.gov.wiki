@@ -29,24 +29,3 @@ Once the playbook completes successfully with `converge`, you can run the tests 
 Once you're all done, you want to start from scratch. Running `test` will destroy the test container and run everything from a clean state.
 
     $ molecule --debug test
-
---
-
-For ansible roles that are still using test-kitchen, like project-open-data-dashboard
-
-* install ansible: `pip3 install --user ansible`
-* update `$PATH`
-* from root of the `datagov-deploy` repo run `make test-kitchen-dashboard-web`
-
-To test from the CI/staging env:
-
-```
-ssh -l username jump.ci.datagov.us
-sudo su -l ubuntu
-cd datagov-deploy
-pipenv shell
-ansible -m ping all
-# Or
-cd ansible
-ansible-playbook dashboard-web.yml --tags deploy
-```
