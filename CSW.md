@@ -31,6 +31,22 @@ Services:
 
 [Query datasets by title](https://gist.github.com/adborden/03c4e0010f762bae2d383ed8280b6c4d)
 
+## Database intitialization
+
+These steps vary depending on the environment. Use with a grain of salt.
+
+```
+createuser -h $DB_HOST -U $DB_ADMIN_USER -S -D -R -P pycsw
+psql -h $DB_HOST -U $DB_ADMIN_USER -c "GRANT pycsw to $DB_ADMIN_USER;" postgres
+createdb -h $DB_HOST -U $DB_ADMIN_USER -O pycsw pycsw -E utf-8
+psql -h $DB_HOST -U $DB_ADMIN_USER -d pycsw -c 'CREATE EXTENSION postgis;'
+sudo su -l pycsw
+cd current
+. .venv/bin/activate
+pycsw-ckan.py -c setup_db -f /etc/pycsw/pycsw-collection.cfg
+```
+
+
 ## Alerts
 
 ### pycsw-collection not running
