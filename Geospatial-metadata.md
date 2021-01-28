@@ -12,7 +12,8 @@ Name | Title | a.k.a. | [Endorsed by FGDC?](https://www.fgdc.gov/metadata/iso-su
 ---- | ----------- | --- | ------------ | --- | ---
 [CSDGM](https://www.fgdc.gov/metadata/csdgm-standard) | Content Standard for Digital Geospatial Metadata || &#x2713; | &#x2713; | Published in 1998, is considered a legacy format. FGDC encourages using ISO standards instead.
 [ISO 19139-1](https://www.iso.org/obp/ui/#iso:std:iso:ts:19139:-1:ed-1:v1:en) | Geographic information — XML schema implementation | ISO 19115-1 | &#x2713; | &#x2713; |
-[ISO 19115-3](https://www.iso.org/obp/ui/#iso:std:iso:ts:19115:-3:ed-1:v1:en) | Geographic information — Metadata — Part 3: XML schema implementation for fundamental concepts | ISO 19139-2 ||| Support for CKAN requires support from [OWSLib](https://github.com/geopython/OWSLib/issues/560) and [ckanext-spatial](https://github.com/ckan/ckanext-spatial/issues/212) [GSA/data.gov#764](https://github.com/GSA/data.gov/issues/764).
+ISO 191139-2 ||||
+[ISO 19115-3](https://www.iso.org/obp/ui/#iso:std:iso:ts:19115:-3:ed-1:v1:en) | Geographic information — Metadata — Part 3: XML schema implementation for fundamental concepts | ISO 19139-1, ISO 19139-2 ||| Support for CKAN requires support from [OWSLib](https://github.com/geopython/OWSLib/issues/560) and [ckanext-spatial](https://github.com/ckan/ckanext-spatial/issues/212) [GSA/data.gov#764](https://github.com/GSA/data.gov/issues/764).
 
 
 ## Other standards
