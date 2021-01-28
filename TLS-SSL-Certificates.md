@@ -1,4 +1,32 @@
-_Note: This document mostly applies to the BSP environment. For AWS Sandbox environments, public certificates are automatically provisioned through AWS and host certificates are self-signed._
+Where possible, our TLS certificates are managed automatically by our platform. In the BSP environments, certificates are managed manually.
+
+## CAA Records
+
+[DNS Certification Authority Authorization](https://en.wikipedia.org/wiki/DNS_Certification_Authority_Authorization) (CAA) records tell Certificate Authorities whether or not they are authorized to issue certificates for a given domain and its subdomains. This helps prevent abuse where a certificate might be issued for data.gov without our knowledge.
+
+To see the existing CAA records, check DNS.
+
+    $ dig CAA data.gov
+
+Any domain served from BSP would use the GSA certificate authority/issuer, currently DigiCert. But some domains might be issued from other providers. Following the principle of least privilege, subdomain records outside of BSP should have their own CAA records.
+
+Hosting    | Certificate Authority | Domains
+-------    | --------------------- | -------
+API\*      | Let's Encrypt         | api.data.gov
+Federalist | Let's Encrypt         | federation.data.gov, resources.data.gov, sdg.data.gov, strategy.data.gov
+AWS        | AWS ACM               | ssb.data.gov
+BSP        | DigiCert              | data.gov (everything else)
+
+_\* Data.gov delegates api.data.gov domain to the [#api-data-gov team](https://gsa-tts.slack.com/archives/C027X3NSD)._
+
+When requesting a CAA record, it should have no flags (0) and the issuer tag.
+
+    data.gov CAA 0 issuer "digicert.com"
+
+
+## Updating Data.gov certificates
+
+_Note: This section mostly applies to the BSP environment. For AWS Sandbox environments, public certificates are automatically provisioned through AWS and host certificates are self-signed._
 
 For Data.gov, we use GSA provisioned certificates in the BSP environment. Site certificates cover "public" network facing components like load balancers or CDNs. Host certificates are installed on each host to provide transport encryption between hosts within the network, which is required for security compliance.
 
@@ -13,15 +41,17 @@ The process for getting (or updating) a certificate is as follows:
 
 Each environment will need a site certificate and a host certificate. Wildcard certificates are not allowed by GSA, so we include all hosts/domains via Subject Alternate Names (SANs).
 
+_Note: For site certificates, keep in mind that we have [CAA records](#caa-records) to only authorize specific Certificate Authorities to issue certificates for data.gov domains._
 
-## 1. Generate a key and CSR
+
+### 1. Generate a key and CSR
 
 [datagov-deploy](https://github.com/GSA/datagov-deploy/tree/develop/ansible/bin) contains a few scripts to automate the process and reduce the chance for mistakes or missing a host.
 
 `gen-csr.sh` reads Subject Alternative Names (SANs) from stdin to create a single certificate. Files are generated in `gen-csr-out`, including the key and CSR.
 
 
-### SANs for site certificates
+#### SANs for site certificates
 
 There should be a text file next to `gen-csr.sh` for production and staging.
 
@@ -35,7 +65,7 @@ You can inspect the CSR with `openssl`.
     $ openssl req -text -noout -in gen-csr-out/data.gov.csr
 
 
-### SANs for host certificates
+#### SANs for host certificates
 
 Host certificates get the SANs from the Ansible inventory. Run the `gen-csr.sh` with the inventory name and feed the hostnames from ansible-inventory to stdin.
 
@@ -50,7 +80,7 @@ You can inspect the CSR with `openssl`.
     $ openssl req -text -noout -in gen-csr-out/$inventory.csr
 
 
-## 2. Requesting the certificate
+### 2. Requesting the certificate
 
 Open a Service Now ticket for [GSA SSL certificate](https://gsa.servicenowservices.com/sp/?id=sc_cat_item_guide&sys_id=fff2d18bdb5553400dc9ff621f9619bf) request. Fill out the required information. When asked if this is a new certificate or a replacement, select **new certificate**.
 
@@ -72,7 +102,7 @@ Application Team | FCS Team Approval
 Submit the form. Once the request is created you can attach the CSR. _Note: On May 20th, 2020 it was not accepting `.csr` extensions, so I appended `.txt` before I could upload the CSR._
 
 
-## 3. Installing the certificate and key
+### 3. Installing the certificate and key
 
 Provisioning the certificate may take a few days. Once provisioned, the certificate will be attached to the Service Now ticket. The GSA certificate is in PEM format and should be installed with the key generated in step 1.
 
@@ -99,6 +129,6 @@ Needed for data.gov. Urls are: `insert all urls here` -> You should be able to g
 - `Attachments`: Attach both the key file you generated and certificate file you received from previous steps.
 - `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on Palo Alto appliance due to recent decryption policy change on the Firewalls.
 
-## 4. Set a reminder before expiration
+### 4. Set a reminder before expiration
 
 We're currently manually tracking certificate expiration. Check when the new certificate is due to expire. Add a reminder to the data.gov calendar 60 days before the expiration date.
