@@ -96,9 +96,11 @@ If it seems that it's an FCS issue, you can follow up about the ticket and get o
 
 ## Weekly
 
-### AU-6 Log auditing
+### AU-3 and AU-6 Log auditing
 
-Review the system and application logs for the Data.gov platform and look for any evidence of "suspicious activity identified within the user activity log".
+Review recent activity in [GitHub and CircleCI](https://app.circleci.com/pipelines/github/GSA) for any signs of suspicious activity.
+
+Review the system and application logs for the Data.gov platform for any evidence of suspicious activity.
 
 From the jumpbox:
 
