@@ -13,3 +13,14 @@ EOM
 ```
 
 Now, you can run test jq queries as the server will be running.
+
+
+#### Attaching to your app via ssh
+
+You can read more details in the [cloudfoundry docs](https://docs.cloudfoundry.org/devguide/deploy-apps/ssh-apps.html#ssh-env).
+
+- First make sure that you're able to ssh via `cf ssh-enabled <your-app-name>`
+- If it's enabled then run `cf ssh <your-app-name>`
+- Activate your application's environment by running `/tmp/lifecycle/shell`
+
+You're ready to go!
