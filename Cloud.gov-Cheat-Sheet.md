@@ -3,3 +3,13 @@
 To [login to cloud.gov](https://cloud.gov/docs/getting-started/setup/#set-up-the-command-line), enter `cf login -a api.fr.cloud.gov --sso`
 
 To set the organization and space to development, use `cf target -o gsa-datagov -s development`
+
+To test jq queries against a json services variable, you can get the json list of services by running `cf env {{app_name}}`. Then, copy the relevant JSON and use [this thread](https://stackoverflow.com/questions/23929235/multi-line-string-with-extra-space-preserved-indentation) to paste the command into your local command line variable: 
+
+```
+read -r -d '' VCAP_SERVICES << EOM
+[[copy-pasted from previous command]]
+EOM
+```
+
+Now, you can run test jq queries as the server will be running.
