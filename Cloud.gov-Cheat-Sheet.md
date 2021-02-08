@@ -1,4 +1,7 @@
 # Cloud.gov Cheat Sheet
+Helpful resources:
+- https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html#VCAP-APPLICATION
+
 
 To [login to cloud.gov](https://cloud.gov/docs/getting-started/setup/#set-up-the-command-line), enter `cf login -a api.fr.cloud.gov --sso`
 
