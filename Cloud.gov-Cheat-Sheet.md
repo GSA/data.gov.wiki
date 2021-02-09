@@ -29,3 +29,25 @@ You can read more details in the [cloud.gov docs](https://cloud.gov/docs/managem
 - Activate your application's environment by running `/tmp/lifecycle/shell`
 
 You're ready to go!
+
+
+## Space organization
+
+We have four spaces:
+
+- management
+- development
+- staging
+- prod
+
+Each space should have a ci-deployer service.
+
+    $ cf create-service cloud-gov-service-account space-deployer ci-deployer
+
+Each repository should create their own deployer key.
+
+    $ cf create-service-key ci-deployer inventory-deployer
+
+View the username and password to add as a CI secret for deploying.
+
+    $ cf service-key ci-deployer inventory-deployer
