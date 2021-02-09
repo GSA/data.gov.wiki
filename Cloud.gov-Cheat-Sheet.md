@@ -31,6 +31,15 @@ You can read more details in the [cloud.gov docs](https://cloud.gov/docs/managem
 You're ready to go!
 
 
+## Deployment
+
+cf CLI v7 includes the `push --strategy rolling` for [rolling deployment](https://docs.cloudfoundry.org/devguide/deploy-apps/rolling-deploy.html). This performs a zero-downtime deployment for you following [blue-green deployment](https://docs.cloudfoundry.org/devguide/deploy-apps/blue-green.html).
+
+Occasionally, the new version is unhealthy. While the old healthy application will continue to serve traffic you must manually rollback by cancelling the deployment.
+
+    $ cf cancel-deploy <app-name>
+
+
 ## Space organization
 
 We have four spaces:
