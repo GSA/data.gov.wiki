@@ -1,4 +1,4 @@
-As we have or are in the process of transitioning to cloud.gov, we will no longer be performing application releases on a regularly scheduled basis. We will still release our static sites on a regular basis - see [release static sites](#Release-static-sites) The `master` branch now will deploy frozen versions of each application via its `fcs` branch. Any security or compliance concerns will be pushed to the application's `fcs` branch and then deployed via `master`.
+As we have or are in the process of transitioning to cloud.gov, we will no longer be performing application releases on a regularly scheduled basis. We will still release our static sites on a regular basis - see [release static sites](#Release-static-sites) The `master` branch now will deploy frozen versions of each application via its `fcs` branch. Any security or compliance concerns will be pushed to the application's `fcs` branch and then deployed via datagov-deploy `master`.
 
 For security and compliance changes, it's preferred that you only re-deploy the vulnerable application. See [application release](#application-release) for the proper steps. 
 
