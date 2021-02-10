@@ -37,7 +37,7 @@ cf CLI v7 includes the `push --strategy rolling` for [rolling deployment](https:
 
 Occasionally, the new version is unhealthy. While the old healthy application will continue to serve traffic you must manually rollback by cancelling the deployment.
 
-    $ cf cancel-deploy <app-name>
+    $ cf cancel-deployment <app-name>
 
 
 ## Space organization
