@@ -14,7 +14,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 - [[Email]]
 - [[TLS/SSL Certificates]]
 - [[Metrics]]
-
+- [[Cloud.gov Cheat Sheet]]
 
 ## CKAN harvesting
 
