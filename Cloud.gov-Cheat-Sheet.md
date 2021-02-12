@@ -4,12 +4,15 @@ Helpful resources:
 - https://logs.fr.cloud.gov
 - https://dashboard.fr.cloud.gov
 
-
+## Setup
 To [login to cloud.gov](https://cloud.gov/docs/getting-started/setup/#set-up-the-command-line), enter `cf login -a api.fr.cloud.gov --sso`
 
 To set the organization and space to development, use `cf target -o gsa-datagov -s development`
 
-To test jq queries against a json services variable, you can get the json list of services by running `cf env {{app_name}}`. Then, copy the relevant JSON and use [this thread](https://stackoverflow.com/questions/23929235/multi-line-string-with-extra-space-preserved-indentation) to paste the command into your local command line variable: 
+Many commands in this document are specific to an application. If you run `app_name=<your-app-name>`, such as `app_name=inventory` (should be in either the `manifest.yml` file or `vars.yml` file), then you can run the commands as-is without replacing the `${app_name}`
+
+### Test environment VCAP_SERVICES
+To test jq queries against a json services variable, you can get the json list of services by running `cf env ${app_name}`. Then, copy the relevant JSON and use [this thread](https://stackoverflow.com/questions/23929235/multi-line-string-with-extra-space-preserved-indentation) to paste the command into your local command line variable: 
 
 ```
 read -r -d '' VCAP_SERVICES << EOM
@@ -17,7 +20,7 @@ read -r -d '' VCAP_SERVICES << EOM
 EOM
 ```
 
-Now, you can run test jq queries as the server will be running.
+Now, you can run test jq queries against a VCAP_SERVICES variable as the buildpack should have.
 
 
 #### Attaching to your app via ssh
@@ -25,7 +28,7 @@ Now, you can run test jq queries as the server will be running.
 You can read more details in the [cloud.gov docs](https://cloud.gov/docs/management/using-ssh/).
 
 - First make sure that you're able to ssh via `cf ssh-enabled <your-app-name>`
-- If it's enabled then run `cf ssh <your-app-name>`
+- If it's enabled then run `cf ssh ${app_name}`
 - Activate your application's environment by running `/tmp/lifecycle/shell`
 
 You're ready to go!
@@ -37,7 +40,7 @@ cf CLI v7 includes the `push --strategy rolling` for [rolling deployment](https:
 
 Occasionally, the new version is unhealthy. While the old healthy application will continue to serve traffic you must manually rollback by cancelling the deployment.
 
-    $ cf cancel-deployment <app-name>
+    $ cf cancel-deployment ${app_name}
 
 ### Deployment via GitHub Actions
 
