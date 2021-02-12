@@ -39,6 +39,9 @@ Occasionally, the new version is unhealthy. While the old healthy application wi
 
     $ cf cancel-deployment <app-name>
 
+### Deployment via GitHub Actions
+
+The easiest way to deploy, and to validate your PR will deploy as expected, is to comment out the if statement in the `.github/workflows/commit.yml` that looks like `if: github.ref == 'refs/heads/develop'`. This will then deploy your changes on any commit to that branch. You can then watch the deployment run via the github actions logs, or through your own command line via `cf logs ${app_name}`. If you need to rapidly iterate and need to skip tests for some reason, you can comment that out too. **Make sure all PR's are checked for this change, and do not merge if this change is in place!**
 
 ## Space organization
 
