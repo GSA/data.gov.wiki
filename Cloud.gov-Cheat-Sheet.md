@@ -27,7 +27,7 @@ Now, you can run test jq queries against a VCAP_SERVICES variable as the buildpa
 
 You can read more details in the [cloud.gov docs](https://cloud.gov/docs/management/using-ssh/).
 
-- First make sure that you're able to ssh via `cf ssh-enabled <your-app-name>`
+- First make sure that you're able to ssh via `cf ssh-enabled ${app_name}`
 - If it's enabled then run `cf ssh ${app_name}`
 - Activate your application's environment by running `/tmp/lifecycle/shell`
 
