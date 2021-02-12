@@ -63,3 +63,11 @@ Each repository should create their own deployer key.
 View the username and password to add as a CI secret for deploying.
 
     $ cf service-key ci-deployer inventory-deployer
+
+## Secrets Management
+
+We typically store secrets necessary for an application in a [User Provided Service](https://docs.cloudfoundry.org/devguide/services/user-provided.html#overview). If necessary, they will typically be named `${app_name}-secrets`, with a different user-provided-service for each application and each environment.
+
+If you are creating a user-provided-service for the first time, use `cf cups -p "key1, key2"`, and manually enter the values for the keys you need to define following the command prompts.
+
+If you are updating a user-provided-service, we need to get the current configuration and change only the parts that we want/need. To find what the current user-provided-service looks like, run `cf env ${app_name}`. It should appear in the VCAP_SERVICES JSON object, something like `${app_name}-secrets`. Copy the `credentials` JSON object part, and place it in a temporary local file. Edit this file (add, update, remove, etc) until the object is correct. Then, use `cf uups ${app_name} -p /path/to/file` to update the configuration. Remember this will need to be done for each application and space separately, and the temporary JSON file should be removed once the updates are done and confirmed.
