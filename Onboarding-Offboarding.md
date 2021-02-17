@@ -13,7 +13,8 @@ Team members are required to read these. In some cases they describe essential p
 - [CONTRIBUTING](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md)
 - [Data.gov Account Management policy](https://docs.google.com/document/d/1ipn-RX2Py1-jAAI_dbc6OdrK1j4Z8jKaya9C8RPyDa4/edit)
 - [System Security Plan FY19](https://drive.google.com/a/gsa.gov/file/d/110hUAi5gmJ5sGMkNMWefssQBOKhn2wLx/view?usp=drive_open)
-- [Data.gov Incident Response procedures](https://docs.google.com/document/d/1kb5cw1gD6VvfBhaH3BA67M2bEMivng44/edit)
+- [Data.gov Incident Response procedures](https://github.com/GSA/datagov-incident-response/blob/master/RESPONSE.md)
+- [Data.gov Contingency Plan procedures](https://github.com/GSA/datagov-incident-response/blob/master/CONTINGENCY.md)
 - [Before You Ship guide](https://before-you-ship.18f.gov/)
 
 
