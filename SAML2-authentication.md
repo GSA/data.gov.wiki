@@ -32,6 +32,12 @@ Login.gov has a self-service [application dashboard](https://dashboard.int.ident
 
 Before applications move from the sandbox to production, Assertion Encryption must be enabled. Contact the Login.gov team to promote your sandbox application to production.
 
+Login.gov rotates their credentials every year in March. They usually send out notifications when it is time to update our config. For all of our SAML2 applications:
+
+- Update the IdP metadata
+- Update the IdP certificate (if applicable)
+- Rotate our SP certificate/key
+
 
 ## CKAN applications
 
