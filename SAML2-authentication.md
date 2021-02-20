@@ -71,3 +71,14 @@ In most cases, it is okay to use a self-signed certificate for the Service Provi
 Generate a new certificate and key with a 2-year expiration.
 
     $ openssl req -newkey rsa:4096 -nodes -keyout key.pem -x509 -days 730 -out certificate.pem
+
+The attributes of the certificate are not critical:
+```
+Country Name (2 letter code) []:US
+State or Province Name (full name) []:DC
+Locality Name (eg, city) []:Washington
+Organization Name (eg, company) []:GSA
+Organizational Unit Name (eg, section) []:TTS
+Common Name (eg, fully qualified host name) []:Data.gov
+Email Address []:datagovhelp@gsa.gov
+```
