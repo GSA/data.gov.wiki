@@ -62,3 +62,12 @@ Once configured and the application is running, you can fetch the SP metadata di
     $ curl 'https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/module.php/saml/sp/metadata.php/max?output=xhtml' > sp.xml
 
 `sp.xml` should be submitted to MAX.gov.
+
+
+## Certificates
+
+In most cases, it is okay to use a self-signed certificate for the Service Provider since certificates are shared out-of-band through metadata.
+
+Generate a new certificate and key with a 2-year expiration.
+
+    $ openssl req -newkey rsa:4096 -nodes -keyout key.pem -x509 -days 730 -out certificate.pem
