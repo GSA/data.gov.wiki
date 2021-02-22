@@ -1,4 +1,4 @@
-# Cloud.gov Cheat Sheet
+# cloud.gov
 Helpful resources:
 - https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html#VCAP-APPLICATION
 - https://logs.fr.cloud.gov
