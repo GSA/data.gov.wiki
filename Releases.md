@@ -70,7 +70,7 @@ Create the release branch for [GSA/datagov-deploy][datagov-deploy]. `$release_da
 
 Next, create a PR for the release branch into `master` ([example](https://github.com/GSA/datagov-deploy/pull/1165)).
 
-Once merged, [Jenkins](https://ci-datagov.mgmt-ocsit.bsp.gsa.gov/) will pick up any changes on `master` and start a deploy.
+Once merged, [Jenkins](https://ci-datagov.mgmt-ocsit.bsp.gsa.gov/) will pick up any changes on `master` and start a deploy. The deploy rolls out to staging -> production -> mgmt which can take a few hours.
 
 
 ### Verify the deploy
