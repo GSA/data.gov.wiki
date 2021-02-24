@@ -60,3 +60,8 @@ Reboot and verify /var/log is getting new logs.
 
 
 _Note: for newer t3 instances, NVMe virtual devices are used instead of SATA, which look like `/dev/nvme0n1p1`, `/dev/nvme1n1p1`, etc._
+
+
+## Jumpbox
+
+Install the [root SSH key](https://drive.google.com/drive/folders/10-hk-IqA0jQAW6727pKmW46EF-nHiNLr) to ~/.ssh/id_rsa (with public key ~/.ssh/id_rsa.pub).
