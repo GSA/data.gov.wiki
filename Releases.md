@@ -2,7 +2,7 @@ As we have or are in the process of transitioning to cloud.gov, we will no longe
 
 For security and compliance changes, it's preferred that you only re-deploy the vulnerable application. See [application release](#application-release) for the proper steps. 
 
-### Release static sites
+## Release static sites
 
 Data.gov maintains a handful of static websites that are hosted on [Federalist](https://federalist.18f.gov/) and are released outside of the platform deploy. Their deployment is controlled entirely by GitHub branches. In order to release, just create a PR from `develop` -> `master`, have a team member approve, and merge the PR.
 
