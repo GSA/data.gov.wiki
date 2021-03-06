@@ -20,3 +20,10 @@ An email to VA explaining collections July 15, 2019:
 You can get an entire organizations list of datasets inside a collection via the API: https://catalog.data.gov/api/action/package_search?fq=collection_package_id:*%20AND%20organization:gsa-gov&rows=1000.
 
 This works across harvest types, for example USGS (which is harvested via geospatial metadata and WAFs) can also be seen in this way: https://catalog.data.gov/api/action/package_search?fq=collection_package_id:*%20AND%20organization:usgs-gov&rows=1000
+
+
+## Collections by harvest source
+
+Each harvester might implement collections in its own way and not all of them to.
+
+_TODO_
