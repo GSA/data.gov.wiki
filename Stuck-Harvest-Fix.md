@@ -120,3 +120,9 @@ WHERE gather_started IS null
 AND status = 'Running' 
 AND created < now() - interval '1 day';
 ```
+
+## Redis
+Sometimes the job will "choke" the harvester; the memory will run out and it will crash. The job will never leave the gather queue properly even if the job is cancelled through the UI. In this case, you may need to clean up redis manually. You should first ssh onto the redis host. You'll need to locate the harvest job (the CKAN UI should have it). You'll also need the password, located at `/etc/redis/[something].conf`.
+Then, you can run the following command to remove that job from the queue:
+
+    $ redis-cli -a password KEYS "*harvest-job-id*" | xargs redis-cli -a password DEL
