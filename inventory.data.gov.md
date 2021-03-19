@@ -55,3 +55,16 @@ Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your ses
 
 ## Health Checks
 The netscaler configuration verifies that sites are working and directs traffic only to working machines. To check that the server is responding appropriately, Netscaler checks with request `HEAD https://{host_name}/api/action/status_show` endpoint, expecting a `200` response code, to verify it is working as expected. [Latest health check configuration](https://docs.google.com/spreadsheets/d/1Qee_TQuLGEASnZ08v1rLBf47kes2KDSoPPTphfXNfc4). 
+
+## Database Initialization
+To start a new system from scratch, you'll need to do some manual SQL work.
+
+First, you'll need to manually create the 3 databases: inventory ckan, inventory datastore, and datapusher (all at the same endpoint). If a deploy is run, you can find those credentials in the `production.ini` and `datapusher.wsgi` files.
+
+Once those are created, you'll need the following postgres usernames/accounts: ckan (should already exist in sandbox as master postgres user); datastore user, datastore read_only, and datapusher (pull usernames and passwords from the same).
+
+You should be able to setup the permissions appropriately using the [set_permissions.sql](https://github.com/GSA/inventory-app/blob/main/set_permissions.sql). You'll need to insert the correct usernames.
+
+You can use ^^ as a framework for setting up the datapusher postgres account to the datapusher database.
+
+Now the playbook/deploy should be able to be run normally.
