@@ -118,3 +118,17 @@ Usually manifesting as a New Relic Host Unavailable alarm, the apache2 services 
 The netscaler configuration verifies that sites are working and directs traffic only to working machines. To check that the server is responding appropriately, Netscaler checks with request `HEAD https://{host_name}/api/action/package_search?rows=1` endpoint, expecting a `200` response code, to verify it is working as expected. [Latest health check configuration](https://docs.google.com/spreadsheets/d/1Qee_TQuLGEASnZ08v1rLBf47kes2KDSoPPTphfXNfc4). 
 
 A cache is created via CloudFront for the entire website to ensure traffic is served quickly and efficiently. Requests to `/api/*` is not cached.
+
+## DB initialization
+We have a number of initializations that are run manually to setup a database. In most cases our system reflects [CKAN docs best practices](https://docs.ckan.org/en/2.9/maintaining/installing/install-from-package.html#install-and-configure-postgresql).
+
+You can find the credentials in the datagov-deploy repo under the appropriate environment. The user used for CKAN may need to be created, instead of the master user being used.
+
+### Sandbox
+In order to simplify recovery for sandbox destruction/recreation (as this happens much more often), the database, username, and password are used that are created from terraform. You'll need to review [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live) for the necessary credentials.
+
+These should be added/verified in the sandbox datagov-deploy secrets, as well as the new DB endpoint. This branch or commit should be deployed.
+
+Then, you should manually run the steps for initializing the database; the steps laid out [here](https://github.com/GSA/catalog.data.gov/blob/main/cfstart.sh#L55-L60) (the `Run migrations` section).
+
+The server should restart automatically, and the site should come up.
