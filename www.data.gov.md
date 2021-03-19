@@ -39,3 +39,8 @@ You should remove these files if they are stale, so as not to waste space on the
 The netscaler configuration verifies that sites are working and directs traffic only to working machines. To check that the server is responding appropriately, Netscaler checks with request `HEAD https://{host_name}/wp-json` endpoint, expecting a `200` response code, to verify it is working as expected. [Latest health check configuration](https://docs.google.com/spreadsheets/d/1Qee_TQuLGEASnZ08v1rLBf47kes2KDSoPPTphfXNfc4). 
 
 A cache is created via CloudFront for the entire website to ensure traffic is served quickly and efficiently. The cache may need to be cleared from time to time for various reasons (ie the front page was updated)
+
+## Database Initializations
+If the database needs to be rebuilt, make sure a failing deploy has run to have the latest credentials.
+
+Once the credentials are in place, run the [db initialization steps](https://github.com/GSA/datagov-wp-boilerplate/blob/main/Makefile#L14-L16) (only automated for local). Modify these for the given environment, passwords, usernames, emails, etc.
