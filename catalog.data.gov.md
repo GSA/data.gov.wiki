@@ -124,6 +124,13 @@ We have a number of initializations that are run manually to setup a database. I
 
 You can find the credentials in the datagov-deploy repo under the appropriate environment. The user used for CKAN may need to be created, instead of the master user being used.
 
+### Pycsw
+You'll need to create the necessary DB's and users for pycsw in the catalog postgres DB. These should be defined in the `pycsw-all.cfg`.
+Then, you'll need to initialize the DB by initializing the venv and then running the setup command from the current pycsw directory:
+
+    $ . .venv/bin/activate
+    $ ./bin/pycsw-ckan.py -c setup_db -f /etc/pycsw/pycsw-collection.cfg
+
 ### Sandbox
 In order to simplify recovery for sandbox destruction/recreation (as this happens much more often), the database, username, and password are used that are created from terraform. You'll need to review [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live) for the necessary credentials.
 
