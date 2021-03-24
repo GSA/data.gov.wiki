@@ -38,6 +38,7 @@ Login.gov rotates their credentials every year in March. They usually send out n
 - Update the IdP certificate (if applicable)
 - Rotate our SP certificate/key
 
+Here listed [login.gov SAML certificate rotation steps](https://github.com/GSA/datagov-deploy/wiki/Login.gov-SAML-certificate-rotation-steps).
 
 ## CKAN applications
 
