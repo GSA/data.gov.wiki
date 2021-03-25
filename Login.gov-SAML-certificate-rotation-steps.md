@@ -1,5 +1,9 @@
 The login.gov SAML certificate needs to rotated every year by updating the IdP metadata endpoints. It happens in the spring time. Once we are notified, or it is announced at https://developers.login.gov/saml/#annual-certificate-rotation, we have one month's time to get it done. We will need to update the IdP metadata for all applications that use the login.gov as IdP, and at the same time renew SP certificates for applications in production environment. For non-production applications, SP certificated expiry dates need to be checked ([here](https://dashboard.int.identitysandbox.gov/service_providers)) and we need to make sure they have at least two years life so that they won't stop working before the next spring.
 
+# Process overview
+1. IdP metadata update is done in application code. Update the endpoint url or offline copy of the IdP XML and have the code deployed. No change needed on login.gov dashboard.
+2. New SP certificate is generated via command line. Its public certificate and private key are then added to application code to get deployed. Public certificate also needs to be updated on login.gov dashboard. Code deployment and public certificate update should be synchronized to minimize downtime. For apps on [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers), we can update them ourselves. For apps on login.gov production, we need to update a mirror copy of production app on sandbox dashboard, verify the change works, then submit a [change request](https://developers.login.gov/production/#changes-to-production-applications) to login.gov support. The request needs to be submitted at least one week prior to scheduled deployment date. Login.gov deployment schedule is [weekly on Thursday](https://developers.login.gov/production/#deployments).
+
 # Steps to update IdP and SP certificates in different environments:
 
 ## FCS apps (currently production)
@@ -55,7 +59,7 @@ Please make sure in your .env file the `ANSIBLE_VAULT_IDENTITY_LIST` is formatte
 ```
 ANSIBLE_VAULT_IDENTITY_LIST=[...]sandbox@/path/to/sandbox-v20201201.txt,production@/path/to/production-v20201201.txt[...]
 ```
-Submit the new CKAN SP certificates and Jenkins SP certificate to login.gov team for them to manually update the production apps.
+Update the new CKAN SP certificates and Jenkins SP certificate on login.gov sandbox dashboard, then submit a change request to login.gov to get deployed to production, as described in the Process overview section.
 
 ## Sandbox apps
 We have same set of CKAN and Jenkins CI service provider apps in AWS sandbox environment. Using same process as FCS SPs, we will have IdP metadata endpoint updated every year, SP certificates updated if they are expiring in less than two years. 10 years (3650 days) expiry date can be used when generating new SP certificates. Update SP certificate at [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers).
