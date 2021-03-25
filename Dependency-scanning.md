@@ -37,7 +37,7 @@ Is there some other mitigation to reduce the risk? Sometimes there are other way
 
 If there are remediation steps but the upgrade is not tenable, please note along with the answers to the questions above.
 
-For terraform dependencies, you can snooze or ignore terraform issues through the snyk UI.
+For scans that find vulnerabilities in terraform code, you can snooze or ignore terraform issues through the snyk UI.
 
 
 ### datagov-deploy specific notes
