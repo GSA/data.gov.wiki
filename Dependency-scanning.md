@@ -35,7 +35,9 @@ Is there a patch available for the dependency? If a patch is available, we can f
 
 Is there some other mitigation to reduce the risk? Sometimes there are other ways to reduce or mitigate the risk without addressing the vulnerability. This could be like disabling a feature temporarily or changing a related application/system.
 
-If there are remediation steps but the upgrade is not tenable, please note along with the answers to the questions above
+If there are remediation steps but the upgrade is not tenable, please note along with the answers to the questions above.
+
+For terraform dependencies, you can snooze or ignore terraform issues through the snyk UI.
 
 
 ### datagov-deploy specific notes
