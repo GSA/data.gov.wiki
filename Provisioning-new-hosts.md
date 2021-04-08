@@ -64,4 +64,4 @@ _Note: for newer t3 instances, NVMe virtual devices are used instead of SATA, wh
 
 ## Jumpbox
 
-Install the [root SSH key](https://drive.google.com/drive/folders/10-hk-IqA0jQAW6727pKmW46EF-nHiNLr) to ~/.ssh/id_rsa (with public key ~/.ssh/id_rsa.pub).
+Install the [root SSH key](https://drive.google.com/drive/folders/1moQOfC26SfHi0kmDRCDzCGD_8rbHhIF0) to ~/.ssh/id_rsa (with public key ~/.ssh/id_rsa.pub).
