@@ -51,7 +51,7 @@ mount /dev/xvdg /data
 
 4. Modify `/etc/fstab` to add this line so that the partition is available on boot.
 ```
-/dev/xvdg /data ext4 defaults,discard 0 2
+/dev/xvdg /data ext4 defaults,discard 0 1
 ```
 
 Reboot and verify /var/log is getting new logs. 
