@@ -85,7 +85,7 @@ set DESKTOP=%UEMProfileArchives%
 set DESKTOP=%DESKTOP:archives=Desktop%
 set DESKTOP=%DESKTOP:ProfSZ=RedirSZ%
 
-%DESKTOP%\pscp.exe -i %DESKTOP%\id_rsa.ppk your-user-name@datagov-jump2p.prod-ocsit.bsp.gsa.gov:/tmp/trendmicro.deb %DESKTOP%\
+%DESKTOP%\pscp.exe -P 22 -i %DESKTOP%\id_rsa.ppk your-user-name@datagov-jump2p.prod-ocsit.bsp.gsa.gov:/tmp/trendmicro.deb %DESKTOP%\
 ```
 
 ![pscp.exe Command](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/pcsp-exe.png)
@@ -94,5 +94,5 @@ set DESKTOP=%DESKTOP:ProfSZ=RedirSZ%
 
 5. If you want to transfer file from local to BSP hosts, reverse the steps 1-4. The pscp.exe command to use:
 ```
-%DESKTOP%\pscp.exe -i %DESKTOP%\id_rsa.ppk %DESKTOP%\trendmicro.deb your-user-name@datagov-jump2p.prod-ocsit.bsp.gsa.gov:/tmp/
+%DESKTOP%\pscp.exe -P 22 -i %DESKTOP%\id_rsa.ppk %DESKTOP%\trendmicro.deb your-user-name@datagov-jump2p.prod-ocsit.bsp.gsa.gov:/tmp/
 ```
