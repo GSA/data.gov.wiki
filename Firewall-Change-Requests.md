@@ -5,7 +5,7 @@ Refer to our [firewall rules request form](https://docs.google.com/spreadsheets/
 1. Select `Firewall Change Request` (FCR)
 1. For System POC, choose Hyon
 1. For Service/Staff Office, choose "Federal Acquisition Services"
-1. For Fisma System, choose "Data.gov". ISSO and ISSM should auto populate.
+1. For Fisma System, choose "FAS Cloud Service (FCS)". ISSO and ISSM should auto populate.
 1. Fill out the details and click "Add"
 
 ## Firewall Change Request (FCR) Form
