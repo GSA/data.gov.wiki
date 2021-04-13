@@ -113,7 +113,10 @@ Host certificate and keys should be added to the Ansible inventory as `default_t
 
 **For production site certificates:**
 
-Site certificate and keys are installed manually to load balancers, CDNs, and WAFs. You may need to open BSP tickets to get these installed.
+1. Install certificate and key in the CloudFront CDN from the opp prod account.
+1. Open issue with FCS to install certificate and key for NetScaler and Palo Alto firewall.
+
+Site certificate and keys are installed manually to CDNs and firewalls. You will need to open an FCS ticket to get these installed.
 
 For any certificate changes, you will need to involve the GSA SecOps team. Add a note saying `FCS, please reach out to the GSA SecOps team to coordinate timing`. Should also raise for awareness on the [FCS Google Chat](https://chat.google.com/room/AAAAcJQgkd8), that `Team, ticket number __ is a certificate change and will require coordination with GSA SecOps. Please let us know the timing that is decided upon so that we can be ready to assist if necessary.`
 
