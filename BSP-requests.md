@@ -7,7 +7,7 @@ For urgent issues, like a production outage or a server being offline (even if b
 
 ## Infrastructure changes
 
-Open a [Generic Request](https://gsa.servicenowservices.com/sp?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) and specify the Supervisor as any other Data.gov team member.
+Open a [Generic Request](https://gsa.servicenowservices.com/sp?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) and specify the Supervisor as any Data.gov PMO member.
 
 Fill out the short description.
 
