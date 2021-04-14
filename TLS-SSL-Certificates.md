@@ -128,7 +128,7 @@ Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item
 
 - `Short Description`: Install certificate on Netscaler
 - `Justification for request`: [Current certificate is expired] OR [SANs list is modified]. Please install new certificate on Netscaler.
-Needed for data.gov. Urls are: `insert all urls here` -> You should be able to get this list from pervious service now ticket.
+Needed for data.gov. Urls are: `insert all urls here` -> You can get this list from file `staging-sans.txt` in the [datagov-deploy repository](https://github.com/GSA/datagov-deploy/tree/master/ansible/bin).
 - `Attachments`: Attach both the key file you generated and certificate file you received from previous steps.
 - `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on Palo Alto appliance due to recent decryption policy change on the Firewalls.
 
