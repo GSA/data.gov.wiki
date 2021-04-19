@@ -1,5 +1,7 @@
 As part of day-to-day operation of Data.gov, there are many Operation and Maintenance (O&M) responsibilities. This page documents the cadence of these tasks, as well as how to perform them. Where possible, we should make these tasks _notification driven_, meaning that the system generates a notification when an action is necessary, and instructs the operator on how to perform the action.
 
+This role is about **triage** and not about resolving everything that comes up. By dedicating one team member to O&M, the rest of the team can focus on the Sprint Backlog without fear of something slipping through the cracks.
+
 
 ## Compliance responsibilities
 
