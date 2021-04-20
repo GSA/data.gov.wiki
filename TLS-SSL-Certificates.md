@@ -23,6 +23,8 @@ When requesting a CAA record, it should have no flags (0) and the issuer tag.
 
     data.gov CAA 0 issuer "digicert.com"
 
+## Federalist certificates
+No action needed for Federalist sites. Federalist manages the certificates, we’re only responsible for the content
 
 ## Updating Data.gov certificates
 
@@ -129,7 +131,7 @@ Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item
 - `Short Description`: Install certificate on Netscaler
 - `Justification for request`: [Current certificate is expired] OR [SANs list is modified]. Please install new certificate on Netscaler.
 Needed for data.gov. Urls are: `insert all urls here` -> You can get this list from file `staging-sans.txt` in the [datagov-deploy repository](https://github.com/GSA/datagov-deploy/tree/master/ansible/bin).
-- `Attachments`: Attach both the key file you generated and certificate file you received from previous steps.
+- `Attachments`: Attach both the key file you generated and certificate file you received from previous steps. Service Now doesn't accept these file types. To get around this you can use zip to create a zip file before attaching.
 - `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on Palo Alto appliance due to recent decryption policy change on the Firewalls.
 
 ### 4. Set a reminder before expiration
