@@ -24,7 +24,7 @@ When requesting a CAA record, it should have no flags (0) and the issuer tag.
     data.gov CAA 0 issuer "digicert.com"
 
 ## Federalist certificates
-No action needed for Federalist sites. Federalist manages the certificates, we’re only responsible for the content
+No action needed for Federalist sites. Federalist manages the certificates, we’re only responsible for the content.
 
 ## Updating Data.gov certificates
 
