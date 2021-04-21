@@ -134,6 +134,11 @@ Needed for data.gov. Urls are: `insert all urls here` -> You can get this list f
 - `Attachments`: Attach both the key file you generated and certificate file you received from previous steps. Service Now doesn't accept these file types. To get around this you can use zip to create a zip file before attaching.
 - `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on Palo Alto appliance due to recent decryption policy change on the Firewalls.
 
-### 4. Set a reminder before expiration
+### 4. Verify Certificates installed
+The certificates can be verified by browsing to the site and looking at the Not After date of the certificate for the page or on the command line using openssl.
+
+`echo | openssl s_client -4 -servername catalog.data.gov -connect catalog.data.gov:443 2>/dev/null | openssl x509 -noout -dates`
+
+### 5. Set a reminder before expiration
 
 We're currently manually tracking certificate expiration. Check when the new certificate is due to expire. Add a reminder to the data.gov calendar 60 days before the expiration date.
