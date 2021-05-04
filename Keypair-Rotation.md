@@ -28,6 +28,8 @@ To rekey the sandbox vault:
     $ find . -name vault.yml | grep 'sandbox\|local' | xargs pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file}
     $ pipenv run ansible-vault rekey --new-vault-id ${vault_id}@${vault_password_file} ansible/files/sandbox/saml-key.jks
 
+If you are using the ansible-vault textconv to see plaintext diffs, you should see an **empty** diff when you run `git show --stat`. If you run `git show --stat --no-textconv`, you should see the ciphertext changed.
+
 Before merging, give a heads up to other developers. Any in-progress vault changes will need to be rebased in order to pick up the new key by the author.
 
 
