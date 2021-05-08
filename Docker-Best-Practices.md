@@ -1,5 +1,30 @@
 This article describes what we've found to be best practices for using Docker and Docker Compose in development.
 
+## Cheatsheet
+
+These commands might be helpful to know. See [docker-compose docs](https://docs.docker.com/compose/reference/) for more detail.
+
+Start the containers.
+
+    $ docker-compose up
+
+Run a command in the existing app container. The container must already be running.
+
+    $ docker-compose exec app bash
+
+Run a command in a new app container, and remove the container after completion.
+
+    $ docker-compose run --rm app bash
+
+See what containers are running.
+
+    $ docker-compose ps
+
+Clean up the containers, and any volumes.
+
+    $ docker-compose down --volumes --remove-orphans
+
+
 ## Features
 
 This describes the features we're after when we add Docker and Docker Compose to our development environments.
