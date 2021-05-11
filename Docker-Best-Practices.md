@@ -24,6 +24,10 @@ Clean up the containers, and any volumes.
 
     $ docker-compose down --volumes --remove-orphans
 
+Occasionally, you might need to pull the latest version of your images.
+
+    $ docker-compose pull
+
 
 ## Features
 
