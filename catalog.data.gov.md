@@ -89,6 +89,28 @@ Run the job through supervisor.
 
 The job is logged to `/var/log/ckan/harvest-run.log`.
 
+## Remove duplicate datasets
+Data.json harvest source has a [known issue](https://github.com/GSA/datagov-deploy/issues/2981) that creates duplicates datasets, the first harvested one of the duplicate has no harvest_object link on the UI and in DB, and it needs to be removed upon user's request.
+
+This sql query can be used to get an overall picture of how many duplicate datasets in each organization.
+```
+SELECT g.name, COUNT(*) FROM package p
+LEFT JOIN harvest_object h
+ON p.id = h.package_id
+JOIN "group" g 
+ON p.owner_org = g.id
+WHERE p.state = 'active' and p.type = 'dataset'
+AND h.package_id IS NULL
+GROUP BY g.name
+ORDER BY 2 DESC;
+```
+
+Use [datagov-dedupe](https://github.com/GSA/datagov-dedupe) to remove the duplicates. Install it on you local then run this command to remove the oldest dataset and keep newest one:
+
+`pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YOUR-API-KEY} --commit --newest -v`
+
+Collect the output and save it to [Google drive dedupe folder](https://drive.google.com/drive/u/1/folders/11DA4hZSK-HSoegaxL6md-e1_2BQ_43vq).
+
 
 ## Alert conditions
 
