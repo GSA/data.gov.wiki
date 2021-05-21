@@ -109,7 +109,7 @@ Use [datagov-dedupe](https://github.com/GSA/datagov-dedupe) to remove the duplic
 
 `pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YOUR-API-KEY} --commit --newest -v`
 
-Collect the output and save it to [Google drive dedupe folder](https://drive.google.com/drive/u/1/folders/11DA4hZSK-HSoegaxL6md-e1_2BQ_43vq).
+Upload the generated *.csv file to [Google drive dedupe folder](https://drive.google.com/drive/u/1/folders/11DA4hZSK-HSoegaxL6md-e1_2BQ_43vq) for record keeping.
 
 
 ## Alert conditions
