@@ -55,3 +55,9 @@ The checklists contain tasks for you and your onboarding buddy to get you starte
 
 - [Onboarding checklist](https://github.com/GSA/datagov-deploy/blob/master/.github/ISSUE_TEMPLATE/onboard-team-member.md)
 - [Offboarding checklist](https://github.com/GSA/datagov-deploy/blob/master/.github/ISSUE_TEMPLATE/offboard-team-member.md)
+
+## New Member Experiences
+
+This space is dedicated to the exploration of the data.gov resources by previously new members.
+
+- [Startup Guide by nickumia-reisys](https://github.com/GSA/datagov-deploy/wiki/Hmm...-where-to-start%3F-by-nickumia-reisys)
