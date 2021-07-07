@@ -48,8 +48,6 @@ To setup your key to be utilized by Linux in the SSH forwarding, we need to util
 
 ## [Optional] Keep PuTTY sessions
 
-_[Update] This seems to be unnecessary now. PuTTY sessions are persistent now._
-
 Windows keeps PuTTY sessions in its registry. It is lost every time you log off the Windows virtual desktop. Here is the way to save the session data so you don't have to re-enter the data over and over. 
 
 1. Setup your putty session with everything you want saved (production and staging).
