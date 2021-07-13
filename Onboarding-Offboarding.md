@@ -23,7 +23,12 @@ Team members are required to read these. In some cases they describe essential p
 These resources are _optional_ but helpful background reading. It's good to know these exist so you can reach for them when needed.
 
 - [18F Handbook](https://handbook.18f.gov/) contains useful information about TTS, how we work, and tools we use.
-- [datagov-deploy](https://github.com/GSA/datagov-deploy) is our primary GitHub repository.
+- [datagov-deploy](https://github.com/GSA/datagov-deploy) is our primary GitHub repository. This is where we create issues and track them on kanban boards.
+- The GitHub repositories for each of data.gov's main applications, by URL:
+  - [catalog.data.gov](https://github.com/GSA/catalog.data.gov)
+  - [inventory.data.gov](https://github.com/GSA/catalog.data.gov)
+  - [labs.data.gov/dashboard](https://github.com/GSA/catalog.data.gov)
+  - [www.data.gov](https://github.com/GSA/datagov-wp-boilerplate)
 - The [Runbook](https://github.com/GSA/datagov-deploy/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
 - [Kanban board](https://app.zenhub.com/workspaces/datagov-devsecops-579a2532d1d6ea9c3fcf5cfa/board) used for planning and tracking work.
 - [Data.gov Team Drive](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA) is the main drive we use for sharing non-sensitive documents.
