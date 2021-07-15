@@ -65,7 +65,10 @@ Update the new CKAN SP certificates and Jenkins SP certificate on login.gov sand
 We have same set of CKAN and Jenkins CI service provider apps in AWS sandbox environment. Using same process as FCS SPs, we will have IdP metadata endpoint updated every year, SP certificates updated if they are expiring in less than two years. 10 years (3650 days) expiry date can be used when generating new SP certificates. Update SP certificate at [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers).
 
 ## Catalog local Docker apps
-Download the latest IdP metadata, for example, https://idp.int.identitysandbox.gov/api/saml/metadata2021. Use the content to replace [Docker idp.xml](https://github.com/GSA/catalog.data.gov/blob/main/ckan/saml2/idp.xml). SP certificates (`ckan/saml2/pki/mycert.pem` and `ckan/saml2/pki/mykey.pem`) should be updated if they are expiring in less than two years. 10 years (3650 days) expiry date can be used when generating new SP certificates. . Update SP certificate at [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers).
+Download the latest IdP metadata, for example, https://idp.int.identitysandbox.gov/api/saml/metadata2021. Use the content to replace [Docker idp.xml](https://github.com/GSA/catalog.data.gov/blob/main/ckan/saml2/idp.xml). SP certificates (`ckan/saml2/pki/mycert.pem` and `ckan/saml2/pki/mykey.pem`) should be updated if they are expiring in less than two years. 10 years (3650 days) expiry date can be used when generating new SP certificates. Update SP certificate at [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers).
+
+## Molecule
+Simply update the links of `saml2_idp_metadata_url` and `saml2_idp_url` for the new year in file `molecule.yml`. The `saml2_sp_public_certificate` can be left as expired. 
 
 ## cloud.gov apps
 ### To update IdP metadata endpoint:
