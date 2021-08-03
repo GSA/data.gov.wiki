@@ -107,9 +107,17 @@ ORDER BY 2 DESC;
 
 Use [datagov-dedupe](https://github.com/GSA/datagov-dedupe) to remove the duplicates. Install it on you local then run this command to remove the oldest dataset and keep newest one:
 
-`pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YOUR-API-KEY} --commit --newest -v`
+Do a Dry run:
+```
+pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YOUR-API-KEY} --newest
+```
 
-Upload the generated *.csv file to [Google drive dedupe folder](https://drive.google.com/drive/u/1/folders/11DA4hZSK-HSoegaxL6md-e1_2BQ_43vq) for record keeping.
+Make Real change:
+```
+pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YOUR-API-KEY} --commit --newest -v
+```
+
+After done, upload the generated *.csv file to [Google drive dedupe folder](https://drive.google.com/drive/u/1/folders/11DA4hZSK-HSoegaxL6md-e1_2BQ_43vq) for record keeping.
 
 
 ## Alert conditions
