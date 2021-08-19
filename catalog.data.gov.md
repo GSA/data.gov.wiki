@@ -107,12 +107,13 @@ ORDER BY 2 DESC;
 
 Use [datagov-dedupe](https://github.com/GSA/datagov-dedupe) to remove the duplicates. Install it on you local then run this command to remove the oldest dataset and keep newest one:
 
-Do a Dry run:
+Do a dry run:
 ```
 pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YOUR-API-KEY} --newest
 ```
+After the dry run, compare the count from the generated *.csv file and the SQL query result, they should match for the organization.
 
-Make Real change:
+Make real change:
 ```
 pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YOUR-API-KEY} --commit --newest -v
 ```
