@@ -37,30 +37,6 @@ Catalog consumes these services:
 - solr
 
 
-## [[CSW]] (PyCSW)
-
-CSW or [PyCSW](https://github.com/GSA/pycsw) provides the [Catalog Service for Web](https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web) (CSW) API for accessing geospatial metadata contained in the CKAN Catalog. A nightly job imports all datasets from CKAN. Historically, it has been treated as a component of Catalog, but it should function as its own application with a dependency on Catalog.
-
-CSW comes in two flavors, csw-all (`/csw-all`) and csw-collection (`/csw`). csw-all exposes all 3+ million datasets while csw-collection only exposes the top-level [[Collections]].
-
-Environment | Type | Url
--------- | --- | ---
-Production | Classic | [catalog.data.gov/csw](https://catalog.data.gov/csw)
-Production | Next | [catalog-next.data.gov/csw](https://catalog-next.data.gov/csw)
-Staging  | Classic | [catalog-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-datagov.dev-ocsit.bsp.gsa.gov/csw)
-Staging  | Next | [catalog-next-datagov.dev-ocsit.bsp.gsa.gov/csw](https://catalog-next-datagov.dev-ocsit.bsp.gsa.gov/csw)
-Sandbox | Classic | [catalog.sandbox.datagov.us/csw](https://catalog.sandbox.datagov.us/csw)
-Sandbox | Next | [catalog-next.sandbox.datagov.us/csw](https://catalog-next.sandbox.datagov.us/csw)
-
-### Subcomponents
-- pycsw
-
-### Services
-- Catalog
-- apache2
-- rds
-
-
 ## [[inventory.data.gov]]
 
 Used by federal agencies to manage metadata for their datasets. Inventory is used to generate the agency's data.json.
