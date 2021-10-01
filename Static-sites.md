@@ -4,10 +4,10 @@ Static sites are statically generated websites hosted on [Federalist](https://fe
 ## Sites
 
 
-- [federation.data.gov](https://federation.data.gov/) ([staging](https://federation-staging.data.gov/)) (Owners: 10x Data Federation, Data.gov)
-- [resources.data.gov](https://resources.data.gov/) ([staging](https://resources-staging.data.gov/)) (Owners: OMB, OGIS, Data.gov)
-- [sdg.data.gov](https://sdg.data.gov/) ([staging](https://sdg-staging.data.gov/)) (Owners: ???)
-- [strategy.data.gov](https://strategy.data.gov/) ([staging](https://strategy-staging.data.gov/)) (Owners: OMB, Data.gov)
+- [federation.data.gov](https://federation.data.gov/) ([GitHub](https://github.com/GSA/us-data-federation)) (Owners: 10x Data Federation, Data.gov)
+- [resources.data.gov](https://resources.data.gov/) ([GitHub](https://github.com/GSA/resources.data.gov)) (Owners: OMB, OGIS, Data.gov)
+- [sdg.data.gov](https://sdg.data.gov/) ([GitHub](https://github.com/GSA/sdg-indicators-usa)) (Owners: ???)
+- [strategy.data.gov](https://strategy.data.gov/) ([GitHub](https://github.com/GSA/data-strategy)) (Owners: OMB, Data.gov)
 
 
 ## Alert conditions
