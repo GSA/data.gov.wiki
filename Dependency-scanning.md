@@ -57,6 +57,10 @@ All repositories should have the `GitHub` Integration as seen on the [Projects p
 
 The [Infrastructure as Code scanning](https://support.snyk.io/hc/en-us/articles/360011018938-Configure-your-integration-to-find-security-issues-in-your-Terraform-files) is still in beta and did not work to setup for [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live). Could be useful to setup in the future.
 
+### Snyk ignore usage
+
+To note items that can be safely ignored (after researching the vulnerability), you should update the `.snyk` file at the root of the project. You can see documentation on using the Snyk CLI to manage these exceptions [here](https://snyk.io/blog/snyk-cli-cheat-sheet/). Make sure that the file is formatted correctly (see [here](https://github.com/GSA/inventory-app/pull/379) for example of fixing the formatting).
+
 ## Repository Setup
 
 To integrate a new repository, simply login to Snyk.io and go to the [Projects page](https://app.snyk.io/org/data.gov/projects). Click the `Add Project` button, and select `GitHub`. Search for the correct repository, and then create a new project. Nothing needs to be done on the GitHub side, everything is handled by Snyk.
