@@ -30,7 +30,8 @@ You can read more details in the [cloud.gov docs](https://cloud.gov/docs/managem
 - First make sure that you're able to ssh via `cf ssh-enabled ${app_name}`
 - If it's enabled then run `cf ssh ${app_name}`
     - If the app uses the `.profile`, then use `cf ssh ${app_name}  -t -c "/tmp/lifecycle/launcher /home/vcap/app bash ''"`
-- Activate your application's environment by running `/tmp/lifecycle/shell`
+- Activate your application's environment by running `/tmp/lifecycle/shell` ([see SSH Session Environment docs](https://docs.cloudfoundry.org/devguide/deploy-apps/ssh-apps.html#ssh-command))
+    - If it responds with `Could not infer app directory, please provide one`, should be able to either provide a path or navigate to the correct dir and run `/tmp/lifecycle/shell .`
 
 You're ready to go!
 
