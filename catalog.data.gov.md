@@ -91,6 +91,7 @@ The job is logged to `/var/log/ckan/harvest-run.log`.
 
 ## Remove duplicate datasets
 Data.json harvest source has a [known issue](https://github.com/GSA/datagov-deploy/issues/2981) that creates duplicates datasets, the first harvested one of the duplicate has no harvest_object link on the UI and in DB, and it needs to be removed upon user's request.
+[UPDATE: for non-data.json harvest source, refer to [this ticket](https://github.com/GSA/datagov-deploy/issues/2744)].
 
 This sql query can be used to get an overall picture of how many duplicate datasets in each organization.
 ```
