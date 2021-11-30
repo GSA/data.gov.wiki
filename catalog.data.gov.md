@@ -121,7 +121,7 @@ pipenv run python duplicates-identifier-api.py {ORGANIZATION-NAME} --api-key {YO
 
 After done, upload the generated *.csv file to [Google drive dedupe folder](https://drive.google.com/drive/u/1/folders/11DA4hZSK-HSoegaxL6md-e1_2BQ_43vq) for record keeping.
 
-The script runs really slow. When processing records on the current production catalog server, it takes 50 seconds to process 1 record. So for any task with more than a few dozen of records to process, it is recommended to run with some auto retry logic such as 
+On the current production catalog server, it takes about 3 seconds to process 1 record. So for any task with large amount of records to process, it is recommended to run with some auto retry logic such as 
 ```
 while ! command-copied-from-above; do sleep 60; done
 ```
