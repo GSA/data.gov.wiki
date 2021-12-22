@@ -6,7 +6,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 ## Operating procedures
 
 - [[Runbook]]
-- [[BSP requests]]
+- [[BSP-or-FCS-requests]]
 - [[Firewall Change Requests]]
 - [[Slack]]
 - [[DNS]]
