@@ -37,7 +37,7 @@ Worker (harvest) instances:
 
 ## Jobs
 
-All available jobs are listed on the [CKAN commands](https://github.com/GSA/datagov-deploy/wiki/CKAN-commands#catalog-commands) page
+All available jobs are listed on the [CKAN commands](https://github.com/GSA/data.gov/wiki/CKAN-commands#catalog-commands) page
 
 ## Common tasks
 
@@ -90,8 +90,8 @@ Run the job through supervisor.
 The job is logged to `/var/log/ckan/harvest-run.log`.
 
 ## Remove duplicate datasets
-Data.json harvest source has a [known issue](https://github.com/GSA/datagov-deploy/issues/2981) that creates duplicates datasets, the first harvested one of the duplicate has no harvest_object link on the UI and in DB, and it needs to be removed upon user's request.
-[UPDATE: for non-data.json harvest source, refer to [this ticket](https://github.com/GSA/datagov-deploy/issues/2744)].
+Data.json harvest source has a [known issue](https://github.com/GSA/data.gov/issues/2981) that creates duplicates datasets, the first harvested one of the duplicate has no harvest_object link on the UI and in DB, and it needs to be removed upon user's request.
+[UPDATE: for non-data.json harvest source, refer to [this ticket](https://github.com/GSA/data.gov/issues/2744)].
 
 This sql query can be used to get an overall picture of how many duplicate datasets in each organization.
 ```
@@ -158,7 +158,7 @@ A cache is created via CloudFront for the entire website to ensure traffic is se
 ## DB initialization
 We have a number of initializations that are run manually to setup a database. In most cases our system reflects [CKAN docs best practices](https://docs.ckan.org/en/2.9/maintaining/installing/install-from-package.html#install-and-configure-postgresql).
 
-You can find the credentials in the datagov-deploy repo under the appropriate environment. The user used for CKAN may need to be created, instead of the master user being used.
+You can find the credentials in the data.gov repo under the appropriate environment. The user used for CKAN may need to be created, instead of the master user being used.
 
 ### Pycsw
 You'll need to create the necessary DB's and users for pycsw in the catalog postgres DB. These should be defined in the `pycsw-all.cfg`.
@@ -170,7 +170,7 @@ Then, you'll need to initialize the DB by initializing the venv and then running
 ### Sandbox
 In order to simplify recovery for sandbox destruction/recreation (as this happens much more often), the database, username, and password are used that are created from terraform. You'll need to review [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live) for the necessary credentials.
 
-These should be added/verified in the sandbox datagov-deploy secrets, as well as the new DB endpoint. This branch or commit should be deployed.
+These should be added/verified in the sandbox data.gov secrets, as well as the new DB endpoint. This branch or commit should be deployed.
 
 Then, you should manually run the steps for initializing the database; the steps laid out [here](https://github.com/GSA/catalog.data.gov/blob/main/cfstart.sh#L55-L60) (the `Run migrations` section).
 
