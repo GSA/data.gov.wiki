@@ -10,7 +10,7 @@ access to all accounts and resources you’ll need for day to day work.
 Team members are required to read these. In some cases they describe essential processes of Data.gov required by law.
 
 - [Code of Conduct](https://github.com/GSA/open-source-policy/blob/master/CODE_OF_CONDUCT.md)
-- [CONTRIBUTING](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md)
+- [CONTRIBUTING](https://github.com/GSA/data.gov/blob/develop/CONTRIBUTING.md)
 - [Data.gov Account Management policy](https://docs.google.com/document/d/1ipn-RX2Py1-jAAI_dbc6OdrK1j4Z8jKaya9C8RPyDa4/edit)
 - [Data.gov System Security Plan (SSP) FY21](https://docs.google.com/document/d/1WuoO419OV-SHiQU5k_IWZYsWbjPE_VXmj-jNMH0KDDI/edit)
 - [Supplemental Service Broker System Security Plan (SSP) FY21](https://docs.google.com/document/d/1GxhYwcR1F26RvgQdXuglYDIeRqQ69x4xzpLJ-FkU9_w/edit#heading=h.gjdgxs)
@@ -25,13 +25,13 @@ Team members are required to read these. In some cases they describe essential p
 These resources are _optional_ but helpful background reading. It's good to know these exist so you can reach for them when needed.
 
 - [18F Handbook](https://handbook.18f.gov/) contains useful information about TTS, how we work, and tools we use.
-- [datagov-deploy](https://github.com/GSA/datagov-deploy) is our primary GitHub repository. This is where we create issues and track them on kanban boards.
+- [data.gov](https://github.com/GSA/data.gov) is our primary GitHub repository. This is where we create issues and track them on kanban boards.
 - The GitHub repositories for each of data.gov's main applications, by URL:
   - [catalog.data.gov](https://github.com/GSA/catalog.data.gov)
   - [inventory.data.gov](https://github.com/gsa/inventory-app)
   - [labs.data.gov/dashboard](https://github.com/GSA/project-open-data-dashboard)
   - [www.data.gov](https://github.com/GSA/datagov-wp-boilerplate)
-- The [Runbook](https://github.com/GSA/datagov-deploy/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
+- The [Runbook](https://github.com/GSA/data.gov/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
 - [Kanban board](https://app.zenhub.com/workspaces/datagov-devsecops-579a2532d1d6ea9c3fcf5cfa/board) used for planning and tracking work.
 - [Data.gov Team Drive](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA) is the main drive we use for sharing non-sensitive documents.
 - [CKAN Multi-tenant Drive](https://drive.google.com/drive/folders/0ALb0g1S27SJPUk9PVA) used for the CKAN multi-tenant (ckan-cloud) project.
@@ -60,11 +60,11 @@ These resources are _optional_ but helpful background reading. It's good to know
 
 The checklists contain tasks for you and your onboarding buddy to get you started quickly. They're implemented as GitHub Issue Templates so that we can track onboarding progress in GitHub.
 
-- [Onboarding checklist](https://github.com/GSA/datagov-deploy/blob/master/.github/ISSUE_TEMPLATE/onboard-team-member.md)
-- [Offboarding checklist](https://github.com/GSA/datagov-deploy/blob/master/.github/ISSUE_TEMPLATE/offboard-team-member.md)
+- [Onboarding checklist](https://github.com/GSA/data.gov/blob/master/.github/ISSUE_TEMPLATE/onboard-team-member.md)
+- [Offboarding checklist](https://github.com/GSA/data.gov/blob/master/.github/ISSUE_TEMPLATE/offboard-team-member.md)
 
 ## New Member Experiences
 
 This space is dedicated to the exploration of the data.gov resources by previously new members.
 
-- [Startup Guide by nickumia-reisys](https://github.com/GSA/datagov-deploy/wiki/Hmm...-where-to-start%3F-by-nickumia-reisys)
+- [Startup Guide by nickumia-reisys](https://github.com/GSA/data.gov/wiki/Hmm...-where-to-start%3F-by-nickumia-reisys)
