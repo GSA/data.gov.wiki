@@ -48,7 +48,7 @@ _Note: For site certificates, keep in mind that we have [CAA records](#caa-recor
 
 ### 1. Generate a key and CSR
 
-[datagov-deploy](https://github.com/GSA/datagov-deploy/tree/develop/ansible/bin) contains a few scripts to automate the process and reduce the chance for mistakes or missing a host.
+[data.gov](https://github.com/GSA/data.gov/tree/develop/ansible/bin) contains a few scripts to automate the process and reduce the chance for mistakes or missing a host.
 
 `gen-csr.sh` reads Subject Alternative Names (SANs) from stdin to create a single certificate. Files are generated in `gen-csr-out`, including the key and CSR.
 
@@ -130,7 +130,7 @@ Create a [generic request](https://gsa.servicenowservices.com/sp/?id=sc_cat_item
 
 - `Short Description`: Install certificate on Netscaler
 - `Justification for request`: [Current certificate is expired] OR [SANs list is modified]. Please install new certificate on Netscaler.
-Needed for data.gov. Urls are: `insert all urls here` -> You can get this list from file `staging-sans.txt` in the [datagov-deploy repository](https://github.com/GSA/datagov-deploy/tree/master/ansible/bin).
+Needed for data.gov. Urls are: `insert all urls here` -> You can get this list from file `staging-sans.txt` in the [data.gov repository](https://github.com/GSA/data.gov/tree/master/ansible/bin).
 - `Attachments`: Attach both the key file you generated and certificate file you received from previous steps. Service Now doesn't accept these file types. To get around this you can use zip to create a zip file before attaching.
 - `Add comments`: In addition to install the new certificate on Netscaler, please coordinate with GSA Secops to have it installed on Palo Alto appliance due to recent decryption policy change on the Firewalls.
 
