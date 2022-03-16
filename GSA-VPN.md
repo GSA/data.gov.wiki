@@ -9,7 +9,7 @@ Alternatively, Citrix VDI is a virtual desktop provided by GSA. The virtual desk
 
 On the Virtual Desktop, download the following Putty 64 bit executables (found [here](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)): `putty.exe`, `pageant.exe`, `puttygen.exe`. Put these executables somewhere conveniently accessible, probably on Desktop.
 
-Copy your private SSH key to the Virtual Desktop (this is the private key paired with the public key you added to [GSA/datagov-deploy](https://github.com/GSA/datagov-deploy) Ansible vault). You may use the Citrix application tools to copy this file over (located at the top-center of the application).
+Copy your private SSH key to the Virtual Desktop (this is the private key paired with the public key you added to [GSA/data.gov](https://github.com/GSA/data.gov) Ansible vault). You may use the Citrix application tools to copy this file over (located at the top-center of the application).
 
 Next use the Putty keygen tool (PUTTYGEN) to convert your SSH key to PPK format. Double click the file downloaded to start. From the menu, select "Conversions" -> "Import key". Select your the private SSH key. You will be prompted for your SSH passphrase.
 
@@ -22,25 +22,25 @@ The key fingerprint should match the fingerprint of your private key.
 
 Click "Save private key" to save the converted PPK file.
 
-Configure Putty to connect to the [jumpbox](https://github.com/GSA/datagov-deploy#environments) using your converted SSH key and your username. First, enter the jumpbox host under Host Name (complete list is in the [Readme](https://github.com/GSA/datagov-deploy#environments)).
+Configure Putty to connect to the [jumpbox](https://github.com/GSA/data.gov#environments) using your converted SSH key and your username. First, enter the jumpbox host under Host Name (complete list is in the [Readme](https://github.com/GSA/data.gov#environments)).
 
-![Putty dialog showing host name](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-session.png)
+![Putty dialog showing host name](https://raw.githubusercontent.com/GSA/data.gov/develop/docs/images/putty-session.png)
 
-Under "Connection" -> "Data", enter your username under auto-login username. This is the same username you added to GSA/datagov-deploy vault.
+Under "Connection" -> "Data", enter your username under auto-login username. This is the same username you added to GSA/data.gov vault.
 
-![Putty dialog showing Connection Data settings](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-connection-data.png)
+![Putty dialog showing Connection Data settings](https://raw.githubusercontent.com/GSA/data.gov/develop/docs/images/putty-connection-data.png)
 
 Under "Connection" -> "SSH" -> "Auth", browse for your private SSH key (in PPK format). Also select the `Allow agent forwarding` box.
 
-![Putty dialog showing SSH auth settings](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-connection-auth.png)
+![Putty dialog showing SSH auth settings](https://raw.githubusercontent.com/GSA/data.gov/develop/docs/images/putty-connection-auth.png)
 
 Under "Session", enter a name for the session under "Saved Sessions", e.g. Data.gov staging. Then click Save.
 
-![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-session.png)
+![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/data.gov/develop/docs/images/putty-session.png)
 
 You can repeat these steps for each BSP environment (production and staging). **At this point, you may want to set a color for the different environments so you know if you are on staging or production**. Select a session, then click Load. Then click Open to launch the session. You will be prompted for your SSH key passphrase.
 
-![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/putty-password-prompt.png)
+![Putty dialog showing saved sessions](https://raw.githubusercontent.com/GSA/data.gov/develop/docs/images/putty-password-prompt.png)
 
 ## Setting up SSH key forwarding
 
@@ -86,7 +86,7 @@ set DESKTOP=%DESKTOP:ProfSZ=RedirSZ%
 %DESKTOP%\pscp.exe -P 22 -i %DESKTOP%\id_rsa.ppk your-user-name@datagov-jump2p.prod-ocsit.bsp.gsa.gov:/tmp/trendmicro.deb %DESKTOP%\
 ```
 
-![pscp.exe Command](https://raw.githubusercontent.com/GSA/datagov-deploy/develop/docs/images/pcsp-exe.png)
+![pscp.exe Command](https://raw.githubusercontent.com/GSA/data.gov/develop/docs/images/pcsp-exe.png)
 
 4. Now the file is saved to your Windows Desktop. You can transfer it to your local machine using Google Drive, or even email it to yourself.
 
