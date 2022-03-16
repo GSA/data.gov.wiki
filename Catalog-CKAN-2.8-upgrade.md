@@ -1,4 +1,4 @@
-_This page is no longer up to date. Please see [#1461](https://github.com/gsa/datagov-deploy/issues/1461)._
+_This page is no longer up to date. Please see [#1461](https://github.com/gsa/data.gov/issues/1461)._
 
 This page describes our ongoing notes and planning around upgrading Catalog to CKAN 2.8.
 
@@ -17,7 +17,7 @@ To create a working version of the CKAN2.8 application for catalog.data.gov, wit
 - Populate datasets by first importing existing harvest sources and then running the harvesters
 - Local testing and development will be done in catalog-app via Docker for the various libraries and CKAN extensions
 - Configuration will have to move to catalog-app for proper version control
-- datagov-deploy master will still be used for deploying to production
+- data.gov master will still be used for deploying to production
 
 ## Upgrade Development
 
