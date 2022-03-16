@@ -60,7 +60,7 @@ If it appears to be a solr issue, restart the solr service.
 
 ```
 ssh to jump
-cd datagov-deploy/ansible
+cd data.gov/ansible
 pipenv shell
 ansible solr -m service -a "name=solr state=restarted" -f 1
 ansible catalog-web -m service -a "name=apache2 state=restarted" -f 1
