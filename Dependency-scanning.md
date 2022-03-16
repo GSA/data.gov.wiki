@@ -2,7 +2,7 @@ Snyk and Dependabot scan and review public repositories for free. Since data.gov
 
 ## Triage walkthrough
 
-When a report comes through of a security risk on a dependency, the following approach should be used to resolve the issue. As with all triage, use the white-noise rule. If the resolution would take more than 2 hours, [create an issue](https://github.com/GSA/datagov-deploy/issues/new?labels%5B%5D=bug&labels%5B%5D=compliance&template=compliance.md) to capture the work and keep any sensitive details in [Google Drive](https://docs.google.com/document/d/1rW0VOzfCrjXOI0O1gTAOm225_fTbu5Cjrg7yJTYYBBg/edit).
+When a report comes through of a security risk on a dependency, the following approach should be used to resolve the issue. As with all triage, use the white-noise rule. If the resolution would take more than 2 hours, [create an issue](https://github.com/GSA/data.gov/issues/new?labels%5B%5D=bug&labels%5B%5D=compliance&template=compliance.md) to capture the work and keep any sensitive details in [Google Drive](https://docs.google.com/document/d/1rW0VOzfCrjXOI0O1gTAOm225_fTbu5Cjrg7yJTYYBBg/edit).
 
 1. Is an update available?
 2. Document an alternative resolution:
@@ -40,8 +40,8 @@ If there are remediation steps but the upgrade is not tenable, please note along
 For scans that find vulnerabilities in terraform code, you can snooze or ignore terraform issues through the snyk UI.
 
 
-### datagov-deploy specific notes
-When triaging issues with datagov-deploy, the default branch is not the master/production version (as in most other repositories). In order to get Snyk to recognize on the dashboard that a security issue is ignored/mitigated, the changes need to be pushed [as a hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) into master.
+### data.gov specific notes
+When triaging issues with data.gov, the default branch is not the master/production version (as in most other repositories). In order to get Snyk to recognize on the dashboard that a security issue is ignored/mitigated, the changes need to be pushed [as a hotfix](https://github.com/GSA/data.gov/blob/develop/CONTRIBUTING.md#hotfixes) into master.
 
 ## Weekly Review
 
@@ -53,7 +53,7 @@ We review the [Snyk Project Dashboard](https://app.snyk.io/org/data.gov/projects
 
 The [Snyk site](https://app.snyk.io/org/data.gov/) has a number of useful configurations. We have setup both periodic scans and PR scans for various repositories. We don't scan our CKAN extensions, as the requirements/libraries utilized in those repositories are not shipped to staging or production: only the requirements in [catalog-app](https://github.com/GSA/catalog-app) (to be [catalog.data.gov](https://github.com/GSA/catalog.data.gov)) and [inventory-app](https://github.com/GSA/inventory-app).
 
-All repositories should have the `GitHub` Integration as seen on the [Projects page](https://app.snyk.io/org/data.gov/projects), except for [datagov-deploy](https://github.com/GSA/datagov-deploy). This repository we were able to mark as open source via the configuration settings, and should not count against private tests.
+All repositories should have the `GitHub` Integration as seen on the [Projects page](https://app.snyk.io/org/data.gov/projects), except for [data.gov](https://github.com/GSA/data.gov). This repository we were able to mark as open source via the configuration settings, and should not count against private tests.
 
 The [Infrastructure as Code scanning](https://support.snyk.io/hc/en-us/articles/360011018938-Configure-your-integration-to-find-security-issues-in-your-Terraform-files) is still in beta and did not work to setup for [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live). Could be useful to setup in the future.
 
