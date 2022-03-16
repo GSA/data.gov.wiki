@@ -6,9 +6,9 @@ This document describes what secret credentials we maintain and how to rotate th
 
 ## Ansible Vault
 
-We [currently](https://github.com/GSA/datagov-deploy/pull/1853) have two Ansible Vaults: production and sandbox, each with their own vault password. 
+We [currently](https://github.com/GSA/data.gov/pull/1853) have two Ansible Vaults: production and sandbox, each with their own vault password. 
 
-You'll need both the [existing key](https://docs.google.com/document/d/1detdsnIuwmqz6asrIfUWrmxCr56MGschY1yV0UeC_24/edit) and the new key. Adjust the parameters for the new secret and run `ansible rekey` in `datagov-deploy`. Don't forget to add the new key to Google Drive.
+You'll need both the [existing key](https://docs.google.com/document/d/1detdsnIuwmqz6asrIfUWrmxCr56MGschY1yV0UeC_24/edit) and the new key. Adjust the parameters for the new secret and run `ansible rekey` in https://github.com/GSA/data.gov. Don't forget to add the new key to Google Drive.
 
 Vault re-keys should be done as a [hotfix](https://github.com/GSA/datagov-deploy/blob/develop/CONTRIBUTING.md#hotfixes) to minimize the chance of merge conflicts within vaults and so all branches (`master` and `develop`) aren't using multiple key versions.
 
