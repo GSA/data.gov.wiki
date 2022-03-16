@@ -10,7 +10,7 @@ Access to Inventory is historically confusing. There are several mechanisms refe
 
 Resources, the actual data files uploaded to individual datasets, do not have a concept of private and inherit visibility settings from the dataset. Any dataset that includes resource files hosted on Inventory must be marked `private: false`, otherwise the resource files will not be accessible to anonymous users. This includes some of GSA's hosted datasets that are available by download or the datastore API.
 
-Why are datasets not visible to the public? 🤷 maybe because the confusion around Publishing Status. See [GSA/datagov-deploy#2095](https://github.com/GSA/datagov-deploy/issues/2095).
+Why are datasets not visible to the public? 🤷 maybe because the confusion around Publishing Status. See [GSA/data.gov#2095](https://github.com/GSA/data.gov/issues/2095).
 
 
 ## Environments
