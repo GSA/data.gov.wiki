@@ -46,7 +46,14 @@ Occasionally, the new version is unhealthy. While the old healthy application wi
 
 ### Deployment via GitHub Actions
 
-The easiest way to deploy, and to validate your PR will deploy as expected, is to comment out the if statement in the `.github/workflows/commit.yml` that looks like `if: github.ref == 'refs/heads/develop'`. This will then deploy your changes on any commit to that branch. You can then watch the deployment run via the github actions logs, or through your own command line via `cf logs ${app_name}`. If you need to rapidly iterate and need to skip tests for some reason, you can comment that out too. **Make sure all PR's are checked for this change, and do not merge if this change is in place!**
+The easiest way to deploy, and to validate your PR will deploy as expected, is to push your branch onto develop (remote).
+If you have a typical git setup, this can be accomplished by running `git push origin feature/current-branch:develop`.
+This will then commit your changes to the develop branch which is setup to auto deploy for most applications
+(see example [here](https://github.com/GSA/catalog.data.gov/blob/main/.github/workflows/commit.yml#L73-L115)).
+You can then watch the deployment run via the github actions logs, or through your own command line via
+`cf logs ${app_name}`. This should run in parallel with tests, as there is no expectation that develop be in a working state.
+However, you should announce to the team on slack if you are pushing to develop on an app, so that the team doesn't step on
+each other.
 
 ## Space organization
 
@@ -77,6 +84,13 @@ If you are creating a user-provided-service for the first time, follow the docum
 
 If you are updating a user-provided-service, we need to get the current configuration and change only the parts that we want/need. To find what the current user-provided-service looks like, run `cf env ${app_name}`. It should appear in the VCAP_SERVICES JSON object, something like `${app_name}-secrets`. Copy the `credentials` JSON object part, and place it in a temporary local file (usually `secrets.json` is git ignored). Edit this file (add, update, remove, etc) until the object is correct. Then, use `cf uups ${app_name}-secrets -p /path/to/file` to update the configuration. Remember this will need to be done for each application and space separately (use `cf target -s <development, staging, prod>` to change space), and the temporary JSON file should be removed once the updates are done and confirmed.
 
+There are some user-provided services that are used to share information between apps, such as
+[sysadmin-users](https://github.com/GSA/catalog.data.gov/blob/main/manifest.yml#L13).
+This is used by both catalog and inventory to track the entire data.gov team emails and make each team
+member an admin. This list is final: it will remove/add CKAN admins according to the passed list, so
+removing a team member from the list removes their sysadmin priveleges (the next restart, which occurs
+at least once an hour).
+
 ## Onboarding Training
 
-To get a feel for the various things that we use to get an app running on cloud.gov, we suggest you manually deploy either [catalog.data.gov](https://github.com/gsa/catalog.data.gov#deploying-to-cloudgov) or [inventory-app](https://github.com/gsa/inventory-app#deploying-to-cloudgov). This will require using a docker SOLR application instead of the provisioned service, as the provisioned service is custom created for data.gov. To deploy via docker as a separate app, see notes [here](https://github.com/gsa/catalog.data.gov/tree/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f#deploying-to-cloudgov) and [previous manifest file](https://github.com/GSA/catalog.data.gov/blob/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f/manifest.yml#L4-L8).
+To get a feel for the various things that we use to get an app running on cloud.gov, we suggest you manually deploy either [catalog.data.gov](https://github.com/gsa/catalog.data.gov#deploying-to-cloudgov) or [inventory-app](https://github.com/gsa/inventory-app#deploying-to-cloudgov). This will require using a docker SOLR application instead of the provisioned service (when doing in a sandbox), as the provisioned service is custom created for data.gov. To deploy via docker as a separate app, see notes [here](https://github.com/gsa/catalog.data.gov/tree/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f#deploying-to-cloudgov) and [previous manifest file](https://github.com/GSA/catalog.data.gov/blob/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f/manifest.yml#L4-L8).

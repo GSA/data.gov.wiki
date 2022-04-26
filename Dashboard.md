@@ -5,14 +5,15 @@ Dashboard from Project Open Data scans the 24 CFO act agency for compliance with
 
 Instance | Url
 -------- | ---
-Production | [labs.data.gov/dashboard](https://labs.data.gov/dashboard)
-Staging  | [dashboard-datagov.dev-ocsit.bsp.gsa.gov](https://dashboard-datagov.dev-ocsit.bsp.gsa.gov)
-sandbox | [dashboard.sandbox.datagov.us](https://dashboard.sandbox.datagov.us)
+Production | [dashboard.data.gov](https://dashboard.data.gov/)
+Staging  | [dashboard-stage-datagov.app.cloud.gov](https://dashboard-stage-datagov.app.cloud.gov/)
+Development | [dashboard-dev-datagov.app.cloud.gov](https://dashboard-dev-datagov.app.cloud.gov/)
 
 
 ## Common tasks
 
 ### Database dump
+_Old content, need to add functionality to https://github.com/GSA/cf-backup-manager and update_
 
 Occasionally we need data for development. These commands are run from one of the dashboard-web hosts.
 
@@ -32,6 +33,11 @@ Supply `$DB_PASSWORD` when prompted. You can use `scp` to retrieve the file.
 ## Worker tasks
 
 The Dashboard has two nightly jobs that scan the agency data.json files. Quarterly, the dashboard compiles the results into a milestone. The job does not take the date range as a parameter, so if a job is skipped, that data will never be re-populated (see [#1196](https://github.com/GSA/datagov-deploy/issues/1196)).
+
+- [github action](https://github.com/GSA/project-open-data-dashboard/actions/workflows/crawl.yml), 
+[code](https://github.com/GSA/project-open-data-dashboard/blob/main/.github/workflows/crawl.yml)
+- [github action](https://github.com/GSA/project-open-data-dashboard/actions/workflows/crawl-long.yml),
+[code](https://github.com/GSA/project-open-data-dashboard/blob/main/.github/workflows/crawl-long.yml)
 
 
 ## Alerts

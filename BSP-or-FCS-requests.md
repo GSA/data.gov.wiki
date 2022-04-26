@@ -1,3 +1,5 @@
+_Note: this content is soon to no longer be necessary._
+
 Requests to FCS/BSP are made through [Service Now](https://gsa.servicenowservices.com/sp/?id=sc_cat_item&sys_id=7a09e6672b523000a6e7a73319da1554) under a "Report Something Broken" or "Generic Request".
 
 ## Urgent requests

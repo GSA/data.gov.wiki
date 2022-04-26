@@ -5,13 +5,9 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 
 ## Operating procedures
 
+- [[Operation and Maintenance Responsibilities]]
 - [[Runbook]]
-- [[BSP-or-FCS-requests]]
-- [[Firewall Change Requests]]
 - [[Slack]]
-- [[DNS]]
-- [[Email]]
-- [[TLS/SSL Certificates]]
 - [[Metrics]]
 - [[cloud.gov]]
 

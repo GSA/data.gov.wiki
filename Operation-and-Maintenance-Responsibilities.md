@@ -2,6 +2,7 @@ As part of day-to-day operation of Data.gov, there are many Operation and Mainte
 
 This role is about **triage** and not about resolving everything that comes up. By dedicating one team member to O&M, the rest of the team can focus on the Sprint Backlog without fear of something slipping through the cracks.
 
+_TODO: update after completely off FCS_
 
 ## Compliance responsibilities
 

@@ -1,8 +1,6 @@
-Data.gov application deployments are handled by our [Jenkins](https://ci-datagov.mgmt-ocsit.,bsp.gsa.gov). Any commits to the designated branches will be picked up by CI/CD pipeline and sent on their ways to production servers. This process might take up to a few hours to complete depending on the state of each components along the way. In some rare occasions, some committed changes needs to be made live right away, which we considered a Break Glass scenario, here are the steps to get it done:
+Data.gov application deployments are handled by each applications github actions (see [inventory app deployment](https://github.com/GSA/inventory-app/blob/main/.github/workflows/deploy.yml)). Any commits to the designated branches (`main` and `dev`)will be picked up by CI/CD pipeline and sent on their ways to the servers. This process might take up to 20 minutes to complete depending on the state of each components along the way. In some rare occasions, some committed changes needs to be made live right away (without waiting for the full tests to complete and a merge and deployment to be performed), which we considered a Break Glass scenario. Here are the steps to get it done:
 
-1. Log into [Jenkins](https://ci-datagov.mgmt-ocsit.bsp.gsa.gov), stop all ongoing jobs and pending jobs for the application you are working on, as well as the overall `deploy-ci-platform-mb`.
-2. Make your changes into the designated branch (mostly FCS) by going through normal Pull Request process.
-3. Follow these steps to run Ansible playbooks to get your changes deployed.
-4. Log into Jenkins and make sure the next Jenkins job is (will be) the job initiated by the approved PR.
-
-These steps are necessary to prevent any ongoing or pending jobs deploy outdated code into the application and override your Break Glass deployment.
+1. Log into cloud.gov locally (see [cloud.gov notes](cloud.gov#setup))
+2. Review the deployment process for the app, and run any necessary commands (such as vendoring in catalog and in [inventory](https://github.com/GSA/inventory-app/blob/main/.github/workflows/deploy.yml#L11-L23)).
+3. Run the local deployment (can exclude `--strategy rolling` if the app is in a bad state): [example](https://github.com/GSA/inventory-app/blob/main/.github/workflows/deploy.yml#L40-L65)
+4. Debug any log output

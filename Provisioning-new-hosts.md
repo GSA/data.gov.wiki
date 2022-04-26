@@ -1,3 +1,5 @@
+## _Deprecated content, no longer relevant_
+
 ## Ansible
 
 Before we can run ansible, we need to install python on the hosts. _TODO: include python in the AMI so this step isn't necessary._

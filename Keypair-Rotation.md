@@ -1,3 +1,5 @@
+## _Deprecated content, no longer relevant_
+
 This document describes what secret credentials we maintain and how to rotate them.
 
 - [Ansible Vault key](#ansible-vault)

@@ -10,19 +10,6 @@ SPs and IdPs need to know some basic information about each other which is provi
 
 When the SP needs to authenticate a user (subject), it makes an AuthnRequest to the IdP and requests specific attributes about the subject. The process is asynchronous, so when the SP initiates the request, it records some information about its request, and then when it receives the SAML response, it can record the session as authenticated.
 
-
-## Working with MAX.gov
-
-We provide metadata for our applications on this [MAX.gov community page](https://community.max.gov/pages/viewpage.action?pageId=1109066197). The metadata files are provided as attachments on the community page.
-
-When updating a metadata attachment, please provide it as a new version to the existing metadata file. MAX has asked us to group applications together per environment as a single consolidated file.
-
-Instance    | Application | Host | Metadata attachment
------------ | ----------- | ---- | -------------------
-production  | *           | *    | [production.consolidated.xml](https://community.max.gov/download/attachments/1109066197/production.consolidated.xml?api=v2)
-staging     | *           | *    | [staging.consolidated.xml](https://community.max.gov/download/attachments/1109066197/staging.consolidated.xml?api=v2)
-
-
 ## Working with Login.gov
 
 - [Developer Documentation](https://developers.login.gov/)
@@ -46,24 +33,6 @@ For catalog and inventory, SAML2 authentication is provided by [ckanext-saml2](h
 
 - sp_config.py in ckanext-saml2 provides the SP configuration passed directly to [pysaml2](https://github.com/IdentityPython/pysaml2). This co
 - attributemaps provide a mapping
-
-
-## SimpleSAML PHP applications
-
-This includes wordpress, dashboard, and crm apps.
-
-[simplesamlphp.org](https://simplesamlphp.org/docs/stable/simplesamlphp-install) describes how to install and configure simplesaml.
-
-If you upgrade simplesaml, you may have to submit an updated SP metadata file to MAX.gov. We've had to do this in the past when upgrading from 1.14.x to 1.16.x.
-
-Configuration is in code in data.gov, but you can log into the [SimpleSAML admin](https://crm-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/index.php) to review. The admin login is disabled by default via [nginx](https://github.com/GSA/data.gov/blob/e7a74f7fc1a137988d3a69553ae89bd45c5167ff/ansible/roles/software/crm/crm-sudo-2-init/templates/crm.nginx.conf#L85-L89), so you must first comment out a few lines to enable it. The password will be in the ansible vault, or the saml config file on the application hosts.
-
-Once configured and the application is running, you can fetch the SP metadata directly from the application.
-
-    $ curl 'https://dashboard-datagov.dev-ocsit.bsp.gsa.gov/simplesaml/module.php/saml/sp/metadata.php/max?output=xhtml' > sp.xml
-
-`sp.xml` should be submitted to MAX.gov.
-
 
 ## Certificates
 

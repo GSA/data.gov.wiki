@@ -6,6 +6,13 @@ The login.gov SAML certificate needs to rotated every year by updating the IdP m
 
 # Steps to update IdP and SP certificates in different environments:
 
+## cloud.gov apps
+### To update IdP metadata endpoint:
+Download lastest IdP metadata, for example, https://idp.int.identitysandbox.gov/api/saml/metadata2021 for login.gov sandbox IdP, or https://secure.login.gov/api/saml/metadata2021 for login proudction api after cloud.gov go live, and replace `config/login.sandbox.idp.xml` in each CKAN apps.
+
+### To renew CKAN app SP certificates for 10 years (3650 days):
+Using the same `openssl` command as above to generate public certificate and private key. Public certificate goes to `vars.[environment].yml` under each CKAN app root folder. Private key will be added as `SAML2_PRIVATE_KEY` secret using `cf update-user-provided-service` command. Update SP certificate at [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers).
+
 ## FCS apps (currently production)
 ### To update IdP metadata endpoint:
 Search `saml2_idp_metadata_url` in `mgmt`, `production`, `staging` Ansible group vars and replace them with new endpoint. Other login.gov saml urls (`jenkins_saml_idp_logout_url`, `saml2_idp_url`) should be updated at the same time. For example, for [spring 2021 rotation](https://github.com/GSA/datagov-deploy/issues/3004) , we changed metadata url of login.gov sandbox apps from `https://idp.int.identitysandbox.gov/api/saml/metadata2020` to `https://idp.int.identitysandbox.gov/api/saml/metadata2021`.
@@ -69,13 +76,6 @@ Download the latest IdP metadata, for example, https://idp.int.identitysandbox.g
 
 ## Molecule
 Simply update the links of `saml2_idp_metadata_url` and `saml2_idp_url` for the new year in file `molecule.yml`. The `saml2_sp_public_certificate` can be left as expired. 
-
-## cloud.gov apps
-### To update IdP metadata endpoint:
-Download lastest IdP metadata, for example, https://idp.int.identitysandbox.gov/api/saml/metadata2021 for login.gov sandbox IdP, or https://secure.login.gov/api/saml/metadata2021 for login proudction api after cloud.gov go live, and replace `config/login.sandbox.idp.xml` in each CKAN apps.
-
-### To renew CKAN app SP certificates for 10 years (3650 days):
-Using the same `openssl` command as above to generate public certificate and private key. Public certificate goes to `vars.[environment].yml` under each CKAN app root folder. Private key will be added as `SAML2_PRIVATE_KEY` secret using `cf update-user-provided-service` command. Update SP certificate at [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers).
 
 # Other thoughts
 1. Once an app gets promoted to login.gov production server, we lost access to manage it, so any change including SP public certificate change needd to go through login.gov supporting channel. This might get improved in the future when login.gov production server supports developer self-management.

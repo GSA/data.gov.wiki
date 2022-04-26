@@ -1,3 +1,13 @@
+When needing to make DNS changes, this requires us working with 18f.
+Our current configuration is managed in terraform:
+https://github.com/18F/dns/blob/main/terraform/data.gov.tf
+Simply make a PR and tag reviewers. If not getting a response,
+try reaching out to Bret or John Jediny.
+
+See initial PR [here](https://github.com/18F/dns/pull/567).
+
+## _Deprecated content, no longer relevant_
+
 Data.gov's production DNS is hosted by GSA (*.data.gov). *.bsp.gsa.gov DNS requests should go to BSP as a generic ticket.
 
 In order to make any updates, we must submit a Service Now ticket to the DNS team.

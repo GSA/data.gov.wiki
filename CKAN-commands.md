@@ -2,16 +2,15 @@ Documents common CKAN commands that are used for both [[inventory.data.gov]] and
 
 ## System administrator accounts
 
-To create a system administrator account for CKAN, the user must first exist in the database by first logging into CKAN (through loging.gov). Users must request access by following the [Account Procedures](https://github.com/GSA/datagov-account-management) first. This command should be run from one of the harvesters, e.g. catalog-harvester2p.
-
-    $ sudo ckan sysadmin add <email-address>
-
-Remove the sysadmin status.
-
-    $ sudo ckan sysadmin remove <email-address>
+These site administrator accounts are handled via a "user provided service" in cloud.gov.
+We use the [ckanext-saml2auth extension](https://github.com/keitaroinc/ckanext-saml2auth#config-settings)
+where we implement the `sysadmins_list` config variable to set who has access.
+You can see our implementation in [catalog](https://github.com/GSA/catalog.data.gov/blob/main/.profile#L82),
+and you can see the update process in the [cloud.gov notes](cloud.gov#secrets-management)
 
 
 ## Catalog commands
+_None of these are in cloud.gov production, need to be re-evaluated_
 
 | Supervisor Name | &nbsp; &nbsp; Full Command &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Description &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Current Status | Future Plans |
 | :---------: | :-------------: | :-------------------: | :--------: | :--------: |

@@ -17,27 +17,19 @@ Why are datasets not visible to the public? 🤷 maybe because the confusion aro
 Instance | Url
 -------- | ---
 Production | [inventory.data.gov](https://inventory.data.gov)
-Staging  | [inventory-datagov.dev-ocsit.bsp.gsa.gov](https://inventory-datagov.dev-ocsit.bsp.gsa.gov)
-sandbox | [inventory.sandbox.datagov.us](https://inventory.sandbox.datagov.us)
+Staging  | [inventory-stage-datagov.app.cloud.gov](https://inventory-stage-datagov.app.cloud.gov/user/login)
+sandbox | [inventory-dev-datagov.app.cloud.gov](https://inventory-dev-datagov.app.cloud.gov/user/login)
 
 ## Dependencies
 Sub-components:
 - ckan
-- datapusher
 
 Services:
-- apache2
-- rds
+- nginx
+- PostgreSQL
 - redis
-- s3
-- solr
-
-## Logs
-
-- /var/log/inventory/ckan.custom.log
-- /var/log/inventory/ckan.error.log
-- /var/log/inventory/datapusher.custom.log
-- /var/log/inventory/datapusher.error.log
+- S3
+- SOLR
 
 
 ## Common tasks
@@ -54,17 +46,7 @@ Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your ses
 ## Alert conditions
 
 ## Health Checks
-The netscaler configuration verifies that sites are working and directs traffic only to working machines. To check that the server is responding appropriately, Netscaler checks with request `HEAD https://{host_name}/api/action/status_show` endpoint, expecting a `200` response code, to verify it is working as expected. [Latest health check configuration](https://docs.google.com/spreadsheets/d/1Qee_TQuLGEASnZ08v1rLBf47kes2KDSoPPTphfXNfc4). 
+This is configured with cloud.gov, see current configuration as code [here](https://github.com/GSA/inventory-app/blob/main/manifest.yml#L21). 
 
 ## Database Initialization
-To start a new system from scratch, you'll need to do some manual SQL work.
-
-First, you'll need to manually create the 3 databases: inventory ckan, inventory datastore, and datapusher (all at the same endpoint). If a deploy is run, you can find those credentials in the `production.ini` and `datapusher.wsgi` files.
-
-Once those are created, you'll need the following postgres usernames/accounts: ckan (should already exist in sandbox as master postgres user); datastore user, datastore read_only, and datapusher (pull usernames and passwords from the same).
-
-You should be able to setup the permissions appropriately using the [set_permissions.sql](https://github.com/GSA/inventory-app/blob/main/set_permissions.sql). You'll need to insert the correct usernames.
-
-You can use ^^ as a framework for setting up the datapusher postgres account to the datapusher database.
-
-Now the playbook/deploy should be able to be run normally.
+This should be handled automatically: https://github.com/GSA/inventory-app/blob/main/.profile#L90-L95

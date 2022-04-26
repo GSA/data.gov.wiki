@@ -1,4 +1,8 @@
-The goal is to automate this process so that the system will automatically fix a stuck harvest source after 12 hours (or some amount of fixed time).  This was originally done in the [geodatagov extension](https://github.com/GSA/ckanext-geodatagov/blob/master/ckanext/geodatagov/commands.py#L642), though the process is outdated and needs to be revamped.
+The goal is to automate this process so that the system will automatically fix a stuck harvest source after 24 hours (or some amount of fixed time).  This was originally done in the [geodatagov extension](https://github.com/GSA/ckanext-geodatagov/blob/master/ckanext/geodatagov/commands.py#L642), though the process is outdated and needs to be revamped.
+
+This is set via https://github.com/GSA/catalog.data.gov/blob/main/ckan/setup/ckan.ini#L229-L230.
+The following is a discussion of how to check on this process, and/or what it would take
+to render this moot (no dataset harvests are left in a bad state).
 
 
 ## Understanding what is stuck

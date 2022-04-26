@@ -1,3 +1,8 @@
+_TODO: https://github.com/GSA/data.gov/issues/3798_
+
+
+## _Deprecated content, no longer relevant_
+
 Data.gov uses postfix with smtp.gsa.gov as a relay to send all email within the BSP environment. [BOD 18-01](https://cyber.dhs.gov/bod/18-01/) governs some of our configuration and includes SPF and DMARC.
 
 _Note: In October 2020, our sending address was [changed](https://github.com/GSA/datagov-deploy/issues/507#issuecomment-716686962) to data.gsa.gov for compatibility with GSA's SMTP servers. Eventually, we'd like to be using [data.gov again](https://github.com/GSA/datagov-deploy/issues/2321)._

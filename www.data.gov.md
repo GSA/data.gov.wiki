@@ -1,4 +1,4 @@
-www.data.gov (a.k.a WordPress) is the front page of Data.gov. It contains content featuring federal datasets by topic and an Open Data blog, among other things. The audience is Open Data users in the public and in government.
+www.data.gov (a.k.a "www") is the front page of Data.gov. It contains content featuring federal datasets by topic and an Open Data blog, among other things. The audience is Open Data users in the public and in government.
 
 
 ## Environments
@@ -6,11 +6,11 @@ www.data.gov (a.k.a WordPress) is the front page of Data.gov. It contains conten
 Instance | URL
 -------- | ---
 Production | [www.data.gov](https://www.data.gov/)
-Staging  | [wordpress-datagov.dev-ocsit.bsp.gsa.gov](https://wordpress-datagov.dev-ocsit.bsp.gsa.gov/)
-sandbox | [wordpress.sandbox.datagov.us](https://wordpress.sandbox.datagov.us)
 
 
 ## Common tasks
+_This should no longer be necessary on static sites_
+## _Deprecated content, no longer relevant_
 
 ### Database dump
 

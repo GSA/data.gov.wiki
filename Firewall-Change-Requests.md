@@ -1,3 +1,8 @@
+For all apps, there is usually an ingress and an egress. See each repo for what ingress
+systems may be in place, but all apps should use the https://github.com/GSA/cg-egress-proxy
+for egress...
+
+## _Deprecated content, no longer relevant_
 Refer to our [firewall rules request form](https://docs.google.com/spreadsheets/d/1-fYQmlY4M3_VBA2GF4aXKmVd7y0Y1TcmVBR5zMjxD4E/edit?ts=5cacc278#gid=1191460452) for an overview. Knowing the existing [Data.gov subnets](https://docs.google.com/document/d/19PwTE6rFay5fghAYcNjKCkeLM4OfZG7TqZ4lAL9hZpA/edit#heading=h.4v7vqz83ceoj) can be useful.
 
 1. Go to https://servicedesk.gsa.gov

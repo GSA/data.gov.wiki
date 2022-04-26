@@ -1,3 +1,5 @@
+_This service is deprecated: https://data.gov/meta/data-gov-to-discontinue-csw-service-on-may-1/_
+
 The CSW ([Catalog Service for Web](https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web)) app is powered by [PyCSW](https://pycsw.org/docs/). The implementation is based on the [CSW standard](https://www.opengeospatial.org/standards/cat) for geospatial metadata. It contains the same datasets in [[catalog.data.gov]] but in ISO formats (ISO 19115) which CKAN does not support very well.
 
 A nightly job imports all datasets from CKAN. Historically, it has been treated as a component of Catalog, but it should function as its own application with a dependency on Catalog.

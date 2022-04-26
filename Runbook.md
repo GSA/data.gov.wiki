@@ -1,3 +1,5 @@
+## _Deprecated content, no longer relevant_
+
 This document describes common procedures for operation of Data.gov.
 
 - [[Keypair Rotation]]
