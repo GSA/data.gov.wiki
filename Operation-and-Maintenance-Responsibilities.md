@@ -138,6 +138,10 @@ The report may only provide an IP address for the given issue. Reference [this g
 
 ## Monthly
 
+### Apply new AMI's
+
+The __ team places new AMI's in the SSB for kubernetes. These need to be copied to the correct spaces and the terraform updated to apply these new images. This could theoretically be automated someday: https://github.com/GSA/data.gov/issues/3761
+
 ### System inventory check (report from ISSO)
 
 The monthly inventory report contains a spreadsheet of all of our hosts, their IP addresses, what OS version they are running, and what URL they are serving. We maintain our [System Inventory](https://docs.google.com/spreadsheets/d/1ZYahWuDasufr8VXCHJSlrXHB6-UYk7g2agU87MMKnCk/edit) as a living document. 
