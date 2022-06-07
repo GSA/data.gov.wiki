@@ -95,7 +95,7 @@ at least once an hour).
 
 It's important to note that the configuration changes won't take effect until the desired app is restarted.
 
-````bash
+```bash
 space_name=prod
 app_name=catalog
 cf allow-space-ssh ${space_name}
