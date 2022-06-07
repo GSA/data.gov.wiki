@@ -91,6 +91,22 @@ member an admin. This list is final: it will remove/add CKAN admins according to
 removing a team member from the list removes their sysadmin priveleges (the next restart, which occurs
 at least once an hour).
 
+## Enabling/Disabling SSH
+
+It's important to note that the configuration changes won't take effect until the desired app is restarted.
+
+````bash
+space_name=prod
+app_name=catalog
+cf allow-space-ssh ${space_name}
+cf enable-ssh ${app_name}
+cf rs ${app_name}
+
+cf disable-ssh ${app_name}
+cf disallow-space-ssh ${space_name}
+cf rs ${app_name}
+```
+
 ## Onboarding Training
 
 To get a feel for the various things that we use to get an app running on cloud.gov, we suggest you manually deploy either [catalog.data.gov](https://github.com/gsa/catalog.data.gov#deploying-to-cloudgov) or [inventory-app](https://github.com/gsa/inventory-app#deploying-to-cloudgov). This will require using a docker SOLR application instead of the provisioned service (when doing in a sandbox), as the provisioned service is custom created for data.gov. To deploy via docker as a separate app, see notes [here](https://github.com/gsa/catalog.data.gov/tree/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f#deploying-to-cloudgov) and [previous manifest file](https://github.com/GSA/catalog.data.gov/blob/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f/manifest.yml#L4-L8).
