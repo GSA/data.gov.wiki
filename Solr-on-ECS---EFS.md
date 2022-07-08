@@ -11,7 +11,7 @@ EFS Restores can be completed using the following procedure (originally created 
   - https://github.com/GSA/inventory-app/blob/main/solr/restore_backups.sh
 - Wait for the update to complete and verify that Solr is started by inspecting the logs in the AWS Console.
 
-Gold Nugget: See this [slack discussion](https://gsa-tts.slack.com/archives/CLDSWEML1/p1642186652000100?thread_ts=1642160236.000100&cid=CLDSWEML1) for information about `update-service`.
+_Gold Nugget: See this [slack discussion](https://gsa-tts.slack.com/archives/CLDSWEML1/p1642186652000100?thread_ts=1642160236.000100&cid=CLDSWEML1) for information about `update-service`._
 
 ```
 cf update-service catalog-solr -c "\
