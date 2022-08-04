@@ -34,6 +34,15 @@ Services:
 
 ## Common tasks
 
+### Updating Publishers List
+Inventory organizations have a pre-approved list of "publishers" that can be listed in the metadata for a dataset.
+This list is then uploaded to the inventory organizations, and is used to create a list for the dataset creator.
+The list is currently [here](https://github.com/GSA/inventory-app/blob/main/config/data/inventory_publishers.csv)
+To update the list, you can use the icon in the top right (pencil icon) or clone it and make the necessary changes locally.
+Once the edits/additions have been made, create a pull request for the changes (similar to https://github.com/GSA/inventory-app/pull/469).
+Add a team member (or the whole team) as a reviewer. Once the PR is merged, then an automated deployment of this csv occurs (after deployment).
+You can verify the deployment in [GitHub Actions](https://github.com/GSA/inventory-app/actions/workflows/update_publishers.yml).
+
 ### Importing from data.json
 
 [ckanpyimport](https://github.com/GSA/ckanpyimport) is used in onboarding new agencies to inventory.data.gov. This tool imports datasets from a data.json file.
