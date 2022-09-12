@@ -11,8 +11,6 @@ As part of day-to-day operation of Data.gov, there are many Operation and Mainte
 
 This role is about **triage** and not about resolving everything that comes up. By dedicating one team member to O&M, the rest of the team can focus on the Sprint Backlog without fear of something slipping through the cracks.
 
-_TODO: update after completely off FCS_
-
 # Compliance responsibilities
 
 As part of Data.gov's Authority to Operate (ATO), there are a number of additional responsibilities that we include in Operation & Maintenance. Not only is it useful to have a single place where our compliance processes are documented, but it also helps us document and provide evidence for self-assessments and audits.
@@ -48,9 +46,12 @@ GitHub offers a service ([dependabot](https://dependabot.com/)) that will scan t
 
 [Snyk](https://snyk.io/) also publishes PRs for dependency updates for security vulnerabilities. Follow [[this guide for triaging snyk alerts|Dependency scanning]].
 
-## Harvest job report (daily email report)
+To be able to track these PRs, it's best practice to watch the repos which will notify on any updates to those repos, like:
+- [project-open-data-dashboard](https://github.com/GSA/project-open-data-dashboard)
+- [catalog.data.gov](https://github.com/GSA/catalog.data.gov)
+- [inventory-app](https://github.com/GSA/inventory-app)
 
-TODO - update for harvest marked as complete after 24hrs
+## Harvest job report (daily email report)
 
 Everyday you should get these emails:
 
@@ -59,7 +60,7 @@ Everyday you should get these emails:
 - **Catalog - Harvesting Job - Error Notification**
 	- Note that a lot of errors are expected; for example uploading a large GIS dataset.
 
-These should be scanned for large numbers of errors or anything that jumps out as a systemic problem.
+These should be scanned for large numbers of errors or anything that jumps out as a systemic problem. For example, you may get harvest reports with no changes from many/multiple harvest jobs. This probably means that the harvest job has stalled out and that the job has run for 24hrs without doing any harvesting. See [this  issue](https://github.com/GSA/data.gov/issues/796) for details.
 
 You may create issue tickets for errors or reach out to data providers about their errors as you have time.
 
