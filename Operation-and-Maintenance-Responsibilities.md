@@ -71,34 +71,34 @@ Security researchers may find security vulnerabilities in Data.gov and report th
 When a report comes in, evaluate its severity.
 
 - [ ] If it is non-critical, let the Bug Bounty team triage and confirm it for us. Once confirmed, a tracking issue should be created in [GSA/data.gov](https://github.com/GSA/data.gov/issues/new?labels%5B%5D=bug&labels%5B%5D=compliance&template=compliance.md) and link to the bug bounty report. _Please keep any sensitive information out of GitHub._
-- [ ] If the report is critical, confirm it is legit and raise it in [#datagov-devsecops].
+- [ ] If the report is critical, confirm it is legit and raise it in slack [#datagov-devsecops](https://gsa-tts.slack.com/archives/C2N85536E).
 
-## Update notifications (slack #datagov-notifications)
+## Update notifications (slack [#datagov-notifications](https://gsa-tts.slack.com/archives/CLDSWEML1))
 
 In order to keep up-to-date with third-party open source libraries, we subscribe to updates. GitHub [dependabot](https://dependabot.com/) handles some of these, but not all. The goal is not to be on the bleeding edge of these technologies. The goal is to not lag so far behind that when we _must_ update, the work is not insurmountable.
 
 - [ ] Assess if the library/dependency/role should be updated. Emoji :heavy_check_mark: the notification so we know it's been triaged.
 - [ ] Create a GH issue if the work involved is non-trivial.
 
-## Triaging system alerts (slack #datagov-alerts)
+## Triaging system alerts (slack [#datagov-alerts](https://gsa-tts.slack.com/archives/C4RGAM1Q8))
 
 Every notification on this channel should be acknowledged and investigated.
 
 Tools include:
 
-	- New Relic to check performance
-	- Basic user testing: checking if site is down
-	- Requesting help from the team
+* New Relic to check performance
+* Basic user testing: checking if site is down
+* Requesting help from the team
 
 If a notification is firing too frequently, consider changing alert notification settings or thresholds. You are encouraged to create tickets for issues or pain points, you don't need to do them all yourself.
 
-# Weekly
-
-## Dedupe report (daily email report)
+## Dedupe report
 
 TODO - need way to evaluate dupes and faster process for removing (~24hrs for DOI dedupe)
 
-https://github.com/gsa/datagov-dedupe - code for dry runs and running the dedupe. We should consider running as github action so we can know how many dupes exist per organization.
+https://github.com/gsa/datagov-dedupe - code for dry runs and running the dedupe. We should check the [github action run](https://github.com/GSA/datagov-dedupe/actions/workflows/check_org_duplicates.yml) so we can know how many dupes exist per organization.
+
+# Weekly
 
 ## AU-3 and AU-6 Log auditing
 
