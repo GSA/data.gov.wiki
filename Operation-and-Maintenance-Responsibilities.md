@@ -121,6 +121,10 @@ TODO - is this still needed? if so, what is still needed?
 
 The monthly inventory report contains a spreadsheet of all of our hosts, their IP addresses, what OS version they are running, and what URL they are serving. We maintain our [System Inventory](https://docs.google.com/spreadsheets/d/1ZYahWuDasufr8VXCHJSlrXHB6-UYk7g2agU87MMKnCk/edit) as a living document.
 
+[Proposed change]
+The monthly inventory report contains a spreadsheet of all of our external URLs for our apps hosted on cloud.gov. 
+We maintain our [System Inventory](https://docs.google.com/spreadsheets/d/1xnAF0RQgMSdJeU_BpUOELsxsVD63P_AwDL7d2XdiseU) as a living document.
+
 - [ ] Check that the report matches the changes in our [living document](https://docs.google.com/spreadsheets/d/1ZYahWuDasufr8VXCHJSlrXHB6-UYk7g2agU87MMKnCk/edit).
 
 ## NetSparker compliance scan (report from ISSO)
