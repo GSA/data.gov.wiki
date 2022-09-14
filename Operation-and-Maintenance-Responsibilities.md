@@ -152,7 +152,9 @@ In addition to performing this annually, when changes are made to the SSP, the l
 
 ## CP-9 Backup testing
 
-TODO - what is this supposed to be?
+A restore from a backup should be performed to confirm documentation and validate working. Ideally this should be a production backup restored into staging. If an emergency restore was done, then that may cover this requirement.
+
+In catalog and inventory, this should be a complete restoration of DB and solr. This could also serve keeping staging data comparable/up to date with prod.
 
 ## Vulnerability pen test
 
