@@ -4,11 +4,13 @@ Quick note on how to start: go to https://one.newrelic.com/logger (login if nece
 
 If you want to search for a string (like error), just type in the filter "error". If you want to exclude something, use `-`: `-"IgnoreError". For more details, see https://docs.newrelic.com/docs/logs/ui-data/query-syntax-logs/.
 
-In general, there are some useful additions
+Below are the list of applications and the currently "acceptable" log messages that include error.
+These are documented as-is; ie `if the application currently works and the log message exists, then it's "acceptable"`.
+Some of these "acceptable" errors may fall in the "should fix" category, just that they are currently acceptable in current situation.
 
 ## Catalog-web
 In order to investigate catalog web logs, the current query is:
-`-"pydistutils\.cfg" -"Not enough segments" -"subprocess-exited-with-error" -"rdflib.serializer.Serializer" -"json-ld" -KeyError -"Dataset search error" -"User  not authorized" -"cannot contain NUL" -"org.apache.solr.search.SyntaxError" -"Group search error" -"MonkeyPatchWarning" -transform_to_html -"DEBUG \[" -"INFO  \[" "ERROR" "prod.catalog-web"`
+`-"pydistutils\.cfg" -"Not enough segments" -"subprocess-exited-with-error" -"rdflib.serializer.Serializer" -"json-ld" -KeyError -"Dataset search error" -"User  not authorized" -"cannot contain NUL" -"org.apache.solr.search.SyntaxError" -"Group search error" -"MonkeyPatchWarning" -transform_to_html -"DEBUG \[" -"INFO \[" -"INFO  \[" "ERROR" "prod.catalog-web"`
 
 Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future):
 
@@ -31,3 +33,29 @@ Current "OK" or "expected" error list (some of these may be triaged, fixed, and 
 - <11>1 2022-08-25T15:55:25.935781+00:00 gsa-datagov.prod.catalog-web cf731d26-fa01-4e9d-827f-591218847b80 [STG/0] - [tags@47450 deployment="cf-production" index="e49592cc-346d-4fd2-b553-bd659bffafef" instance_id="0" ip="10.10.2.6" job="diego-cell" origin="rep" source_id="cf731d26-fa01-4e9d-827f-591218847b80" source_type="STG"]        error: subprocess-exited-with-error
 - <11>1 2022-08-22T22:34:01.786976+00:00 gsa-datagov.staging.catalog-web c7bcca7a-fb54-40de-904b-293c57155e10 [STG/0] - [tags@47450 deployment="cf-production" index="e49592cc-346d-4fd2-b553-bd659bffafef" instance_id="0" ip="10.10.2.6" job="diego-cell" origin="rep" source_id="c7bcca7a-fb54-40de-904b-293c57155e10" source_type="STG"]                error: error in /home/vcap/.pydistutils.cfg: command 'develop' has no such option 'allows_hosts'
 - <14>1 2022-08-24T05:32:05.442559+00:00 gsa-datagov.prod.catalog-web cf731d26-fa01-4e9d-827f-591218847b80 [APP/PROC/WEB/3] - [tags@47450 app_id="cf731d26-fa01-4e9d-827f-591218847b80" app_name="catalog-web" deployment="cf-production" index="fca078c1-c655-4d4e-8dde-001c634c490b" instance_id="3" ip="10.10.1.27" job="diego-cell" organization_id="90047c5d-337f-4802-bd48-2149a4265040" organization_name="gsa-datagov" origin="rep" process_id="5da84c00-36b6-4993-83fe-d32cacb3a764" process_instance_id="c88e7438-3156-4526-7b1e-3d64" process_type="web" source_id="cf731d26-fa01-4e9d-827f-591218847b80" source_type="APP/PROC/WEB" space_id="acbabadb-2604-4736-81f7-01288b0371c6" space_name="prod"] ValueError: invalid literal for int() with base 10: '0ram<!--esi-->sexy<!--lol-->wow'
+
+## Catalog-gather
+In order to investigate catalog-gather logs, the following query is used:
+`"prod.catalog-gather" "ERROR" -"INFO  [" -"TypeError: loads" -"UnicodeDecodeError" -"subprocess-exited-with-error" -"command 'develop'" -"originates from a subprocess"`
+Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
+Please note you can add to or reverse-engineer the examples below with the query above.
+- TypeError: loads() takes 1 positional argument but 2 were given
+- UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 5273: invalid start byte
+There are 3 other cloud.gov staging errors, see [here](#cloudgovcloudfront-errors)
+
+## Catalog-fetch
+In order to investigate catalog-gather logs, the following query is used:
+`"prod.catalog-fetch" "ERROR" -"INFO  [" -"DEBUG [" -"Too many consecutive retries" -"SolrError" -"ParentNotHarvestedException" -"Parent identifier not found" -"was aborted or timed out, object" -"ISO Transform Failure" -"Validation errors found" -"Invalid document" -"Trying to update package schema" -"Geometry not valid GeoJSON" -"subprocess-exited-with-error" -"command 'develop'" -"originates from a subprocess"`
+Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
+Please note you can add to or reverse-engineer the examples below with the query above.
+- ERROR [ckanext.harvest.queue] Too many consecutive retries for object 113ae595-4884-436f-aa04-0095dcd225d4
+- pysolr.SolrError: Solr responded with an error (HTTP 400): [Reason: org.apache.solr.search.SyntaxError: Cannot parse '+capacity:public extras_identifier:https://www.cdc.gov/nchs/data-linkage/index.htm AND extras_collection_metadata:true -collection_package_id:["" TO *] -dataset_type:harvest': Encountered " ":" ": "" at line 1, column 40.
+- ckanext.datajson.exceptions.ParentNotHarvestedException: Unable to find parent dataset. Raising error to allow re-run later
+- ERROR [ckanext.datajson.datajson] Parent identifier not found: "NCHS - Percent Distribution of Births to Unmarried Women by Age Group: United States"
+- ERROR [ckanext.harvest.queue] Job 2f48d67f-53d6-40c4-989d-3da7d0ad1be6 was aborted or timed out, object 5ace7fe2-641c-466f-bee6-83f1d18fc627 set to error
+- ERROR [ckanext.geodatagov.harvesters.base] ISO Transform Failure: b'Stylesheet file /home/vcap/deps/1/python/lib/python3.7/site-packages/ckanext/geodatagov/harvesters/fgdcrse2iso19115-2.xslt does not exist\n'
+- ERROR [ckanext.spatial.harvesters.base] Validation errors found using profile fgdc_minimal for object with GUID 5e918903fb816724a8c4988071b9eee24fa29630
+- ERROR [ckanext.geodatagov.harvesters.base] Invalid document: [('Element not found: Identification Citation Originator', None), ('Element not found: Metadata Reference Information Contact Address Type', None), ('Element not found: Metadata Reference Information Contact Address State', None)] with profile fgdc_minimal
+- ERROR [ckanext.spatial.plugin] Trying to update package schema {'name': [<function not_empty at 0x7f289ee92a70>, <class 'str'>], 'vocabulary_id': [<function ignore_missing at 0x7f289ee92e60>, <function unicode_safe at 0x7f289ee940e0>, <function vocabulary_id_exists at 0x7f28a589b4d0>], 'revision_timestamp': [<function ignore at 0x7f289ee92cb0>], 'state': [<function ignore at 0x7f289ee92cb0>], 'display_name': [<function ignore at 0x7f289ee92cb0>]}
+- ERROR [ckanext.spatial.plugin] Geometry not valid GeoJSON, not indexing
+There are 3 other cloud.gov staging errors, see [here](#cloudgovcloudfront-errors)
