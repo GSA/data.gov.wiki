@@ -34,6 +34,14 @@ Current "OK" or "expected" error list (some of these may be triaged, fixed, and 
 - <11>1 2022-08-22T22:34:01.786976+00:00 gsa-datagov.staging.catalog-web c7bcca7a-fb54-40de-904b-293c57155e10 [STG/0] - [tags@47450 deployment="cf-production" index="e49592cc-346d-4fd2-b553-bd659bffafef" instance_id="0" ip="10.10.2.6" job="diego-cell" origin="rep" source_id="c7bcca7a-fb54-40de-904b-293c57155e10" source_type="STG"]                error: error in /home/vcap/.pydistutils.cfg: command 'develop' has no such option 'allows_hosts'
 - <14>1 2022-08-24T05:32:05.442559+00:00 gsa-datagov.prod.catalog-web cf731d26-fa01-4e9d-827f-591218847b80 [APP/PROC/WEB/3] - [tags@47450 app_id="cf731d26-fa01-4e9d-827f-591218847b80" app_name="catalog-web" deployment="cf-production" index="fca078c1-c655-4d4e-8dde-001c634c490b" instance_id="3" ip="10.10.1.27" job="diego-cell" organization_id="90047c5d-337f-4802-bd48-2149a4265040" organization_name="gsa-datagov" origin="rep" process_id="5da84c00-36b6-4993-83fe-d32cacb3a764" process_instance_id="c88e7438-3156-4526-7b1e-3d64" process_type="web" source_id="cf731d26-fa01-4e9d-827f-591218847b80" source_type="APP/PROC/WEB" space_id="acbabadb-2604-4736-81f7-01288b0371c6" space_name="prod"] ValueError: invalid literal for int() with base 10: '0ram<!--esi-->sexy<!--lol-->wow'
 
+## Catalog-admin
+In order to investigate catalog-admin logs, the following query is used:
+`"prod.catalog-admin" "ERROR" -"INFO [" -"MonkeyPatchWarning" -"error:False" -"HaltServer" -"subprocess-exited-with-error" -"command 'develop'" -"originates from a subprocess" -"BeakerWarning" -"Marking job as finished" -"Solr backend only supports bboxes"`
+Almost all of the above are errors that are covered in other sections, but a few unique ones:
+- source_type="APP/TASK/db-solr-sync scheduled (CI)"] 2022-10-14 04:39:51,726 ERROR [ckanext.spatial.plugin] Solr backend only supports bboxes (Polygons with 5 points), ignoring geometry {"type": "Point", "coordinates": [-89.0, 30.0]}
+- source_type="APP/TASK/harvester-check-completed (CI)"] 2022-10-14 07:41:07,943 INFO  [ckanext.harvest.logic.action.update] Marking job as finished due to error: https://www.nist.gov/sites/default/files/data.json 9856acc9-c762-48db-a720-7f3c3bf8d1a7
+- /home/vcap/deps/1/python/lib/python3.7/site-packages/beaker/session.py:810: BeakerWarning: Invalidating corrupt session a4710c1a02b146448e1caa50f3c4424a; error was: '_accessed_time'.  Set invalidate_corrupt=False to propagate this exception.
+
 ## Catalog-gather
 In order to investigate catalog-gather logs, the following query is used:
 `"prod.catalog-gather" "ERROR" -"INFO  [" -"TypeError: loads" -"UnicodeDecodeError" -"subprocess-exited-with-error" -"command 'develop'" -"originates from a subprocess"`
