@@ -8,6 +8,8 @@ Below are the list of applications and the currently "acceptable" log messages t
 These are documented as-is; ie `if the application currently works and the log message exists, then it's "acceptable"`.
 Some of these "acceptable" errors may fall in the "should fix" category, just that they are currently acceptable in current situation.
 
+#Catalog
+
 ## Catalog-web
 In order to investigate catalog web logs, the current query is:
 `-"pydistutils\.cfg" -"Not enough segments" -"subprocess-exited-with-error" -"rdflib.serializer.Serializer" -"json-ld" -KeyError -"Dataset search error" -"User  not authorized" -"cannot contain NUL" -"org.apache.solr.search.SyntaxError" -"Group search error" -"MonkeyPatchWarning" -transform_to_html -"DEBUG \[" -"INFO \[" -"INFO  \[" "ERROR" "prod.catalog-web"`
@@ -67,3 +69,29 @@ Please note you can add to or reverse-engineer the examples below with the query
 - ERROR [ckanext.spatial.plugin] Trying to update package schema {'name': [<function not_empty at 0x7f289ee92a70>, <class 'str'>], 'vocabulary_id': [<function ignore_missing at 0x7f289ee92e60>, <function unicode_safe at 0x7f289ee940e0>, <function vocabulary_id_exists at 0x7f28a589b4d0>], 'revision_timestamp': [<function ignore at 0x7f289ee92cb0>], 'state': [<function ignore at 0x7f289ee92cb0>], 'display_name': [<function ignore at 0x7f289ee92cb0>]}
 - ERROR [ckanext.spatial.plugin] Geometry not valid GeoJSON, not indexing
 There are 3 other cloud.gov staging errors, see [here](#cloudgovcloudfront-errors)
+
+## Catalog-proxy
+In order to investigate catalog-proxy logs, the following query is used:
+`"prod.catalog-proxy" "ERROR" -"404" -"x_cf_routererror" -"No route to host" -"upstream prematurely closed connection" -"peer closed connection in SSL handshake" -"111: Connection refused" -'NginxLog "GET *' -"catalog-prod-*.apps.internal could not be resolved"`
+Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
+Please note you can add to or reverse-engineer the examples below with the query above. Please note we exclude `404` and `x_cf_routererror` by default, as 404's are expected on a public site and `x_cf_routererror` is a header included with many logs.
+- 2022/10/14 15:54:11 [error] 105#0: *10555 peer closed connection in SSL handshake while SSL handshaking to upstream, client: 10.255.35.53, server: catalog-prod-datagov.app.cloud.gov, request: "GET /dataset/galileo-nims-spectral-image-tubes-jupiter-operations HTTP/1.1", upstream: "https://10.255.151.239:61443/dataset/galileo-nims-spectral-image-tubes-jupiter-operations", host: "catalog-prod-datagov.app.cloud.gov"
+- 2022/10/14 09:27:12 [error] 118#0: *767822 connect() failed (111: Connection refused) while connecting to upstream, client: 10.255.100.30, server: catalog-prod-datagov.app.cloud.gov, request: "POST /_tracking HTTP/1.1", upstream: "https://10.255.35.131:61443/_tracking", host: "catalog-prod-datagov.app.cloud.gov"
+- Ignore URL's that have `error` in the name: `NginxLog "GET /dataset/removing-mid-spatial-frequency-errors-with-vibe-phase-i HTTP/1.1" 200 55736`
+
+# Inventory
+
+## inventory-proxy
+In order to investigate inventory-proxy logs, the following query is used:
+`"prod.inventory-proxy" "ERROR" -"x_cf_routererror" -"No route to host" -"upstream prematurely closed connection" -"peer closed connection in SSL handshake" -"111: Connection refused" -'NginxLog "GET *' -"inventory-prod-*.apps.internal could not be resolved"`
+See catalog-proxy for details on what this query is excluding.
+
+## inventory
+In order to investigate inventory logs, the following query is used:
+`'prod.inventory ' "ERROR" -"INFO  [" -"DEBUG [" -"<base/vendor/jquery.js>" -"BeakerWarning" -"Could not find resource" -"NotAuthorized to generate" -"ajax_snippets/*" -"Connection refused"`
+Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
+Note that the above still has 42 logs found, but are actual stack traces which are hard to escape without catching actual concerning errors. A deeper dive would be needed to find the stack trace for these items.
+- 2022-10-07 21:33:12,179 ERROR [ckan.lib.webassets_tools] Trying to include unknown asset: <base/vendor/jquery.js>
+- 2022-10-07 20:20:57,802 ERROR [ckan.logic] Could not find resource f51ae92f-7dfb-4c2c-a484-dea3e7aedabb after all
+- 2022-10-07 19:59:51,069 ERROR [ckanext.datajson.blueprint] NotAuthorized to generate JSON for unredacted to mcc-gov (marschnercm_mcc_gov)
+- 2022-10-07 19:14:41,088 ERROR [ckan.config.middleware.flask_app] ajax_snippets/onlinePreview (or `ajax_snippets/setup.php`)
