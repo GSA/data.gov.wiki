@@ -110,8 +110,7 @@ TODO - design process around new relic
 
 [New Relic](https://one.newrelic.com/logger)
 
-- Scan through errors for each app
-- Look at access events (log in/log out) TODO - write queries to check these/automate events based on this
+Utilize [New Relic log review notes](https://github.com/GSA/data.gov/wiki/Log-Review) for current process...
 
 # Monthly
 
