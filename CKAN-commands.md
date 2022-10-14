@@ -10,6 +10,10 @@ and you can see the update process in the [cloud.gov notes](cloud.gov#secrets-ma
 
 
 ## Catalog commands
+
+- `ckan geodatagov sitemap-to-s3` - triggers generation of a new sitemap and uploads to s3. Intended to be run on a schedule with [an action](https://github.com/GSA/catalog.data.gov/blob/main/.github/workflows/s3-to-sitemap.yml)
+
+
 _None of these are in cloud.gov production, need to be re-evaluated_
 
 | Supervisor Name | &nbsp; &nbsp; Full Command &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Description &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Current Status | Future Plans |
