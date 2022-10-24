@@ -11,8 +11,7 @@ Some of these "acceptable" errors may fall in the "should fix" category, just th
 #Catalog
 
 ## Catalog-web
-In order to investigate catalog web logs, the current query is:
-`-"pydistutils\.cfg" -"Not enough segments" -"subprocess-exited-with-error" -"rdflib.serializer.Serializer" -"json-ld" -KeyError -"Dataset search error" -"User  not authorized" -"cannot contain NUL" -"org.apache.solr.search.SyntaxError" -"Group search error" -"MonkeyPatchWarning" -transform_to_html -"DEBUG \[" -"INFO \[" -"INFO  \[" "ERROR" "prod.catalog-web"`
+In order to investigate catalog web logs, the current query is saved as a view in New Relic called `catalog-log-review`
 
 Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future):
 
@@ -37,8 +36,7 @@ Current "OK" or "expected" error list (some of these may be triaged, fixed, and 
 - <14>1 2022-08-24T05:32:05.442559+00:00 gsa-datagov.prod.catalog-web cf731d26-fa01-4e9d-827f-591218847b80 [APP/PROC/WEB/3] - [tags@47450 app_id="cf731d26-fa01-4e9d-827f-591218847b80" app_name="catalog-web" deployment="cf-production" index="fca078c1-c655-4d4e-8dde-001c634c490b" instance_id="3" ip="10.10.1.27" job="diego-cell" organization_id="90047c5d-337f-4802-bd48-2149a4265040" organization_name="gsa-datagov" origin="rep" process_id="5da84c00-36b6-4993-83fe-d32cacb3a764" process_instance_id="c88e7438-3156-4526-7b1e-3d64" process_type="web" source_id="cf731d26-fa01-4e9d-827f-591218847b80" source_type="APP/PROC/WEB" space_id="acbabadb-2604-4736-81f7-01288b0371c6" space_name="prod"] ValueError: invalid literal for int() with base 10: '0ram<!--esi-->sexy<!--lol-->wow'
 
 ## Catalog-admin
-In order to investigate catalog-admin logs, the following query is used:
-`"prod.catalog-admin" "ERROR" -"INFO [" -"MonkeyPatchWarning" -"error:False" -"HaltServer" -"subprocess-exited-with-error" -"command 'develop'" -"originates from a subprocess" -"BeakerWarning" -"Marking job as finished" -"Solr backend only supports bboxes"`
+In order to investigate catalog-admin logs, the current query is saved as a view in New Relic called `catalog-admin-review`.
 Almost all of the above are errors that are covered in other sections, but a few unique ones:
 - source_type="APP/TASK/db-solr-sync scheduled (CI)"] 2022-10-14 04:39:51,726 ERROR [ckanext.spatial.plugin] Solr backend only supports bboxes (Polygons with 5 points), ignoring geometry {"type": "Point", "coordinates": [-89.0, 30.0]}
 - source_type="APP/TASK/harvester-check-completed (CI)"] 2022-10-14 07:41:07,943 INFO  [ckanext.harvest.logic.action.update] Marking job as finished due to error: https://www.nist.gov/sites/default/files/data.json 9856acc9-c762-48db-a720-7f3c3bf8d1a7
@@ -54,8 +52,7 @@ Please note you can add to or reverse-engineer the examples below with the query
 There are 3 other cloud.gov staging errors, see [here](#cloudgovcloudfront-errors)
 
 ## Catalog-fetch
-In order to investigate catalog-gather logs, the following query is used:
-`"prod.catalog-fetch" "ERROR" -"INFO  [" -"DEBUG [" -"Too many consecutive retries" -"SolrError" -"ParentNotHarvestedException" -"Parent identifier not found" -"was aborted or timed out, object" -"ISO Transform Failure" -"Validation errors found" -"Invalid document" -"Trying to update package schema" -"Geometry not valid GeoJSON" -"subprocess-exited-with-error" -"command 'develop'" -"originates from a subprocess"`
+In order to investigate catalog-gather logs, the current query is saved as a view in New Relic called `catalog-fetch-review`.
 Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
 Please note you can add to or reverse-engineer the examples below with the query above.
 - ERROR [ckanext.harvest.queue] Too many consecutive retries for object 113ae595-4884-436f-aa04-0095dcd225d4
@@ -71,8 +68,7 @@ Please note you can add to or reverse-engineer the examples below with the query
 There are 3 other cloud.gov staging errors, see [here](#cloudgovcloudfront-errors)
 
 ## Catalog-proxy
-In order to investigate catalog-proxy logs, the following query is used:
-`"prod.catalog-proxy" "ERROR" -"404" -"x_cf_routererror" -"No route to host" -"upstream prematurely closed connection" -"peer closed connection in SSL handshake" -"111: Connection refused" -'NginxLog "GET *' -"catalog-prod-*.apps.internal could not be resolved"`
+In order to investigate catalog-proxy logs, the current query is saved as a view in New Relic called `catalog-proxy-review`.
 Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
 Please note you can add to or reverse-engineer the examples below with the query above. Please note we exclude `404` and `x_cf_routererror` by default, as 404's are expected on a public site and `x_cf_routererror` is a header included with many logs.
 - 2022/10/14 15:54:11 [error] 105#0: *10555 peer closed connection in SSL handshake while SSL handshaking to upstream, client: 10.255.35.53, server: catalog-prod-datagov.app.cloud.gov, request: "GET /dataset/galileo-nims-spectral-image-tubes-jupiter-operations HTTP/1.1", upstream: "https://10.255.151.239:61443/dataset/galileo-nims-spectral-image-tubes-jupiter-operations", host: "catalog-prod-datagov.app.cloud.gov"
@@ -82,13 +78,11 @@ Please note you can add to or reverse-engineer the examples below with the query
 # Inventory
 
 ## inventory-proxy
-In order to investigate inventory-proxy logs, the following query is used:
-`"prod.inventory-proxy" "ERROR" -"x_cf_routererror" -"No route to host" -"upstream prematurely closed connection" -"peer closed connection in SSL handshake" -"111: Connection refused" -'NginxLog "GET *' -"inventory-prod-*.apps.internal could not be resolved"`
+In order to investigate inventory-proxy logs, the current query is saved as a view in New Relic called `inventory-proxy-review`.
 See catalog-proxy for details on what this query is excluding.
 
 ## inventory
-In order to investigate inventory logs, the following query is used:
-`'prod.inventory ' "ERROR" -"INFO  [" -"DEBUG [" -"<base/vendor/jquery.js>" -"BeakerWarning" -"Could not find resource" -"NotAuthorized to generate" -"ajax_snippets/*" -"Connection refused"`
+In order to investigate inventory logs, the current query is saved as a view in New Relic called `inventory-review`.
 Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
 Note that the above still has 42 logs found, but are actual stack traces which are hard to escape without catching actual concerning errors. A deeper dive would be needed to find the stack trace for these items.
 - 2022-10-07 21:33:12,179 ERROR [ckan.lib.webassets_tools] Trying to include unknown asset: <base/vendor/jquery.js>
