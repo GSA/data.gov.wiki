@@ -8,6 +8,8 @@ Below are the list of applications and the currently "acceptable" log messages t
 These are documented as-is; ie `if the application currently works and the log message exists, then it's "acceptable"`.
 Some of these "acceptable" errors may fall in the "should fix" category, just that they are currently acceptable in current situation.
 
+If you are looking for a specific task log, for some reason the current parser doesn't find the app name (may be a future improvement?). For now, app tasks can be found by *only* searching `source_type:"task-name"`, such as `source_type:"APP/TASK/harvester-check-completed (CI)"`. You can always search all logs for 7 days, then type `source_type:`, and you should get a drop down list of all the tasks that have been run and you can select (if you aren't sure of the language). This is true for all of the log metadata.
+
 #Catalog
 
 ## Catalog-web
