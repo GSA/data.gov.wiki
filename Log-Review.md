@@ -45,8 +45,7 @@ Almost all of the above are errors that are covered in other sections, but a few
 - /home/vcap/deps/1/python/lib/python3.7/site-packages/beaker/session.py:810: BeakerWarning: Invalidating corrupt session a4710c1a02b146448e1caa50f3c4424a; error was: '_accessed_time'.  Set invalidate_corrupt=False to propagate this exception.
 
 ## Catalog-gather
-In order to investigate catalog-gather logs, the following query is used:
-`"prod.catalog-gather" "ERROR" -"INFO  [" -"TypeError: loads" -"UnicodeDecodeError" -"subprocess-exited-with-error" -"command 'develop'" -"originates from a subprocess"`
+In order to investigate catalog-gather logs, the current query is saved as a view in New Relic called `catalog-gather-review`.
 Current "OK" or "expected" error list (some of these may be triaged, fixed, and tickets created for them in the future) is below.
 Please note you can add to or reverse-engineer the examples below with the query above.
 - TypeError: loads() takes 1 positional argument but 2 were given
