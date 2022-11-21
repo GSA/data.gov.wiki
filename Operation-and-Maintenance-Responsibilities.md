@@ -100,6 +100,15 @@ https://github.com/gsa/datagov-dedupe - code for dry runs and running the dedupe
 
 # Weekly
 
+## Duplicate Check
+Check for duplicates on the catalog.data.gov site. The following URL's should be 0 or extremely close to 0:
+- https://catalog.data.gov/api/action/package_search?facet.field=[%22identifier%22]&facet.limit=-1&facet.mincount=2&rows=0
+- https://catalog.data.gov/api/action/package_search?facet.field=[%22guid%22]&facet.limit=-1&facet.mincount=2&rows=0
+
+If either have a large number of duplicates, create a bug ticket to investigate further. If desired, you can use [this bash script](https://gist.github.com/FuhuXia/7fa1efbcbbe3e859aef2014ea8ad55a5) to programmatically filter out items that exist in multiple organizations (as allowed by the metadata specs and harvester, although we should push those that use "simple" identifiers to use more unique/complex ones).
+
+_Currently investigating duplicates from CDC: https://github.com/GSA/data.gov/issues/4073_
+
 ## AU-3 and AU-6 Log auditing
 
 TODO - design process around new relic
