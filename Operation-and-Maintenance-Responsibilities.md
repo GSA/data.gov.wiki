@@ -92,12 +92,6 @@ Tools include:
 
 If a notification is firing too frequently, consider changing alert notification settings or thresholds. You are encouraged to create tickets for issues or pain points, you don't need to do them all yourself.
 
-## Dedupe report
-
-TODO - need way to evaluate dupes and faster process for removing (~24hrs for DOI dedupe)
-
-https://github.com/gsa/datagov-dedupe - code for dry runs and running the dedupe. We should check the [github action run](https://github.com/GSA/datagov-dedupe/actions/workflows/check_org_duplicates.yml) so we can know how many dupes exist per organization.
-
 # Weekly
 
 ## Duplicate Check
@@ -106,6 +100,8 @@ Check for duplicates on the catalog.data.gov site. The following URL's should be
 - https://catalog.data.gov/api/action/package_search?facet.field=[%22guid%22]&facet.limit=-1&facet.mincount=2&rows=0
 
 If either have a large number of duplicates, create a bug ticket to investigate further. If desired, you can use [this bash script](https://gist.github.com/FuhuXia/7fa1efbcbbe3e859aef2014ea8ad55a5) to programmatically filter out items that exist in multiple organizations (as allowed by the metadata specs and harvester, although we should push those that use "simple" identifiers to use more unique/complex ones).
+
+If a more detailed analysis is need, try running the [de-dupe organization overview job](https://github.com/GSA/datagov-dedupe/actions/workflows/check_org_duplicates.yml) for details per organization.
 
 _Currently investigating duplicates from CDC: https://github.com/GSA/data.gov/issues/4073_
 
