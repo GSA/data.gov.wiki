@@ -25,7 +25,7 @@ In some cases, code changes are necessary to work with the updated dependency (l
 
 Updating the dependency is usually the simplest solution and is preferred. Any other resolution requires us to document how we're resolving the issue for compliance. Documenting the exception also hints to Snyk and Dependabot the issue is resolved.
 
-Alternative resolutions should be documented in the `.snyk` file. Once the triage is done, create ticket(s) if appropriate and/or update the `.snyk` file for the relevant repository with the updated issue and ignore notes. We should always set a short expiration as exceptions should be reviewed regularly. The expiration date should follow our SLA guidelines.
+Alternative resolutions should be documented in the `.snyk` file. Once the triage is done, create ticket(s) if appropriate and/or update the `.snyk` file for the relevant repository with the updated issue and ignore notes. We should always set a short expiration as exceptions should be reviewed regularly. The expiration date should follow our SLA guidelines. We have had trouble editing the `.snyk` file directly, so please use the snyk CLI if possible. An example would be `snyk ignore --id='SNYK-JS-ANSIREGEX-1583908' --expiry='2023-06-30' --reason='ansi-regex input is from trusted sources so a ReDoS attack is not a concern. Not able to be upgraded at this time.'`, and full documentation can be seen [here](https://docs.snyk.io/snyk-cli/commands/ignore).
 
 Are we affected by the vulnerability? Check the CVE or description of the vulnerability to understand the underlying issue. Is our code using the dependency in a way that we would be vulnerable? If not, we can safely ignore the vulnerability and document the exception.
 
@@ -55,7 +55,7 @@ The [Snyk site](https://app.snyk.io/org/data.gov/) has a number of useful config
 
 All repositories should have the `GitHub` Integration as seen on the [Projects page](https://app.snyk.io/org/data.gov/projects), except for [data.gov](https://github.com/GSA/data.gov). This repository we were able to mark as open source via the configuration settings, and should not count against private tests.
 
-The [Infrastructure as Code scanning](https://support.snyk.io/hc/en-us/articles/360011018938-Configure-your-integration-to-find-security-issues-in-your-Terraform-files) is still in beta and did not work to setup for [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live). Could be useful to setup in the future.
+The [Infrastructure as Code scanning](https://support.snyk.io/hc/en-us/articles/360011018938-Configure-your-integration-to-find-security-issues-in-your-Terraform-files) is in use on all repositories by default, see dashboard for what is being scanned and why. If docker files and/or terraform files are added to repositories, they may need to be added manually after they are deployed...
 
 ### Snyk ignore usage
 
