@@ -3,7 +3,7 @@ Static sites are statically generated websites hosted on [Federalist](https://fe
 
 ## Sites
 
-- [data.gov](https://data.gov/) ([GitHub](https://github.com/GSA/datagov-website)) (Owners: Data.gov)
+- [data.gov](https://data.gov/) (Current: [GitHub](https://github.com/GSA/datagov-website), Launching soon: [Github](https://github.com/GSA/datagov-11ty)) (Owners: Data.gov)
 - [federation.data.gov](https://federation.data.gov/) ([GitHub](https://github.com/GSA/us-data-federation)) (Owners: 10x Data Federation, Data.gov)
 - [resources.data.gov](https://resources.data.gov/) ([GitHub](https://github.com/GSA/resources.data.gov)) (Owners: OMB, OGIS, Data.gov)
 - [sdg.data.gov](https://sdg.data.gov/) ([GitHub](https://github.com/GSA/sdg-indicators-usa)) (Owners: ???)
