@@ -180,4 +180,26 @@ Then, you'll need to initialize the DB by initializing the venv and then running
     $ ./bin/pycsw-ckan.py -c setup_db -f /etc/pycsw/pycsw-collection.cfg
 
 ## Restart failed Solr instance
-placeholder
+_These manual steps should be replaced by script proposed in [ticket #4138](https://github.com/GSA/data.gov/issues/4138)._
+
+Catalog Solr instances on ECS get restarted for various reasons on regular basis, such as [memory exhaustion](https://github.com/GSA/data.gov/issues/3904). There is a slight chance that the Solr core gets locked after restart. Here is the manual steps to restart it again in order to recover it.
+1. Visit Solr URLs to confirm the core is locked for one of the Solr instances. You can get the URLs and credentials with the follower commands.
+  ```
+  cf t -s prod
+  cf env catalog-web | grep solr -C 2 | grep "uri\|solr_follower_individual_urls\|password\|username"
+  ```
+  URL with port `9000` means follower 0, `9001` means follower 1, `9002` means follow 2. You need to know which follower that has a core lock for step 6.
+ 
+2. Log into AWS SSBDev account and assume `ssb-production` role.
+
+3. Find the `Elastic Container Service` and get into ECS console.
+
+4. Find the cluster with name matching the `solr-########` found in step 1. 
+
+5. You are under the `Services` tab. Now go to `Tasks` tab. 
+
+6. Find the entry with Task Definition showing the locked follower number. Select it by clicking the checkbox. 
+
+7. Click the Stop button and click Stop again in the confirmation window.
+
+8. The instance is on its way to recover. It usually takes 5-10 minutes for the ECS to restart it multiple times and finally it will get back to normal. Verify it by visiting the Solr URL found in step 1.
