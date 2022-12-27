@@ -178,3 +178,6 @@ Then, you'll need to initialize the DB by initializing the venv and then running
 
     $ . .venv/bin/activate
     $ ./bin/pycsw-ckan.py -c setup_db -f /etc/pycsw/pycsw-collection.cfg
+
+## Restart failed Solr instance
+placeholder
