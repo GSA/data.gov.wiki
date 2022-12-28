@@ -21,6 +21,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 ## Project/team
 
 - [[Best Practices]]
+- [[Pull Request Template]]
 
 ## Development best practices
 
