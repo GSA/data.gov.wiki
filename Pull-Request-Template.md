@@ -1,12 +1,11 @@
-# Pull Request
+### Related to 
+- [LINK TO ISSUE]
 
-Related to [LINK TO ISSUE]
-
-## About
+### About
 
 <!-- any pertinent notes -->
 
-## PR TASKS
+### PR TASKS
 
 - [ ] The actual code changes.
 - [ ] Tests written and passed.
