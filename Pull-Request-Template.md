@@ -7,7 +7,13 @@
 
 ### PR TASKS
 
-- [ ] The actual code changes.
-- [ ] Tests written and passed.
-- [ ] Any changes to docs?
-- [ ] Bumped version number in [setup.py](https://github.com/GSA/ckanext-geodatagov/blob/1b1bad0b2ff06112e18c7f4f4fb1143baec1266a/setup.py#L13) (also checked on [PyPi](https://pypi.org/project/ckanext-geodatagov/#history)).
+- [ ] Tests added to cover change
+  - [ ] Unit tests
+  - [ ] Integration tests
+- [ ] Code comments (the what/why, not the how)
+- [ ] Change Log
+- [ ] Feature documentation (readme, etc)
+  - [ ] What does this code do/accomplish?
+- [ ] [If changes to cloud.gov/infrastructure], has this been deployed to develop?
+- [ ] [If required] Bumped version in `setup.py`? (also checked on [PyPi](https://pypi.org/project/ckanext-geodatagov/#history)).
+- [ ] [If required] Does scale matter? If so, has this been tested/evaluated for memory needs?
