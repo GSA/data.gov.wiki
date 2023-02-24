@@ -64,14 +64,6 @@ These should be scanned for large numbers of errors or anything that jumps out a
 
 You may create issue tickets for errors or reach out to data providers about their errors as you have time.
 
-## Bug bounty report (ad-hoc email)
-
-Security researchers may find security vulnerabilities in Data.gov and report them through our [vulnerability disclosure policy](https://hackerone.com/tts). These are reported to HackerOne, our bug bounty service. Many reports are false positives, out of scope, or mis-assigned to data.gov, so it is important to triage before taking action.
-
-When a report comes in, evaluate its severity.
-
-- [ ] If it is non-critical, let the Bug Bounty team triage and confirm it for us. Once confirmed, a tracking issue should be created in [GSA/data.gov](https://github.com/GSA/data.gov/issues/new?labels%5B%5D=bug&labels%5B%5D=compliance&template=compliance.md) and link to the bug bounty report. _Please keep any sensitive information out of GitHub._
-- [ ] If the report is critical, confirm it is legit and raise it in slack [#datagov-devsecops](https://gsa-tts.slack.com/archives/C2N85536E).
 
 ## Update notifications (slack [#datagov-notifications](https://gsa-tts.slack.com/archives/CLDSWEML1))
 
