@@ -1,9 +1,9 @@
 
 
-# Errors that require additional attention
+## Errors that require additional attention
 
 
-# Errors that are ok
+## Errors that are ok
 
 ```
 - Identifier: https://www.arcgis.com/home/item.html?id=66e151f866454403954b9da5babaea32&sublayer=8; Title: Loudoun Water Bodies; 1 Error(s) Found. ### ERROR #1: 'license':"<p><a href='https://logis.loudoun.gov/loudoun/disclaimer.html' rel='nofollow ugc' style='color: rgb(0, 121, 193); text-decoration-line: none; outline-color: rgb(0, 122, 194); font-family: &quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px;' target='_blank'><font size='4'>Loudoun County GIS\xa0Disclaimer &amp; Contact Information</font></a><br /></p>" is not valid under any of the given schemas.
