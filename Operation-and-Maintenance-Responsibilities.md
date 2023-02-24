@@ -36,9 +36,7 @@ Inbound requests from the public are sent to datagov@. The customer support folk
 - [ ] If urgent, raise the issue in [#datagov-devsecops].
 - [ ] Create a [GH issue](https://github.com/GSA/data.gov/issues/new/choose) for any support issue requiring more than 30 minutes of work.
 
-## Vulnerable dependency notifications (daily email reports)
-
-[Snyk](https://app.snyk.io/org/data.gov) and GitHub send daily reports of outdated dependencies with known vulnerabilities. In some cases, a PR is automatically generated. In other cases, we must manually update the dependencies. Because these may represent a security issue to Data.gov, these should be triaged and addressed quickly. Follow these steps on how to [[triage|Dependency scanning]]. If the vulnerability is valid and critical, or if the dependencies cannot be addressed immediately, raise this in [#datagov-devsecops].
+Not unusual to not receive many emails.
 
 ## Automated dependency updates (ad-hoc GitHub PRs)
 
@@ -51,6 +49,8 @@ To be able to track these PRs, it's best practice to watch the repos which will 
 - [catalog.data.gov](https://github.com/GSA/catalog.data.gov)
 - [inventory-app](https://github.com/GSA/inventory-app)
 
+There are weekly emails that are sent out, but the primary management is via GitHub PRs. The synk console can always be checked: https://app.snyk.io/org/data.gov.
+
 ## Harvest job report (daily email report)
 
 Everyday you should get these emails:
@@ -59,6 +59,9 @@ Everyday you should get these emails:
 	- The harvest job needs to be completed in <24hrs (this is due to harvest jobs that get cancelled at 24hrs do not get counted as errors)
 - **Catalog - Harvesting Job - Error Notification**
 	- Note that a lot of errors are expected; for example uploading a large GIS dataset.
+        - Validation errors can be safely ignored.
+
+Please see [Examples of Harvest Job Errors](https://github.com/GSA/data.gov/wiki/Examples-of-Harvest-Job-Errors).
 
 These should be scanned for large numbers of errors or anything that jumps out as a systemic problem. For example, you may get harvest reports with no changes from many/multiple harvest jobs. This probably means that the harvest job has stalled out and that the job has run for 24hrs without doing any harvesting. See [this  issue](https://github.com/GSA/data.gov/issues/796) for details.
 
