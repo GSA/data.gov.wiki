@@ -1,10 +1,3 @@
-TODO:
-
-- [ ] interview fuhu about adds
-- [ ] interview nick about adds
-- [ ] solr things?
-- [ ] how do we want to organize this info? (which stuff should be here vs readme in repos)
-
 # Operation and Maintenance Responsibilities
 
 As part of day-to-day operation of Data.gov, there are many Operation and Maintenance (O&M) responsibilities. This page documents the cadence of these tasks, as well as how to perform them. Where possible, we should make these tasks _notification driven_, meaning that the system generates a notification when an action is necessary, and instructs the operator on how to perform the action.
