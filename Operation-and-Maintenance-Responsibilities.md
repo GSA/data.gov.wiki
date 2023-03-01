@@ -96,12 +96,22 @@ Check for duplicates on the catalog.data.gov site. The following URL's should be
 
         ![image](https://user-images.githubusercontent.com/91547795/221980792-f708f63f-b500-4833-a88b-b52d496b1385.png)
 
+### What to do if you find a large (>40) number of duplicates?
 
-If either have a large number of duplicates, create a bug ticket to investigate further. If desired, you can use [this bash script](https://gist.github.com/FuhuXia/7fa1efbcbbe3e859aef2014ea8ad55a5) to programmatically filter out items that exist in multiple organizations (as allowed by the metadata specs and harvester, although we should push those that use "simple" identifiers to use more unique/complex ones).
+There is a problem, create a bug ticket to investigate further. If desired, you can use [this bash script](https://gist.github.com/FuhuXia/7fa1efbcbbe3e859aef2014ea8ad55a5) to programmatically filter out items that exist in multiple organizations (as allowed by the metadata specs and harvester, although we should push those that use "simple" identifiers to use more unique/complex ones).
+
+### What types of duplicates are not concerning?
+
+- Dupes that have different harvest sources (field: `harvest_source_title`)
+- Maybe that is the only case that is ok?
+
+### What types of duplicates are concerning?
+
+- Dupes that have the same harvest source (field: `harvest_source_title`)
+- Dupe that does not have a harvest source (`harvest_source_title`) at all
+- Probably more to be added later
 
 If a more detailed analysis is need, try running the [de-dupe organization overview job](https://github.com/GSA/datagov-dedupe/actions/workflows/check_org_duplicates.yml) for details per organization.
-
-_Currently investigating duplicates from CDC: https://github.com/GSA/data.gov/issues/4073_
 
 ## AU-3 and AU-6 Log auditing
 
