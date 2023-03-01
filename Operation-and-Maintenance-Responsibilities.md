@@ -41,6 +41,7 @@ To be able to track these PRs, it's best practice to watch the repos which will 
 - [project-open-data-dashboard](https://github.com/GSA/project-open-data-dashboard/pulls)
 - [catalog.data.gov](https://github.com/GSA/catalog.data.gov/pulls)
 - [inventory-app](https://github.com/GSA/inventory-app/pulls)
+- [resources.data.gov](https://github.com/GSA/resources.data.gov/pulls)
 
 There are weekly emails that are sent out, but the primary management is via GitHub PRs. The synk console can always be checked: https://app.snyk.io/org/data.gov.
 
