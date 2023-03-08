@@ -57,6 +57,8 @@ Everyday you should get these emails:
 
 Please see [Examples of Harvest Job Errors](https://github.com/GSA/data.gov/wiki/Examples-of-Harvest-Job-Errors).
 
+Also see a [list of known broken harvest sources](https://github.com/GSA/data.gov/wiki/Broken-Harvest-Sources).
+
 These should be scanned for large numbers of errors or anything that jumps out as a systemic problem. For example, you may get harvest reports with no changes from many/multiple harvest jobs. This probably means that the harvest job has stalled out and that the job has run for 24hrs without doing any harvesting. See [this  issue](https://github.com/GSA/data.gov/issues/796) for details.
 
 You may create issue tickets for errors or reach out to data providers about their errors as you have time.
