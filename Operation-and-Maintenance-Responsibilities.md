@@ -88,7 +88,7 @@ If a notification is firing too frequently, consider changing alert notification
 ## Duplicate Check
 Check for duplicates on the catalog.data.gov site. The following URL's should be 0 or extremely close to 0:
 - [Catalog DCAT-US API dupe check](https://catalog.data.gov/api/action/package_search?facet.field=[%22identifier%22]&facet.limit=-1&facet.mincount=2&rows=0). Check `result.facets.identifier` list, ignore `identifier`s that are likely to be common (like low `int`s, etc) as they are likely different orgs, investigate things that look like they should be globally unique (`guid`s, URLS, etc) either via the Catalog UI or API
-    * Via the API: call `https://catalog.data.gov/api/action/package_search?q=identifier:%22{ID}%22&facet.field=[%22organization%22], replacing `{ID}` with above
+    * Via the API: call `https://catalog.data.gov/api/action/package_search?q=identifier:%22{ID}%22&facet.field=[%22organization%22]`, replacing `{ID}` with above
     * Via the UI: Search with `identifier:{ID}` like so:
  
         ![image](https://user-images.githubusercontent.com/91547795/221980504-28ad2aad-e3de-480f-a9e1-999bc6ad399d.png)
