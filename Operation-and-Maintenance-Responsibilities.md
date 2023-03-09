@@ -128,6 +128,26 @@ TODO - design process around new relic
 
 Utilize [New Relic log review notes](https://github.com/GSA/data.gov/wiki/Log-Review) for current process...
 
+
+## Solr
+- Verify each Solr Leader/Followers are functional
+
+Use this command to find Solr URLs and credentials in the `prod` space.
+
+```
+$ cf t -s prod
+$ cf env catalog-web | grep solr -C 2 | grep "uri\|solr_follower_individual_urls\|password\|username"
+```
+
+- Verify their Start time is in sync with Solr Memory Alert history at path `/solr/#/`
+- Verify each follower stays with Solr leader at path `/solr/#/ckan/core-overview`
+- Verify each Solr is responsive by running a few queries at `/solr/#/ckan/query`
+- Inspect each Solr's logging for abnormal errors at `/solr/#/~logging`
+
+- Examine the Solr Memory Utilization Graph to catch any abnormal incidences.
+
+- Log in to `tts-jump` AWS account with role `SSBDev@ssb-production`, go to custom [SolrAlarm dashboard](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#dashboards:name=CatalogProdSolr;start=PT72H) to see the graph for the past 72 hours. There should not be any Solr instance that has MemoryUtilization go above 90% threshold without getting restarted. Each Solr should not restart too often (more than a few times a week)
+
 # Monthly
 
 ## System inventory check (report from ISSO)
