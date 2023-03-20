@@ -83,6 +83,21 @@ Tools include:
 
 If a notification is firing too frequently, consider changing alert notification settings or thresholds. You are encouraged to create tickets for issues or pain points, you don't need to do them all yourself.
 
+### Automated Issue Creation
+
+Issues are automatically created in the following cases and need to be triaged:
+- [Catalog Issues](https://github.com/GSA/catalog.data.gov/issues)
+- [Inventory Issues](https://github.com/GSA/inventory-app/issues)
+- [ ] Deployment Failures for catalog and inventory
+    - [Catalog Action](https://github.com/GSA/catalog.data.gov/actions/workflows/publish.yml)
+    - [Inventory Action](https://github.com/GSA/inventory-app/actions/workflows/deploy.yml)
+- [ ] Restart Failures for catalog and inventory
+    - [Catalog Action](https://github.com/GSA/catalog.data.gov/actions/workflows/restart.yml)
+    - [Inventory Action](https://github.com/GSA/inventory-app/actions/workflows/restart.yml)
+- [ ] Automated CKAN Task Failures for catalog
+
+Pull Requests are automatically created for Snyk Scans for Catalog and Inventory.
+
 # Weekly
 
 ## Duplicate Check
