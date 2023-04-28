@@ -23,7 +23,15 @@ The controller will keep state and status of the harvester, and provide interfac
 into the database. This will include starting harvest jobs, tracking changes,
 evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 
-- [ ] stuff
+- [ ] Create Python repo with automated testing
+- [ ] Setup mock S3 and DB and Redis
+- [ ] Create DB tables using Alembic (for versioning)
+- [ ] Define DB using SQLAlchemy
+- [ ] Initialize Flask app
+- [ ] Create "start job" route
+  - Should contain logic for not allowing 2 jobs to run in parallel
+- [ ] Create "cancel job" route
+- [ ] ...
 
 ## [API](https://github.com/GSA/data.gov/labels/H2.0%2FAPI)
 The API is for public interface with the harvesting system. It will have
@@ -34,7 +42,19 @@ With authentication, it will allow the following: creating a harvest source,
 updating a harvest source, deleting a harvest source, stopping a job,
 starting a job, and maybe a full pipeline detail (how many in the queue, etc)
 
-- [ ] stuff
+- [ ] Initialize flask app
+- [ ] Decide on direct or through controller
+- [ ] Develop authentication
+- [ ] Develop Read for harvest source
+- [ ] Develop Create for harvest source
+- [ ] Develop Update for harvest source
+- [ ] Develop Delete for harvest source
+- [ ] Develop Read for harvest job
+- [ ] Develop Create for harvest job
+- [ ] Develop Stop (delete) for harvest job (auth)
+- [ ] Develop Create Request for harvest job
+  - publicly available, cannot run 2 in one day
+- [ ] Develop read pipeline queue state
 
 ## [Extract](https://github.com/GSA/data.gov/labels/H2.0%2FExtract)
 The extract process is essentially trying to save the "state" of a harvest
@@ -53,7 +73,10 @@ a large number of requests.
 There may be optimizations that we can do around curl and timestamp to skip/note
 items that have not changed since the last harvest, and we can do a basic no-op.
 
-- [ ] stuff
+- [ ] https://github.com/GSA/data.gov/issues/4258
+- [ ] https://github.com/GSA/data.gov/issues/4257
+- [ ] [Future] CSW extraction
+- [ ] [Future] Epic plan on DCAT-US at scale
 
 ## [Compare](https://github.com/GSA/data.gov/labels/H2.0%2FCompare)
 This comparison is finding out from the extraction, given the source state,
@@ -72,7 +95,15 @@ inconsistently in their order, causing unnecessary updates. In order to be
 most efficient, we'll want to re-arrange/order the metadata such that we
 can use a hash comparison.
 
-- [ ] 
+- [ ] Pull whole catalog from s3
+- [ ] Define unique key for CSDGM
+  - harvest URL? title? Some combo?
+  - work with data providers
+- [ ] Create list of datasets to delete
+  - s3 location(s)
+- [ ] Create list of datasets to add
+- [ ] Create list of datasets to update
+  - test against sorted metadata record hash
 
 ## [Validation](https://github.com/GSA/data.gov/labels/H2.0%2FValidate)
 The validation will check a given metadata record for if valid under
@@ -83,7 +114,10 @@ utilize official tools and 3rd party tools where possible, as we don't
 own most of the metadata schemas.
 
 - [ ] https://github.com/GSA/data.gov/issues/4256
-- [ ] 
+- [ ] Validate CSDGM metadata
+- [ ] Validate ISO19115-3
+- [ ] Validate ISO19115-2
+- [ ] Validate mdJSON
 
 ## [Transform](https://github.com/GSA/data.gov/labels/H2.0%2FTransform)
 The transformation will involve transforming a given metadata schema into
