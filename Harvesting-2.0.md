@@ -27,6 +27,8 @@ evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 - [ ] Setup mock S3 and DB and Redis
 - [ ] Create DB tables using Alembic (for versioning)
 - [ ] Define DB using SQLAlchemy
+- [ ] Define Redis queue system
+- [ ] Implement redis queue system
 - [ ] Initialize Flask app
 - [ ] Create "start job" route
   - Should contain logic for not allowing 2 jobs to run in parallel
@@ -125,18 +127,29 @@ another. This is a stateless job. We are considering offloading this to
 [mdTranslator](https://github.com/adiwg/mdTranslator), especially with
 respect to geospatial metadata.
 
-- [ ] 
+- [ ] Implement mdTranslator on cloud.gov
+- [ ] Reach out to mdToolkit team for DCAT-US timeline
 
 ## [Load](https://github.com/GSA/data.gov/labels/H2.0%2FLoad)
 The load will involve loading the record into the remote catalog, an as-yet
 undetermined system. This may involve hitting a CKAN API endpoint, or may be
 dumping records directly into a database (like mongo, elasticsearch, etc).
 
+- [ ] Decide on catalog technology
+- [ ] Define the catalog metadata common schema
+  - non-lossy mdjson, or dcat-us
+- [ ] Develop load
+
 
 ## [Infrastructure](https://github.com/GSA/data.gov/labels/H2.0%2FInfrastructure)
 This piece does the cloud setup for our logic features that were created above.
 While we lean towards cloud.gov at the time of this writing, the actual location
 is subject to change. This may involve DB setup, Redis, app deployment, and others.
+
+- [ ] Create infrastructure diagram
+- [ ] Define the connection points and infrastructure as code locations
+- [ ] Implement infrastructure in dev
+- [ ] Evaluate scaling capabilities
 
 ## [Implement](https://github.com/GSA/data.gov/labels/H2.0%2FImplement)
 This feature is the prep, QA, and cutover to the Harvesting 2.0 system.
