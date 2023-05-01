@@ -9,6 +9,8 @@ CKAN community" approach.
 We define the following terms here for common understanding:
 
 - `record`: a metadata file/set that describes a "dataset"
+- `catalog`: a collection of records that are published together from a department/bureau/agency/program, in order to be available to the public
+- `federal catalog`: the data.gov collection of metadata records across the federal government. Made up of all the above record or dataset catalogs.
 - `ETL`: Extract, Transform, Load. While this is the framework we are using, a few features have been added that are necessary for the features and pipeline we are trying to create (such as the compare and validation). For simplicity we often use `ETL`, when we really mean `ECVTVL` or some combination depending on the process.
 
 TODO: Add diagrams explaining system flow
