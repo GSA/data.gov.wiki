@@ -160,7 +160,7 @@ cf t -s prod && cf env catalog-web | grep solr -C 2 | grep "uri\|solr_follower_i
 
 - Examine the Solr Memory Utilization Graph to catch any abnormal incidences.
 
-- Log in to `tts-jump` AWS account with role `SSBDev@ssb-production`, go to custom [SolrAlarm dashboard](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#dashboards:name=CatalogProdSolr;start=PT72H) to see the graph for the past 72 hours. There should not be any Solr instance that has MemoryUtilization go above 90% threshold without getting restarted. Each Solr should not restart too often (more than a few times a week)
+- Log in to `tts-jump` AWS account with role `SSBDev@ssb-production`, on log in `account` is *ssb-production* and `role` is *SSBDev*, go to custom [SolrAlarm dashboard](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#dashboards:name=CatalogProdSolr;start=PT72H) to see the graph for the past 72 hours. There should not be any Solr instance that has MemoryUtilization go above 90% threshold without getting restarted. Each Solr should not restart too often (more than a few times a week)
 
 # Monthly
 
