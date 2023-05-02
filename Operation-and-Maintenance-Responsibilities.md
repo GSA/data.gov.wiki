@@ -149,9 +149,8 @@ Utilize [New Relic log review notes](https://github.com/GSA/data.gov/wiki/Log-Re
 
 Use this command to find Solr URLs and credentials in the `prod` space.
 
-```
-$ cf t -s prod
-$ cf env catalog-web | grep solr -C 2 | grep "uri\|solr_follower_individual_urls\|password\|username"
+```bash
+cf t -s prod && cf env catalog-web | grep solr -C 2 | grep "uri\|solr_follower_individual_urls\|password\|username"
 ```
 
 - Verify their Start time is in sync with Solr Memory Alert history at path `/solr/#/`
