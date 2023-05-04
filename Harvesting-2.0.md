@@ -148,7 +148,7 @@ This piece does the cloud setup for our logic features that were created above.
 While we lean towards cloud.gov at the time of this writing, the actual location
 is subject to change. This may involve DB setup, Redis, app deployment, and others.
 
-- [ ] Create infrastructure diagram
+- [ ] [Infrastructure Diagram](https://github.com/GSA/data.gov/issues/4299)
 - [ ] Define the connection points and infrastructure as code locations
 - [ ] Implement infrastructure in dev
 - [ ] Evaluate scaling capabilities
