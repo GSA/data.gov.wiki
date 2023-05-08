@@ -137,6 +137,7 @@ The load will involve loading the record into the remote catalog, an as-yet
 undetermined system. This may involve hitting a CKAN API endpoint, or may be
 dumping records directly into a database (like mongo, elasticsearch, etc).
 
+- [ ] Test API load into current catalog codebase
 - [ ] Decide on catalog technology
 - [ ] Define the catalog metadata common schema
   - non-lossy mdjson, or dcat-us
