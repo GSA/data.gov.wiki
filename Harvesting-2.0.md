@@ -26,10 +26,10 @@ The controller will keep state and status of the harvester, and provide interfac
 into the database. This will include starting harvest jobs, tracking changes,
 evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 
-- [ ] Create Python repo with automated testing
-- [ ] Setup mock S3 and DB and Redis
-- [ ] Create DB tables using Alembic (for versioning)
-- [ ] Define DB using SQLAlchemy
+- [ ] [Create Python repo with automated testing](https://github.com/GSA/data.gov/issues/4305)
+- [ ] [Setup mock S3 and DB and Redis](https://github.com/GSA/data.gov/issues/4308)
+- [ ] [Create DB tables using Alembic (for versioning)](https://github.com/GSA/data.gov/issues/4309)
+- [ ] [Define DB using SQLAlchemy](https://github.com/GSA/data.gov/issues/4312)
 - [ ] Define Redis queue system
 - [ ] Implement redis queue system
 - [ ] Initialize Flask app
@@ -78,8 +78,8 @@ a large number of requests.
 There may be optimizations that we can do around curl and timestamp to skip/note
 items that have not changed since the last harvest, and we can do a basic no-op.
 
-- [ ] https://github.com/GSA/data.gov/issues/4258
-- [ ] https://github.com/GSA/data.gov/issues/4257
+- [ ] [Develop Extract for WAF dataset records](https://github.com/GSA/data.gov/issues/4258)
+- [ ] [Develop Extract for DCAT-US JSON format](https://github.com/GSA/data.gov/issues/4257)
 - [ ] [Future] CSW extraction
 - [ ] [Future] Epic plan on DCAT-US at scale
 
