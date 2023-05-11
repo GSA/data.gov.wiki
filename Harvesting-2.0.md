@@ -26,7 +26,6 @@ The controller will keep state and status of the harvester, and provide interfac
 into the database. This will include starting harvest jobs, tracking changes,
 evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 
-- [ ] [Create Python repo with automated testing](https://github.com/GSA/data.gov/issues/4305)
 - [ ] [Setup mock S3 and DB and Redis](https://github.com/GSA/data.gov/issues/4308)
 - [ ] [Create DB tables using Alembic (for versioning)](https://github.com/GSA/data.gov/issues/4309)
 - [ ] [Define DB using SQLAlchemy](https://github.com/GSA/data.gov/issues/4312)
