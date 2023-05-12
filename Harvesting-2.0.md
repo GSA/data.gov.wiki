@@ -14,6 +14,12 @@ We define the following terms here for common understanding:
 - `ETL`: Extract, Transform, Load. While this is the framework we are using, a few features have been added that are necessary for the features and pipeline we are trying to create (such as the compare and validation). For simplicity we often use `ETL`, when we really mean `ECVTVL` or some combination depending on the process.
 - `source state`: Since harvest sources are provided "as is", with no change log, we need to download the complete list "as is" before we can compare with previous version(s). The "source state" is the data.gov copy of the harvest source, whether that's WAF, JSON, or something else.
 
+# Technologies
+- `Flask` - application framework that renders routes, pages and controls access authentication/authorization
+- (*tentative*) `Postgres` - object-relational database
+- (*tentative*) `SQLAlchemy` - python sql toolkit and Python DB ORM
+- (*tentative*) `Alembic` - database migration / versioning tool
+
 TODO: Add diagrams explaining system flow
 
 # Roadmap
@@ -26,12 +32,13 @@ The controller will keep state and status of the harvester, and provide interfac
 into the database. This will include starting harvest jobs, tracking changes,
 evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 
+- [ ] [Harvesting 2.0 Architecture/Diagram](https://github.com/GSA/data.gov/issues/4299)
 - [ ] [Setup mock S3 and DB and Redis](https://github.com/GSA/data.gov/issues/4308)
 - [ ] [Create DB tables using Alembic (for versioning)](https://github.com/GSA/data.gov/issues/4309)
 - [ ] [Define DB using SQLAlchemy](https://github.com/GSA/data.gov/issues/4312)
-- [ ] Define Redis queue system
-- [ ] Implement redis queue system
-- [ ] Initialize Flask app
+- [ ] [Define Redis queue system](https://github.com/GSA/data.gov/issues/4314)
+- [ ] [Implement redis queue system](https://github.com/GSA/data.gov/issues/4316)
+- [ ] [Initialize Flask app](https://github.com/GSA/data.gov/issues/4317)
 - [ ] Create "start job" route
   - Should contain logic for not allowing 2 jobs to run in parallel
 - [ ] Create "cancel job" route
