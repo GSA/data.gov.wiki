@@ -20,7 +20,9 @@ We define the following terms here for common understanding:
 - (*tentative*) `SQLAlchemy` - python sql toolkit and Python DB ORM
 - (*tentative*) `Alembic` - database migration / versioning tool
 
-TODO: Add diagrams explaining system flow
+# Diagrams
+- [X] [Harvest Job Lifecycle](https://drive.google.com/file/d/174fsTVgQCIZh0QOihR2bRZG0dpEgcMIj/view?usp=share_link)
+- [ ] ...
 
 # Roadmap
 The following are the features of this epic called `Harvesting 2.0`. Practically, these each
