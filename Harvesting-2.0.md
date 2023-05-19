@@ -126,7 +126,7 @@ to be utilized, we may implement "looser" or strict checks. We will
 utilize official tools and 3rd party tools where possible, as we don't
 own most of the metadata schemas.
 
-- [ ] https://github.com/GSA/data.gov/issues/4256
+- [ ] [Validation of DCAT-US record](https://github.com/GSA/data.gov/issues/4256)
 - [ ] Validate CSDGM metadata
 - [ ] Validate ISO19115-3
 - [ ] Validate ISO19115-2
