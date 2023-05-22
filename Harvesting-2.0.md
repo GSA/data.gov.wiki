@@ -108,14 +108,14 @@ inconsistently in their order, causing unnecessary updates. In order to be
 most efficient, we'll want to re-arrange/order the metadata such that we
 can use a hash comparison.
 
-- [ ] Pull whole catalog from s3
+- [ ] [Pull whole catalog from s3](https://github.com/GSA/data.gov/issues/4320)
 - [ ] Define unique key for CSDGM
   - harvest URL? title? Some combo?
   - work with data providers
-- [ ] Create list of datasets to delete
+- [ ] [Create list of datasets to delete](https://github.com/GSA/data.gov/issues/4321)
   - s3 location(s)
-- [ ] Create list of datasets to add
-- [ ] Create list of datasets to update
+- [ ] [Create list of datasets to add](https://github.com/GSA/data.gov/issues/4322)
+- [ ] [Create list of datasets to update](https://github.com/GSA/data.gov/issues/4323)
   - test against sorted metadata record hash
 
 ## [Validation](https://github.com/GSA/data.gov/labels/H2.0%2FValidate)
