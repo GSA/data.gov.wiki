@@ -29,7 +29,7 @@ We define the following terms here for common understanding:
 
 # Resources
 - [Whiteboard pictures](https://drive.google.com/drive/folders/13a_3pg6gDoGVU_VMi8kNckCcECV3HDYY)
-- ...
+- [Data.gov Harvest Planning](https://docs.google.com/document/d/1XzfTrPxu-asJ_55GoeZ2UOJsie9CuCegStS28BAL_40/edit#heading=h.pallknm1j7lu)
 
 # Roadmap
 The following are the features of this epic called `Harvesting 2.0`. Practically, these each
