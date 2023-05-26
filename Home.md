@@ -17,6 +17,10 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 - [[CKAN commands]]
 - [[Stuck Harvest Fix]]
 
+## Harvesting 2.0
+
+- [[Harvesting-2.0]]
+
 
 ## Project/team
 
