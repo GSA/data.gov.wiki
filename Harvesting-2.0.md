@@ -45,13 +45,15 @@ evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 - [ ] [Setup external service for S3](https://github.com/GSA/data.gov/issues/4308)
 - [ ] [Setup external service for Postgres](https://github.com/GSA/data.gov/issues/4332)
 - [ ] [Setup external service for Redis](https://github.com/GSA/data.gov/issues/4333)
+- [ ] [Setup interface for S3](https://github.com/GSA/data.gov/issues/4335)
+- [ ] [Setup interface for Postgres](https://github.com/GSA/data.gov/issues/4336)
+- [ ] [Setup interface for Redis](https://github.com/GSA/data.gov/issues/4337)
 - [ ] [Create DB tables using Alembic (for versioning)](https://github.com/GSA/data.gov/issues/4309)
 - [ ] [Define DB using SQLAlchemy](https://github.com/GSA/data.gov/issues/4312)
 - [ ] [Define Redis queue system](https://github.com/GSA/data.gov/issues/4314)
 - [ ] [Implement redis queue system](https://github.com/GSA/data.gov/issues/4316)
 - [ ] [Initialize Flask app](https://github.com/GSA/data.gov/issues/4317)
-- [ ] Create "start job" route
-  - Should contain logic for not allowing 2 jobs to run in parallel
+- [ ] [Create "start job" route](https://github.com/GSA/data.gov/issues/4319)
 - [ ] Create "cancel job" route
 - [ ] ...
 
