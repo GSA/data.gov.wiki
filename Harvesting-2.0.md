@@ -22,7 +22,7 @@ We define the following terms here for common understanding:
 
 # Diagrams
 - [X] [Harvest Job Lifecycle](https://drive.google.com/file/d/174fsTVgQCIZh0QOihR2bRZG0dpEgcMIj/view?usp=share_link)
-- [X] [Verification and Validation Loop[(https://drive.google.com/file/d/1CLdAs1aLNbeRN1cZcl24XurMSbrf1tEe/view)
+- [X] [Verification and Validation Loop](https://drive.google.com/file/d/1CLdAs1aLNbeRN1cZcl24XurMSbrf1tEe/view)
 - [X] [Component Outline](https://drive.google.com/file/d/12sT1xxYWcM8_ysuHS35yy-Uqq_WNzUBI/view)
 - [X] [Controller](https://drive.google.com/file/d/1jExSqgB5H_fkvdO85CGgQob0y8CNiX4V/view)
 - [ ] ...
