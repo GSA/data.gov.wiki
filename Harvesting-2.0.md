@@ -42,7 +42,9 @@ into the database. This will include starting harvest jobs, tracking changes,
 evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 
 - [ ] [Harvesting 2.0 Architecture/Diagram](https://github.com/GSA/data.gov/issues/4299)
-- [ ] [Setup mock S3 and DB and Redis](https://github.com/GSA/data.gov/issues/4308)
+- [ ] [Setup external service for S3](https://github.com/GSA/data.gov/issues/4308)
+- [ ] [Setup external service for Postgres](https://github.com/GSA/data.gov/issues/4332)
+- [ ] [Setup external service for Redis](https://github.com/GSA/data.gov/issues/4333)
 - [ ] [Create DB tables using Alembic (for versioning)](https://github.com/GSA/data.gov/issues/4309)
 - [ ] [Define DB using SQLAlchemy](https://github.com/GSA/data.gov/issues/4312)
 - [ ] [Define Redis queue system](https://github.com/GSA/data.gov/issues/4314)
