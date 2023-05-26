@@ -66,7 +66,7 @@ With authentication, it will allow the following: creating a harvest source,
 updating a harvest source, deleting a harvest source, stopping a job,
 starting a job, and maybe a full pipeline detail (how many in the queue, etc)
 
-- [ ] Initialize flask app
+- [ ] [Initialize flask app](https://github.com/GSA/data.gov/issues/4317)
 - [ ] Decide on direct or through controller
 - [ ] Develop authentication
 - [ ] Develop Read for harvest source
