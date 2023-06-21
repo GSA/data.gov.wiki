@@ -51,6 +51,9 @@ The import script will happily [create duplicates](https://github.com/GSA/ckanpy
 
 Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your session does not interrupt the script. The script can take a while depending on how many packages need to be imported (~2 hours for 1000 datasets). You should also test against staging before running against production.
 
+### Adding a User
+
+TODO
 
 ## Alert conditions
 
