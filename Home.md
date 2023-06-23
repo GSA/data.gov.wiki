@@ -6,6 +6,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 ## Operating procedures
 
 - [[Operation and Maintenance Responsibilities]]
+- [[Data.gov Mission and Strategy]]
 - [[Runbook]]
 - [[Slack]]
 - [[Metrics]]
