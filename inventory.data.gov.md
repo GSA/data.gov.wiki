@@ -52,8 +52,20 @@ The import script will happily [create duplicates](https://github.com/GSA/ckanpy
 Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your session does not interrupt the script. The script can take a while depending on how many packages need to be imported (~2 hours for 1000 datasets). You should also test against staging before running against production.
 
 ### Adding a User
+Once a user has registered via google form and application has been approved by admins, a CKAN user can be added with an Editor role for the agency with the following steps:
 
-TODO
+1. Given user's name and email, log into cloud.gov CLI and run cf command:
+```
+cf run-task inventory --command "cf cf ckan user add firstname-lastname email=email@agency.gov password=$(cat /proc/sys/kernel/random/uuid)" -k 1500M -m 2G
+```
+2. Monitor the output and make sure user is successfully created:
+```
+# task-name is printed from previous command
+cf tail -f -t log inventory| grep some-task-name
+```
+3. Log into Inventory web UI, go to the Agency's organization page and add user as an Editor.
+
+In case there is an error in step 2 complaining the email address has been used by another registered user, check the email in the user table in the DB. If it belongs to a deleted user, the user has to be set active by with a DB query.
 
 ## Alert conditions
 
