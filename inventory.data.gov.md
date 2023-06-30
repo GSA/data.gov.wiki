@@ -56,7 +56,7 @@ Once a user has registered via google form and application has been approved by 
 
 1. Given user's name and email, log into cloud.gov CLI and run cf command:
 ```
-cf run-task inventory --command "cf cf ckan user add firstname-lastname email=email@agency.gov password=$(cat /proc/sys/kernel/random/uuid)" -k 1500M -m 2G
+cf run-task inventory --command "cf ckan user add firstname-lastname email=email@agency.gov password=$(cat /proc/sys/kernel/random/uuid)" -k 1500M -m 2G
 ```
 2. Monitor the output and make sure user is successfully created:
 ```
@@ -65,7 +65,7 @@ cf tail -f -t log inventory| grep some-task-name
 ```
 3. Log into Inventory web UI, go to the Agency's organization page and add user as an Editor.
 
-In case there is an error in step 2 complaining the email address has been used by another registered user, check the email in the user table in the DB. If it belongs to a deleted user, the user has to be set active by with a DB query.
+In case there is an error in step 2 complaining the email address has been used by another registered user, check the email in the user table in the DB. If it belongs to a deleted user, the user has to be set active with a DB query.
 
 ## Alert conditions
 
