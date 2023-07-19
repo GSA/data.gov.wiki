@@ -38,7 +38,6 @@ GitHub offers a service ([dependabot](https://dependabot.com/)) that will scan t
 [Snyk](https://snyk.io/) also publishes PRs for dependency updates for security vulnerabilities. Follow [[this guide for triaging snyk alerts|Dependency scanning]].
 
 To be able to track these PRs, it's best practice to watch the repos which will notify on any updates to those repos, like:
-- [project-open-data-dashboard](https://github.com/GSA/project-open-data-dashboard/pulls)
 - [catalog.data.gov](https://github.com/GSA/catalog.data.gov/pulls)
 - [inventory-app](https://github.com/GSA/inventory-app/pulls)
 - [resources.data.gov](https://github.com/GSA/resources.data.gov/pulls)
