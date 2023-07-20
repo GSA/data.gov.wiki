@@ -56,7 +56,7 @@ Once a user has registered via google form and application has been approved by 
 
 1. Given user's name and email, log into cloud.gov CLI and run cf command:
 ```
-cf run-task inventory --command "cf ckan user add firstname-lastname email=email@agency.gov password=$(cat /proc/sys/kernel/random/uuid)" -k 1500M -m 2G
+cf run-task inventory --command "ckan user add firstname-lastname email=email@agency.gov password=$(cat /proc/sys/kernel/random/uuid)" -k 1500M -m 2G
 ```
 2. Monitor the output and make sure user is successfully created:
 ```
