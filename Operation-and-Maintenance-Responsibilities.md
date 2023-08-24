@@ -218,3 +218,32 @@ Our ISSO usually initiates this exercise. This is a table-top exercise where we 
 
 [#datagov-devsecops]: https://gsa-tts.slack.com/archives/C2N85536E
 [GSA/data.gov]: https://github.com/GSA/data.gov
+
+# Troubleshooting
+
+## Log Review
+
+Utilize [Log review notes](https://github.com/GSA/data.gov/wiki/Log-Review) to understand what ERRORS are expected in logs. 
+Add new expected errors to the page above.
+
+## db-solr-sync
+
+When DB-Solr-Sync job reports: `N packages without harvest_object need to be mannually deleted`, you will need to run these commands:
+
+> **Important: Catalog Fetch must be idling**
+> Do not perform this action while the harvester (aka `catalog-fetch`) is running.
+
+1. Run "ckan geodatagov harvest-object-relink". This will fix packages that has a good but not current harvest_object_id. 
+    - the exact command is: `cf run-task catalog-admin --command "ckan geodatagov db-solr-sync --dryrun" -k 1500M -m 2G`
+    - The above command performs a dryrun of the operation. Remove the `--dryrun` flag to perform the actual operation.
+
+2. After this, perform a manual re-run of [`db-solr-sync`](https://github.com/GSA/catalog.data.gov/actions/runs/5958935753/job/16163919184) Github action.
+
+3. The remaining datasets will need to be purged.
+4. To do this, run a batch delete using CKANapi.
+    - Gather list of datasets without harvest object IDs using the dryrun command above. Format those into a text file with a single pacakge_id per line.
+    - Work with Fuhu to run the batch delete script
+        - This is temp until he can put  a gist to be run self-service
+
+4. After the above steps are run, the count of running the dryrun task again _should_ be 0.
+
