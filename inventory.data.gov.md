@@ -54,7 +54,7 @@ Run this from the jumpbox using `nohup` or `tmux` so that disconnecting your ses
 ### Adding a User
 Once a user has registered via google form and application has been approved by admins, a CKAN user can be added with an Editor role for the agency with the following steps:
 
-1. Given user's name and email, log into cloud.gov CLI and run cf command:
+1. Given user's name and email (lowercase), log into cloud.gov CLI and run cf command:
 ```
 cf run-task inventory --command "ckan user add firstname-lastname email=email@agency.gov password=\'\$(cat /proc/sys/kernel/random/uuid)\'" -k 1500M -m 2G
 ```
