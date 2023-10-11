@@ -12,19 +12,26 @@ A good place to start is the list of issues I've contributed through over the ye
 
 ```mermaid
 flowchart TB
+    subgraph Data Applications
+    direction TB
     CKAN{{CKAN}}
     Catalog>catalog.data.gov]
     Inventory>inventory.data.gov]
     Harvest[/Harvesting\]
     Egress[/Egress Proxy\]
-    subgraph Applications
-    direction TB
+
     CKAN --> Catalog
     CKAN --> Inventory
     Catalog --> Harvest
+    Catalog --> Egress
+    Inventory --> Egress
     end
-    subgraph Static
-    11ty-->c2
+
+    subgraph Social Branding
+    direction TB
+    Datagov>data.gov]
+    11ty[/11ty Static Generator\]
+    Datagov --> 11ty
     end
 ```
 
