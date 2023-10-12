@@ -66,3 +66,4 @@ The checklists contain tasks for you and your onboarding buddy to get you starte
 This space is dedicated to the exploration of the data.gov resources by previously new members.
 
 - [Startup Guide by nickumia-reisys](https://github.com/GSA/data.gov/wiki/Hmm...-where-to-start%3F-by-nickumia)
+- [A Journey at Data.gov by nickumia](https://github.com/GSA/data.gov/wiki/A-Journey-at-Data.gov-by-nickumia)
