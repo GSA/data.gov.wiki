@@ -1,18 +1,18 @@
 Welcome! This document describes the onboarding/offboarding process for new
 team members on Data.gov. You’ll learn mostly from pairing and interaction with
-your teammates but here are some handy resources to get you started.
+your teammates, but here are some handy resources to get you started.
 
-We’ll create a GitHub issue to track your onboarding tasks which will get you
-access to all accounts and resources you’ll need for day to day work.
+We’ll create a GitHub issue to track your onboarding tasks, which will get you
+access to all accounts and resources you’ll need for day-to-day work.
 
-## Required reading List
+## Required Reading List
 
-Team members are required to read these. In some cases they describe essential processes of Data.gov required by law.
+Team members are required to read these. In some cases, they describe essential processes of Data.gov required by law.
 
 - [Code of Conduct](https://github.com/GSA/open-source-policy/blob/master/CODE_OF_CONDUCT.md)
 - [CONTRIBUTING](https://github.com/GSA/data.gov/blob/develop/CONTRIBUTING.md)
 - [Data.gov Account Management policy](https://docs.google.com/document/d/1ipn-RX2Py1-jAAI_dbc6OdrK1j4Z8jKaya9C8RPyDa4/edit)
-- [Data.gov System Security Plan (SSP) FY21](https://docs.google.com/document/d/11le1yfXjGlk6pOpXryVH4TSJNsSBgp9X/edit)(https://drive.google.com/file/d/1p8WkFFcfvOoYOMUs6Xiyt5M0XF2x3Sup/view?usp=drive_link)
+- [Data.gov System Security Plan (SSP) FY22](https://drive.google.com/drive/folders/1ARXIm6cxk0K0Ucxg99jNnETEeo9T5LPt?usp=drive_link)
 - [Supplemental Service Broker System Security Plan (SSP) FY21](https://docs.google.com/document/d/1SzqVjIDowxtfjWljXDUM8xzO8zzoQPq1/edit?usp=sharing&ouid=113511966954817069922&rtpof=true&sd=true )
 - [Data.gov Incident Response procedures](https://github.com/GSA/datagov-incident-response/blob/master/RESPONSE.md)
 - [Data.gov Contingency Plan procedures](https://github.com/GSA/datagov-incident-response/blob/master/CONTINGENCY.md)
@@ -21,7 +21,7 @@ Team members are required to read these. In some cases they describe essential p
 
 ## Resources
 
-These resources are _optional_ but helpful background reading. It's good to know these exist so you can reach for them when needed.
+These resources are _optional_ but helpful background reading. Knowing these exist is good so you can reach for them when needed.
 
 - [18F Handbook](https://handbook.18f.gov/) contains useful information about TTS, how we work, and tools we use.
 - [data.gov](https://github.com/GSA/data.gov) is our primary GitHub repository. This is where we create issues and track them on kanban boards.
