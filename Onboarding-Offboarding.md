@@ -12,7 +12,7 @@ Team members are required to read these. In some cases they describe essential p
 - [Code of Conduct](https://github.com/GSA/open-source-policy/blob/master/CODE_OF_CONDUCT.md)
 - [CONTRIBUTING](https://github.com/GSA/data.gov/blob/develop/CONTRIBUTING.md)
 - [Data.gov Account Management policy](https://docs.google.com/document/d/1ipn-RX2Py1-jAAI_dbc6OdrK1j4Z8jKaya9C8RPyDa4/edit)
-- [Data.gov System Security Plan (SSP) FY21](https://docs.google.com/document/d/11le1yfXjGlk6pOpXryVH4TSJNsSBgp9X/edit)
+- [Data.gov System Security Plan (SSP) FY21](https://docs.google.com/document/d/11le1yfXjGlk6pOpXryVH4TSJNsSBgp9X/edit)(https://drive.google.com/file/d/1p8WkFFcfvOoYOMUs6Xiyt5M0XF2x3Sup/view?usp=drive_link)
 - [Supplemental Service Broker System Security Plan (SSP) FY21](https://docs.google.com/document/d/1SzqVjIDowxtfjWljXDUM8xzO8zzoQPq1/edit?usp=sharing&ouid=113511966954817069922&rtpof=true&sd=true )
 - [Data.gov Incident Response procedures](https://github.com/GSA/datagov-incident-response/blob/master/RESPONSE.md)
 - [Data.gov Contingency Plan procedures](https://github.com/GSA/datagov-incident-response/blob/master/CONTINGENCY.md)
