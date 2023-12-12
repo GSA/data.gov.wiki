@@ -52,29 +52,6 @@ evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 - [X] [Launch Multiple Worker Instances using CeleryExecutor](https://github.com/GSA/data.gov/issues/4542)
 - [ ] [Integrate Login.gov authentication]()
 
-
-## [API](https://github.com/GSA/data.gov/labels/H2.0%2FAPI)
-With the choice to use Airflow as our orchestrator, we are able to leverage [its robust REST API](https://airflow.apache.org/docs/apache-airflow/stable/stable-rest-api-ref.html#section/Overview). 
-
-The API is for public interface with the harvesting system. It will have
-read routes for the harvest sources, jobs (with warnings/errors), 
-and individual records.
-It will have the ability to "request" a harvest job start.
-With authentication, it will allow the following: creating a harvest source,
-updating a harvest source, deleting a harvest source, stopping a job,
-starting a job, and maybe a full pipeline detail (how many in the queue, etc)
-
-- [ ] Develop Read for harvest source
-- [ ] Develop Create for harvest source
-- [ ] Develop Update for harvest source
-- [ ] Develop Delete for harvest source
-- [ ] Develop Read for harvest job
-- [ ] Develop Create for harvest job
-- [ ] Develop Stop (delete) for harvest job (auth)
-- [ ] Develop Create Request for harvest job
-  - publicly available, cannot run 2 in one day
-- [ ] Develop read pipeline queue state
-
 ## [Extract](https://github.com/GSA/data.gov/labels/H2.0%2FExtract)
 The extract process is essentially trying to save the "state" of a harvest
 source at a point in time. It gathers all records (whether from DCAT-US catalog,
@@ -99,6 +76,7 @@ items that have not changed since the last harvest, and we can do a basic no-op.
 - [ ] [Future] Epic plan on DCAT-US at scale
 
 ## [Compare](https://github.com/GSA/data.gov/labels/H2.0%2FCompare)
+
 This comparison is finding out from the extraction, given the source state,
 what needs to change from our production system? It will need to find out
 what items need to be removed from our catalog (delete) if they are no longer
@@ -115,7 +93,7 @@ inconsistently in their order, causing unnecessary updates. In order to be
 most efficient, we'll want to re-arrange/order the metadata such that we
 can use a hash comparison.
 
-- [ ] [Pull whole catalog from s3](https://github.com/GSA/data.gov/issues/4320)
+- [ ] [Pull source catalog from current CKAN](https://github.com/GSA/data.gov/issues/4320)
 - [ ] Define unique key for CSDGM
   - harvest URL? title? Some combo?
   - work with data providers
@@ -133,6 +111,8 @@ to be utilized, we may implement "looser" or strict checks. We will
 utilize official tools and 3rd party tools where possible, as we don't
 own most of the metadata schemas.
 
+**It's possible we don't need validation of other metadata standards at all, and let the transformation throw errors.**
+
 - [ ] [Validation of DCAT-US record](https://github.com/GSA/data.gov/issues/4256)
 - [ ] Validate CSDGM metadata
 - [ ] Validate ISO19115-3
@@ -145,18 +125,19 @@ another. This is a stateless job. We are considering offloading this to
 [mdTranslator](https://github.com/adiwg/mdTranslator), especially with
 respect to geospatial metadata.
 
-- [ ] Implement mdTranslator on cloud.gov
-- [ ] Reach out to mdToolkit team for DCAT-US timeline
+- [ ] [Implement mdTranslator on cloud.gov](https://github.com/GSA/data.gov/issues/4467)
+- [ ] Implement (or validate implementation) of MDTranslator with DCAT-US (current branch work [here](https://github.com/adiwg/mdtranslator/tree/feature/DCAT-US-v1))
+- [ ] Develop mdTranslator reader for ISO19115 (reverse engineered from the [ISO reader](https://github.com/adiwg/mdTranslator/tree/develop/lib/adiwg/mdtranslator/writers/iso19115_3))
 
 ## [Load](https://github.com/GSA/data.gov/labels/H2.0%2FLoad)
-The load will involve loading the record into the remote catalog, an as-yet
-undetermined system. This may involve hitting a CKAN API endpoint, or may be
-dumping records directly into a database (like mongo, elasticsearch, etc).
+The load will involve loading the record into the remote catalog. In the future
+this may be an as-yet undetermined system; the immediate need is to push this to
+the CKAN catalog via the API.
 
-- [ ] Test API load into current catalog codebase
-- [ ] Decide on catalog technology
-- [ ] Define the catalog metadata common schema
-  - non-lossy mdjson, or dcat-us
+- [x] [Test API load into current catalog codebase](https://github.com/GSA/data.gov/issues/4463)
+- [ ] Test API load at scale (1000's of dataset entries)
+Future:
+- [ ] Decide on catalog technology (javascript framework?)
 - [ ] Develop load
 
 
@@ -180,3 +161,25 @@ checks to confirm that we are ready to move over.
 - [ ] Announce to data providers the intention of cutover, impact, and review expectations
 - [ ] Turn off current harvester
 - [ ] Cutover
+
+## [API](https://github.com/GSA/data.gov/labels/H2.0%2FAPI)
+With the choice to use Airflow as our orchestrator, we are able to leverage [its robust REST API](https://airflow.apache.org/docs/apache-airflow/stable/stable-rest-api-ref.html#section/Overview). 
+
+The API is for public interface with the harvesting system. It will have
+read routes for the harvest sources, jobs (with warnings/errors), 
+and individual records.
+It will have the ability to "request" a harvest job start.
+With authentication, it will allow the following: creating a harvest source,
+updating a harvest source, deleting a harvest source, stopping a job,
+starting a job, and maybe a full pipeline detail (how many in the queue, etc)
+
+- [ ] Develop Read for harvest source
+- [ ] Develop Create for harvest source
+- [ ] Develop Update for harvest source
+- [ ] Develop Delete for harvest source
+- [ ] Develop Read for harvest job
+- [ ] Develop Create for harvest job
+- [ ] Develop Stop (delete) for harvest job (auth)
+- [ ] Develop Create Request for harvest job
+  - publicly available, cannot run 2 in one day
+- [ ] Develop read pipeline queue state
