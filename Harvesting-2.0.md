@@ -93,7 +93,9 @@ inconsistently in their order, causing unnecessary updates. In order to be
 most efficient, we'll want to re-arrange/order the metadata such that we
 can use a hash comparison.
 
-- [ ] [Pull source catalog from current CKAN](https://github.com/GSA/data.gov/issues/4320)
+- [ ] [Create Initial Compare Function for DCAT-US](https://github.com/GSA/data.gov/issues/4557)
+
+<!-- - [ ] [Pull source catalog from current CKAN](https://github.com/GSA/data.gov/issues/4320)
 - [ ] Define unique key for CSDGM
   - harvest URL? title? Some combo?
   - work with data providers
@@ -101,7 +103,7 @@ can use a hash comparison.
   - s3 location(s)
 - [ ] [Create list of datasets to add](https://github.com/GSA/data.gov/issues/4322)
 - [ ] [Create list of datasets to update](https://github.com/GSA/data.gov/issues/4323)
-  - test against sorted metadata record hash
+  - test against sorted metadata record hash -->
 
 ## [Validation](https://github.com/GSA/data.gov/labels/H2.0%2FValidate)
 The validation will check a given metadata record for if valid under
@@ -146,7 +148,7 @@ This piece does the cloud setup for our logic features that were created above.
 While we lean towards cloud.gov at the time of this writing, the actual location
 is subject to change. This may involve DB setup, Redis, app deployment, and others.
 
-- [ ] [Infrastructure Diagram](https://github.com/GSA/data.gov/issues/4299)
+- [X] [Infrastructure Diagram](https://github.com/GSA/data.gov/issues/4299)
 - [ ] Define the connection points and infrastructure as code locations
 - [ ] Implement infrastructure in dev
 - [ ] Evaluate scaling capabilities
@@ -163,7 +165,9 @@ checks to confirm that we are ready to move over.
 - [ ] Cutover
 
 ## [API](https://github.com/GSA/data.gov/labels/H2.0%2FAPI)
-With the choice to use Airflow as our orchestrator, we are able to leverage [its robust REST API](https://airflow.apache.org/docs/apache-airflow/stable/stable-rest-api-ref.html#section/Overview). 
+With the choice to use Airflow as our orchestrator, we are able to leverage [its robust REST API](https://airflow.apache.org/docs/apache-airflow/stable/stable-rest-api-ref.html#section/Overview) for querying the state of the ETL pipeline. 
+
+The source config for harvest sources (Harvest Source DB) will be managed elsewhere. Initially, this will just be an Postgres DB that exists in cloud.gov and is connected to via a GUI or the commmand line. Eventually, this will develop into a full-fledged Harvester UI. Tickets for that will be managed at the Harvest UI section
 
 The API is for public interface with the harvesting system. It will have
 read routes for the harvest sources, jobs (with warnings/errors), 
@@ -173,13 +177,16 @@ With authentication, it will allow the following: creating a harvest source,
 updating a harvest source, deleting a harvest source, stopping a job,
 starting a job, and maybe a full pipeline detail (how many in the queue, etc)
 
-- [ ] Develop Read for harvest source
-- [ ] Develop Create for harvest source
-- [ ] Develop Update for harvest source
-- [ ] Develop Delete for harvest source
 - [ ] Develop Read for harvest job
-- [ ] Develop Create for harvest job
+- [ ] Develop Start for harvest job
 - [ ] Develop Stop (delete) for harvest job (auth)
 - [ ] Develop Create Request for harvest job
   - publicly available, cannot run 2 in one day
 - [ ] Develop read pipeline queue state
+
+## [Harvest UI](https://github.com/GSA/data.gov/labels/H2.0%2FUI)
+
+- [ ] Develop Read for harvest source
+- [ ] Develop Create for harvest source
+- [ ] Develop Update for harvest source
+- [ ] Develop Delete for harvest source
