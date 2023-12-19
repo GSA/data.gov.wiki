@@ -42,15 +42,16 @@ The controller will keep state and status of the harvester, and provide interfac
 into the database. This will include starting harvest jobs, tracking changes,
 evaluating if jobs are fully completed, making sure double jobs aren't run, etc.
 
-- [ ] [Harvesting 2.0 Architecture/Diagram](https://github.com/GSA/data.gov/issues/4299)
-- [ ] [Setup external service for S3](https://github.com/GSA/data.gov/issues/4308)
+- [X] [Harvesting 2.0 Architecture/Diagram](https://github.com/GSA/data.gov/issues/4299)
 - [X] [Setup external service for Postgres](https://github.com/GSA/data.gov/issues/4332)
 - [X] [Setup external service for Redis](https://github.com/GSA/data.gov/issues/4333)
-- [ ] [Setup interface for S3](https://github.com/GSA/data.gov/issues/4335)
 - [X] [Configure LocalExecutor for Baseline](https://github.com/GSA/data.gov/issues/4511)
 - [X] [Configure CeleryExecutor for Comparison](https://github.com/GSA/data.gov/issues/4539)
 - [X] [Launch Multiple Worker Instances using CeleryExecutor](https://github.com/GSA/data.gov/issues/4542)
+- [ ] [Configure S3 to store Airflow Logs](https://github.com/GSA/data.gov/issues/4470)
 - [ ] [Integrate Login.gov authentication]()
+<!-- - [ ] [Setup external service for S3](https://github.com/GSA/data.gov/issues/4308)
+- [ ] [Setup interface for S3](https://github.com/GSA/data.gov/issues/4335) -->
 
 ## [Extract](https://github.com/GSA/data.gov/labels/H2.0%2FExtract)
 The extract process is essentially trying to save the "state" of a harvest
@@ -94,6 +95,7 @@ most efficient, we'll want to re-arrange/order the metadata such that we
 can use a hash comparison.
 
 - [ ] [Create Initial Compare Function for DCAT-US](https://github.com/GSA/data.gov/issues/4557)
+- [ ] [Future] Tune compare based on results from baseline
 
 <!-- - [ ] [Pull source catalog from current CKAN](https://github.com/GSA/data.gov/issues/4320)
 - [ ] Define unique key for CSDGM
@@ -128,7 +130,9 @@ another. This is a stateless job. We are considering offloading this to
 respect to geospatial metadata.
 
 - [ ] [Implement mdTranslator on cloud.gov](https://github.com/GSA/data.gov/issues/4467)
+- [ ] [Integrate MDTranslator into Datagov Harvesting Logic](https://github.com/GSA/data.gov/issues/4565)
 - [ ] Implement (or validate implementation) of MDTranslator with DCAT-US (current branch work [here](https://github.com/adiwg/mdtranslator/tree/feature/DCAT-US-v1))
+- [ ] [Transform FGDC source to DCAT-US](https://github.com/GSA/data.gov/issues/4564)
 - [ ] Develop mdTranslator reader for ISO19115 (reverse engineered from the [ISO reader](https://github.com/adiwg/mdTranslator/tree/develop/lib/adiwg/mdtranslator/writers/iso19115_3))
 
 ## [Load](https://github.com/GSA/data.gov/labels/H2.0%2FLoad)
