@@ -57,12 +57,20 @@ each other.
 
 ## Space organization
 
-We have four spaces:
+We have 12 spaces:
 
-- management
 - development
+- development-egress
+- development-ssb
+- development-ssb-egress
 - staging
+- staging-egress
+- management-staging
+- management-staging-egress
 - prod
+- management-egress
+- management
+- prod-egress
 
 Each space should have a ci-deployer service.
 
