@@ -49,6 +49,7 @@ Run cf command `cf env catalog-admin` to get the credential value for service `c
 ```
 {
   "CKAN___BEAKER__SESSION__SECRET": "[...]",
+  ...
   "SAML2_PRIVATE_KEY": "LS0[...]0tLQo="
 }
 ```
