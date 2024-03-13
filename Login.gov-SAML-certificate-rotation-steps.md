@@ -6,7 +6,7 @@ The login.gov SAML certificate needs to rotated every year by updating the IdP m
 
 # Steps to update IdP and SP certificates in different environments:
 
-## To update IdP metadata:
+## Update IdP metadata:
 Download lastest IdP metadata, for example, for the year of 2021 metadata rotation, the endpoints are https://idp.int.identitysandbox.gov/api/saml/metadata2021 for login.gov sandbox IdP, or https://secure.login.gov/api/saml/metadata2021 for login proudction IdP. Replace the IdP metadata XML for each app at:
 
 - **Catalog (local docker)** uses `ckan/saml2/idp.xml`
@@ -19,8 +19,8 @@ Download lastest IdP metadata, for example, for the year of 2021 metadata rotati
 - **Inventory** uses `config/login.production.idp.xml`
 
 
-## To renew CKAN app SP certificates [Optional]: 
-### To renew CKAN app SP certificates for 1 year:
+## Renew CKAN app SP certificates [Optional]: 
+### Renew CKAN app SP certificates for 1 year:
 Run command
 ```
 $ openssl req -x509 -nodes -newkey rsa:4096 -keyout mykey.pem -out mycert.pem -days 365 -config <(
@@ -44,7 +44,29 @@ EOF
 ```
 Replace the CN value `[domain-name-for-service-provider]` with the corresponding domain names of the apps, so that the certificates are recognizable. This command will generate two files: `mykey.pem` as the private key and `mycert.pem` as the public certificate.
 
-### To update SP certificates for cloud.gov apps:
+### Update SP public certificate on the login.gov dashboard
+We have three **Active** apps and four **Inactive** apps on sandbox login.gov dashboard:
+
+* Active [Catalog (local docker)](https://dashboard.int.identitysandbox.gov/service_providers/1297)
+* Active [Catalog (development)](https://dashboard.int.identitysandbox.gov/service_providers/1405)
+* Inactive [Catalog (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1412)
+* Inactive [Catalog](https://dashboard.int.identitysandbox.gov/service_providers/1413)
+* Active [Inventory (development)](https://dashboard.int.identitysandbox.gov/service_providers/1381)
+* Inactive [Inventory (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1354)
+* Inactive [Inventory](https://dashboard.int.identitysandbox.gov/service_providers/1355)
+
+Remove the existing certificate and choose to upload file `mycert.pem` to have the app updated with the new public certificate. Changes made to Active apps take effect right away. The inactive ones need to be promoted to login.gov production via [change requests](https://developers.login.gov/production/#changes-to-production-applications). You can chat in [Slack channel #login-partner-support](https://gsa-tts.slack.com/archives/CG64NU5C7) for your  request status update. Be aware that the promoting process is manual and error prone. Be very explicit about what values have been changed in which fields, since login.gov support is doing manual updating on the web UI. In most cases we only update the public certificate. Make sure to mention the old cert need to removed first, then add the new cert.
+
+In the change request form, choose `General Services Administration` as Agency. Choose the following as Application names. The `FCS` in the names is there for legacy reason and they have to match what we have as the Signed Interagency Agreement (IAA) names. 
+- `Catalog@FCS (staging)`
+- `Data.gov Catalog` 
+- `Inventory@FCS (staging)`
+- `Data.gov Inventory` 
+
+### Save to SP certiciates to team google drive. 
+Location: [DatagovDevSecOps > secrets](https://drive.google.com/drive/u/1/folders/1VguFPRiRb1Ljnm_6UShryHWDofX0xBnU). The files are version controlled. Upload the certificate files as new version. This should be done before the next step so that other team members have access to the certificates to perform the next step. 
+
+### Update SP certificates for cloud.gov apps:
 Run cf command `cf env catalog-admin` to get the credential value for service `catalog-secrets`. It is `cf env inventory` for `inventory-secrets`. For example
 ```
 {
@@ -59,26 +81,13 @@ Run shell command `base64 -w 0 mykey.pem > key-encoded.txt` to encode the privat
 
 Run cf command `cf uups catalog-secrets -p secrets.json` to update the cf service `catalog-secrets`. Restart the catalog-admin app to pick up the updated `SAML2_PRIVATE_KEY` value.
 
-These steps need to be done 6 times to complete private key update for all apps `Catalog` and `Inventory` in cf spaces `development`, `staging` and `prod`. There is no need to update public certificate in the code. The generic [placeholder text](https://github.com/GSA/catalog.data.gov/blob/beb6eaf8d7490b675a77a6ea1812cd2ee5902eff/vars.prod.yml#L24-L27) is working fine. 
+These steps need to be done 6 times to complete private key update for all apps `Catalog` and `Inventory` in cf spaces `development`, `staging` and `prod`. There is no need to update public certificate in the code. The generic [placeholder text](https://github.com/GSA/catalog.data.gov/blob/beb6eaf8d7490b675a77a6ea1812cd2ee5902eff/vars.prod.yml#L24-L27) is working fine.
 
-### To update SP public certificate on the login.gov dashboard
-We have three **Active** apps and four **Inactive** apps on sandbox login.gov dashboard:
-
-* Active [Catalog (local docker)](https://dashboard.int.identitysandbox.gov/service_providers/1297)
-* Active [Catalog (development)](https://dashboard.int.identitysandbox.gov/service_providers/1405)
-* Inactive [Catalog (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1412)
-* Inactive [Catalog](https://dashboard.int.identitysandbox.gov/service_providers/1413)
-* Active [Inventory (development)](https://dashboard.int.identitysandbox.gov/service_providers/1381)
-* Inactive [Inventory (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1354)
-* Inactive [Inventory](https://dashboard.int.identitysandbox.gov/service_providers/1355)
-
-Remove the existing certificate and choose to upload file `mycert.pem` to have the app updated with the new public certificate. Changes made to Active apps take effect right away. The inactive ones need to be promoted to login.gov production via [change requests](https://developers.login.gov/production/#changes-to-production-applications). You can chat in [Slack channel #login-partner-support](https://gsa-tts.slack.com/archives/CG64NU5C7) for your  request status update. Be aware that the promoting process is manual and error prone. Be very explicit about what values have been changed in which fields, since login.gov support is doing manual updating on the web UI. In most cases we only update the public certificate. Make sure to mention the old cert need to removed first, then add the new cert. 
+This step has to be done together with login.gov dashboard certificate update. If one is done without the other, it means down time for the app login function. So when login.gov support notifies the task has been scheduled/resolved, it is time to do this step. 
 
 ### To update SP certificates for local docker Catalog app:
 SP certificates go to `ckan/saml2/pki/mycert.pem` and `ckan/saml2/pki/mykey.pem`.
 
-### Save to SP certiciates to team google drive. 
-Location: [DatagovDevSecOps > secrets](https://drive.google.com/drive/u/1/folders/1VguFPRiRb1Ljnm_6UShryHWDofX0xBnU). The files are version controlled. Upload the certificate files as new version. 
 
 # Other thoughts
 1. Once an app gets promoted to login.gov production server, we lost access to manage it, so any change including SP public certificate change needs to go through login.gov supporting channel. This might get improved in the future when login.gov production server supports developer self-management.
