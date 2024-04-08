@@ -159,7 +159,9 @@ cf t -s prod && cf env catalog-web | grep solr -C 2 | grep "uri\|solr_follower_i
 
 - Examine the Solr Memory Utilization Graph to catch any abnormal incidences.
 
-- Log in to `tts-jump` AWS account with role `SSBDev@ssb-production`, on log in `account` is *ssb-production* and `role` is *SSBDev*, go to custom [SolrAlarm dashboard](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#dashboards:name=CatalogProdSolr;start=PT72H) to see the graph for the past 72 hours. There should not be any Solr instance that has MemoryUtilization go above 90% threshold without getting restarted. Each Solr should not restart too often (more than a few times a week)
+- Log in to `tts-jump` AWS account* and switch role to `SSBDev`, go to custom [SolrAlarm dashboard](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#dashboards:name=CatalogProdSolr;start=PT72H) to see the graph for the past 72 hours. There should not be any Solr instance that has MemoryUtilization go above 90% threshold without getting restarted. Each Solr should not restart too often (more than a few times a week)
+
+* for help logging into AWS, see troubleshooting below
 
 # Monthly
 
@@ -247,3 +249,5 @@ When DB-Solr-Sync job reports: `N packages without harvest_object need to be man
 
 4. After the above steps are run, the count of running the dryrun task again _should_ be 0.
 
+## AWS login
+1. For more info on logging in to AWS, visit this Google Drive document: https://docs.google.com/document/d/1mwASz1SDiGcpbeSTTILrliDsUKzg1mjy2u11JmvFW2k/edit?usp=sharing
