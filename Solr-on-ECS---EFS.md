@@ -25,3 +25,22 @@ cf update-service catalog-solr -c "\
     "efsProvisionedThroughput": unchanged
 }
 ```
+
+
+
+# Solr Credential Rotation
+This guide details how to reset credentials (username and password) for Solr services bound to CKAN applications. These credentials have admin privileges, so it's crucial to reset them if compromised.
+
+## Finding Solr Service Information:
+
+Identify Solr Service Details: Use the `cf env APP-NAME` command for each CKAN application (catalog-web, catalog-gather, catalog-fetch, catalog-admin, inventory). This will reveal Solr service information, including the ECS task name, leader and follower URLs, and current username/password.
+
+## Resetting Credentials:
+
+- **Unbind and Rebind Service**: To generate new credentials for an app, use `cf unbind-service APP-NAME SOLR-SERVICE-NAME` followed by `cf bind-service APP-NAME SOLR-SERVICE-NAME`. This unbinds and then rebinds the service, providing fresh credentials.
+
+- **Create Username List**: Compile a list of usernames currently used by all CKAN applications to access the Solr service.
+
+- **Identify Initial Credentials**: Locate the initial username and password for each Solr service. You can find these embedded within the command script of the `solr-admin-init` service task definition in the AWS ECS console (accessible through your AWS SSB account). Add this one to the compiled list.
+
+- **Delete Unused Users**: Access each Solr service URL and log in to the Solr console. Navigate to the "Security" tab and delete any user not included in your compiled list.
