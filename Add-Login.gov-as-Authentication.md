@@ -85,7 +85,7 @@ upload file `public.crt` to have the app updated with the new public certificate
 
 
 ### Save to SP certiciates to team google drive. 
-Location: [DatagovDevSecOps > secrets](https://drive.google.com/drive/u/1/folders/xxxx). The files are version controlled. Upload the certificate files as new version. This should be done before the next step so that other team members have access to the certificates to perform the next step. 
+Location: [DatagovDevSecOps > secrets](https://drive.google.com/drive/u/0/folders/1VguFPRiRb1Ljnm_6UShryHWDofX0xBnU). The files are version controlled. Upload the certificate files as new version. This should be done before the next step so that other team members have access to the certificates to perform the next step. 
 
 ### Update SP certificates for cloud.gov apps:
 
