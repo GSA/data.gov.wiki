@@ -4,7 +4,7 @@ This guide provides step-by-step instructions on how to integrate Login.gov as t
 # Prerequisites
 
 * A Flask application with API routes.
-* A Login.gov account and access to the Login.gov Developer Dashboard.
+* A Login.gov account and access to the [Login.gov Developer Dashboard](https://dashboard.int.identitysandbox.gov/).
 * Python 3.6+ and Flask installed.
 * requests library for handling HTTP requests.
 
@@ -13,14 +13,14 @@ This guide provides step-by-step instructions on how to integrate Login.gov as t
 ## Register Your Application with Login.gov:
 * Log in to the Login.gov Developer Dashboard.
 * Register a new application and obtain the following credentials:
-```
-Client ID
-Client Secret
-Authorization Endpoint
-Token Endpoint
-User Info Endpoint
-```
-* Set the redirect URI t* o a route in your Flask application that will handle the OAuth callback. For example, https://yourapp.com/callback.
+   ```
+   Client_ID
+   Issuer
+   Auth_URL
+   Token_URL
+   REDIRECT_URI
+   ```
+* Set the redirect URI to a route in your Flask application that will handle the OAuth callback. 
 
 
 ## Install Required Packages: 
@@ -31,8 +31,25 @@ In your Flask application, add the necessary configuration for Login.gov.
 
 
 ## Update the Flask Application
+```
+@app.route('/login')
+def login():
+    ...
+
+@app.route('/callback')
+def callback():
+    ...
+```
 
 ## Secure Your API Routes
+```
+def login_required(f):
+    ...
+
+@app.route('/api/data')
+@login_required
+
+```
 
 ## Update key
 
@@ -64,7 +81,7 @@ Replace the CN value `[domain-name-for-service-provider]` with the corresponding
 Add apps on sandbox login.gov dashboard:
 
 
-upload file `mycert.pem` to have the app updated with the new public certificate. Changes made to Active apps take effect right away. 
+upload file `public.crt` to have the app updated with the new public certificate. Changes made to Active apps take effect right away. 
 
 
 ### Save to SP certiciates to team google drive. 
