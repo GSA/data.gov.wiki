@@ -89,8 +89,6 @@ Location: [DatagovDevSecOps > secrets](https://drive.google.com/drive/u/0/folder
 
 ### Update SP certificates for cloud.gov apps:
 
-In the code, replace the [placeholder text](https://github.com/GSA/catalog.data.gov/blob/beb6eaf8d7490b675a77a6ea1812cd2ee5902eff/vars.prod.yml#L24-L27) the public certificates.
-
 Run cf command `cf env datagov-harvest` to get the credential value for service `datagov-harvest-secrets`. For example
 ```
 {
@@ -109,13 +107,12 @@ These steps need to be done 3 times to complete private key update for app in cf
 
 This step has to be done together with login.gov dashboard certificate update. If one is done without the other, it means down time for the app login function. So when login.gov support notifies the task has been scheduled/resolved, it is time to do this step. 
 
-### To update SP certificates for local docker Catalog app:
-certificates go to `.env`.
+### To update SP certificates for local docker app:
+private certificates go to `.env` file.
 
 
-# Other thoughts
+# Others
 1. Once an app gets promoted to login.gov production server, we lost access to manage it, so any change including SP public certificate change needs to go through login.gov supporting channel. This might get improved in the future when login.gov production server supports developer self-management.
-2. For local docker and development SP certificates, it is OK to give it a longer expiry date, say 10 years.
-3. Production CKAN applications should NOT use login.gov sandbox environment. Sandbox has no ATO, is not cleared for official use.
+2. Production CKAN applications should NOT use login.gov sandbox environment. Sandbox has no ATO, is not cleared for official use.
 # 
 
