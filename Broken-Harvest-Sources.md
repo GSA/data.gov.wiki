@@ -8,3 +8,4 @@
 | Toxics Release Inventory Metadata | https://edg.epa.gov/data/PUBLIC/OEI/METADATA/TRI.json | 9 | 404 | 2023-07-21 |
 | New Mexico Resource Geographic Information System (NM RGIS) | http://rgismetadata.unm.edu/19115/collections/ | 5459 | ![image](https://user-images.githubusercontent.com/85196563/224431613-1fa23fec-6d3b-47ef-aed7-9e60bde39698.png). Changed to manual from weekly| 2021-02-25 |
 | BLS Data | https://www.bls.gov/data.json | 31 | ![image](https://user-images.githubusercontent.com/85196563/232075498-95efb494-5e43-45e1-8a2c-4236457db616.png) | 2023-04-06 |
+| Hartford Data.json | https://data.hartford.gov/data.json | 66 | Socrata/tyler tech has no entry of this | 2024-07-26 |
