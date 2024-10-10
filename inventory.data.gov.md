@@ -67,6 +67,19 @@ cf tail -f -t log inventory| grep some-task-name
 
 In case there is an error in step 2 complaining the email address has been used by another registered user, check the email in the user table in the DB. If it belongs to a deleted user, the user has to be set active with a DB query.
 
+### Updating a User
+In case a user exists but in a deleted state, you can use api to reactivate the user. 
+
+#### exam the user:
+```
+curl -H "Authorization: <your-token>" -s https://inventory.data.gov/api/action/user_show?id=david-davis | jq
+```
+
+#### reactivate the user
+```
+curl -H "Authorization: <your-token>" -X POST https://inventory.data.gov/api/action/user_patch -d '{"id": "david-davis", "state": "active"}'
+```
+
 ## Alert conditions
 
 ## Health Checks
