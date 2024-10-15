@@ -65,19 +65,19 @@ cf tail -f -t log inventory| grep some-task-name
 ```
 3. Log into Inventory web UI, go to the Agency's organization page and add user as an Editor.
 
-In case there is an error in step 2 complaining the email address has been used by another registered user, check the email in the user table in the DB. If it belongs to a deleted user, the user has to be set active with a DB query.
+In case there is an error in step 2 complaining the username is taken, or the email address has been used by another registered user, and you can't find the user on the UI, it means the user is in a deleted state, use the following steps to reactivate it. You need to know the username to do it. If you only know the email address, you will have to run DB queries to find the username.
 
 ### Updating a User
-In case a user exists but in a deleted state, you can use api to reactivate the user. 
+In case a user exists but in a deleted state, you can use api to reactivate the user, assuming the username is `some-user-name`.
 
 #### exam the user:
 ```
-curl -H "Authorization: <your-token>" -s https://inventory.data.gov/api/action/user_show?id=david-davis | jq
+curl -H "Authorization: <your-token>" -s https://inventory.data.gov/api/action/user_show?id=some-user-name | jq
 ```
 
 #### reactivate the user
 ```
-curl -H "Authorization: <your-token>" -X POST https://inventory.data.gov/api/action/user_patch -d '{"id": "david-davis", "state": "active"}'
+curl -H "Authorization: <your-token>" -X POST https://inventory.data.gov/api/action/user_patch -d '{"id": "some-user-name", "state": "active"}'
 ```
 
 ## Alert conditions
