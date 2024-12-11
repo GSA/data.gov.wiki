@@ -118,3 +118,14 @@ cf rs ${app_name}
 ## Onboarding Training
 
 To get a feel for the various things that we use to get an app running on cloud.gov, we suggest you manually deploy either [catalog.data.gov](https://github.com/gsa/catalog.data.gov#deploying-to-cloudgov) or [inventory-app](https://github.com/gsa/inventory-app#deploying-to-cloudgov). This will require using a docker SOLR application instead of the provisioned service (when doing in a sandbox), as the provisioned service is custom created for data.gov. To deploy via docker as a separate app, see notes [here](https://github.com/gsa/catalog.data.gov/tree/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f#deploying-to-cloudgov) and [previous manifest file](https://github.com/GSA/catalog.data.gov/blob/93eeb9d37e517bdedf66e6d8a9a8c3fd95ed038f/manifest.yml#L4-L8).
+
+## Upload to cloud.gov s3
+To upload to any s3 bucket provisioned by cloud.gov, you need to get the specific credentials in your shell. We've repurposed a [script](https://github.com/GSA/datagov-ssb/blob/main/s3creds.sh) from datagov-ssb to do just that.
+
+* Copy the generate-s3-creds script at [datagov-helper-scripts](https://docs.google.com/document/d/1LYfrxkvp1E5fQRN7lyffJ2Ei7G7TLchHq_rNVecEkQU/edit?tab=t.0#heading=h.uzdqcbjkevia) to a local file
+* Make it an executable shell script
+* Run it in a shell with an active cloud.gov cf token, and pass the appropriate service-instance and service-key as arguments:
+  * Ex. `./name-of-script.sh static-site-images datagov`
+* Copy the environment variables it outputs and paste them back into your shell.
+* You should now have access to the s3 bucket and should be able to perform aws cli s3 operations:
+  * Ex. ```for i in `ls ~/Desktop/s3-uploads`; do aws s3 cp $i s3://${BUCKET_NAME}; done;```
