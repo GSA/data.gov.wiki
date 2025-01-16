@@ -44,8 +44,8 @@ Without manually adding a publisher to an org, no publisher will appear in the d
 
 1. Open https://github.com/GSA/inventory-app/blob/main/config/data/inventory_publishers.csv and click `Edit this file`
 2. For a brand new org, add a row in the correct alphabetical spot
-    1. The first column should be the `org-url-id`, followed by the `Full Text Name of Main Org`, followed by (optionally) `Name of Sub-org` OR `Additional Publishers Desired in the Org`, comma-separated, and ending with `,,,,`
-    2. Examples: `nrel-gov,Department of Energy,National Renewable Energy Laboratory,,,,` OR `state-gov,Department of State,,,,,` OR `department-of-energy,Department of Energy,Office of Nuclear Energy,Idaho National Laboratory,,,`
+    1. The first column should be the `org-url-id`, followed by the `Full Text Name of Main Org`, followed by (optionally) `Name of Sub-org` OR `Additional Publishers Desired in the Org`, comma-separated, and ending with the number of commas correlating to the amount of csv header field left blank. There are 7 fields possible in the header: `organization,publisher,publisher_1,publisher_2,publisher_3,publisher_4,publisher_5`
+    2. Examples: `nrel-gov,Department of Energy,National Renewable Energy Laboratory,,,,` has 4 ending commas because there are 3 fields used, `state-gov,Department of State,,,,,` has 5 ending commas because there are 2 fields used, and `department-of-energy,Department of Energy,Office of Nuclear Energy,Idaho National Laboratory,,,` has 3 ending commas because it has 4 fields used.
 3. For an existing org, add a row that adds the new Publisher in the correct column of the hierarchy
 4. Create a Pull Request  (similar to https://github.com/GSA/inventory-app/pull/469)
 5. Add a team member (or the whole team) as a reviewer. Once the PR is merged, then an automated deployment of this csv occurs (after deployment). You can verify the deployment in [GitHub Actions](https://github.com/GSA/inventory-app/actions/workflows/update_publishers.yml).
@@ -58,7 +58,7 @@ Of note, any org (even a sub-org) in the inventory will need its own row with a 
 2. Fill out the `Name`, `Description`, and `Image` fields
     1. If the org name is long, consider manually changing the URL to a shorter, logical string. Example: `Agricultural Research Service, Department of Agriculture` becomes inventory.data.gov/organization/ars-usda-gov
 3. Save the org
-4. If the new org is a sub-org of a larger agency/organization (meaning when the larger/main org exports a data.json file, the application will pull the data.json from the sub-org inventory and incorporate it into the final output), navigate to the **main** org page and click `Admin` 
+4. If the new org is a sub-org of a parent agency/organization (meaning when the parent org exports a data.json file, the application will pull the data.json from the sub-org inventory and incorporate it into the final output), navigate to the **parent** org page and click `Admin` 
 5. On main org `admin` page, either add a key of `sub-agencies` in the custom fields and add a `value` or edit the `value` field if the key already exists.
     1. The value formatting should follow `org-url-id` and be comma-separated, such as `olm-doe,fossil-energy,cfo-energy-gov`
 
