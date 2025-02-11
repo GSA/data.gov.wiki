@@ -12,8 +12,8 @@ Team members are required to read these. In some cases, they describe essential 
 - [Code of Conduct](https://github.com/GSA/open-source-policy/blob/master/CODE_OF_CONDUCT.md)
 - [CONTRIBUTING](https://github.com/GSA/data.gov/blob/develop/CONTRIBUTING.md)
 - [Data.gov Account Management policy](https://docs.google.com/document/d/1ipn-RX2Py1-jAAI_dbc6OdrK1j4Z8jKaya9C8RPyDa4/edit)
-- [Data.gov System Security Plan (SSP) FY22](https://drive.google.com/drive/folders/1ARXIm6cxk0K0Ucxg99jNnETEeo9T5LPt?usp=drive_link)
-- [Supplemental Service Broker System Security Plan (SSP) FY21](https://docs.google.com/document/d/1SzqVjIDowxtfjWljXDUM8xzO8zzoQPq1/edit?usp=sharing&ouid=113511966954817069922&rtpof=true&sd=true )
+- [Data.gov System Security Plan (SSP) FY24](https://docs.google.com/document/d/1CofqNr-cd9GEmdrB4gf9dSd7GjHwcW5G3-3K1n4bTaY/edit?usp=drive_link)
+- [Supplemental Service Broker System Security Plan (SSP) FY24](https://docs.google.com/document/d/1iuzaawcEjA4rooyNEP75NsRCfmm2SeJK/edit?usp=drive_link&ouid=107582970196809066467&rtpof=true&sd=true )
 - [Data.gov Incident Response procedures](https://github.com/GSA/datagov-incident-response/blob/master/RESPONSE.md)
 - [Data.gov Contingency Plan procedures](https://github.com/GSA/datagov-incident-response/blob/master/CONTINGENCY.md)
 - [Before You Ship guide](https://before-you-ship.18f.gov/)
@@ -32,7 +32,7 @@ These resources are _optional_ but helpful background reading. Knowing these exi
   - [www.data.gov](https://github.com/GSA/datagov-website)
   - [resources.data.gov](https://github.com/GSA/resources.data.gov) is a repository of resources for agencies running enterprise data inventories.
 - The [Runbook](https://github.com/GSA/data.gov/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
-- [Kanban board](https://app.zenhub.com/workspaces/datagov-devsecops-579a2532d1d6ea9c3fcf5cfa/board) used for planning and tracking work.
+- [Kanban board](https://github.com/orgs/GSA/projects/11) used for planning and tracking work.
 - [Data.gov Team Drive](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA) is the main drive we use for sharing non-sensitive documents.
 - [CKAN Multi-tenant Drive](https://drive.google.com/drive/folders/0ALb0g1S27SJPUk9PVA) used for the CKAN multi-tenant (ckan-cloud) project.
 - [Data.gov DevSecOps Drive](https://drive.google.com/drive/folders/1Ac1dUmzTLTsDv8A8TSyLzrXo1a7hm4NF).
