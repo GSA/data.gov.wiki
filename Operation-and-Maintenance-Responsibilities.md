@@ -97,9 +97,9 @@ Issues are automatically created in the following cases and need to be triaged:
 
 Pull Requests are automatically created for Snyk Scans for Catalog and Inventory.
 
-## Complete O&M Event Reports as Necessary
+## Complete O&M Event Notes as Necessary
 
-Our O&M rotation takes notes in those weekly issues about what they have dealt with. Sometimes events occur that are more than just routine. To help with learning how to efficiently respond to future events, we take notes in the [O&M Events Reports Page](https://github.com/GSA/data.gov/wiki/Operation-and-Maintenance-Event-Notes).
+Our O&M rotation takes notes in those weekly issues about what they have dealt with. Sometimes events occur that are more than just routine. To help with learning how to efficiently respond to future events, we take notes in the [O&M Events Notes](https://github.com/GSA/data.gov/wiki/Operation-and-Maintenance-Event-Notes).
 
 # Weekly
 
