@@ -6,7 +6,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 ## Operating procedures
 
 - [[Operation and Maintenance Responsibilities]]
-- - [[Operation and Maintenance Event Notes]]
+  - [[Operation and Maintenance Event Notes]]
 - [[Data.gov Mission and Strategy]]
 - [[Runbook]]
 - [[Slack]]
