@@ -101,12 +101,12 @@ In case a user exists but in a deleted state, you can use api to reactivate the 
 
 #### exam the user:
 ```
-curl -H "Authorization: <your-token>" -s https://inventory.data.gov/api/action/user_show?id=some-user-name | jq
+curl -H "X-CKAN-API-Key: <your-token>" -s https://inventory.data.gov/api/action/user_show?id=some-user-name | jq
 ```
 
 #### reactivate the user
 ```
-curl -H "Authorization: <your-token>" -X POST https://inventory.data.gov/api/action/user_patch -d '{"id": "some-user-name", "state": "active"}'
+curl -H "X-CKAN-API-Key: <your-token>" -X POST https://inventory.data.gov/api/action/user_patch -d '{"id": "some-user-name", "state": "active"}'
 ```
 
 ## Alert conditions
