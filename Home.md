@@ -22,7 +22,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 ## Harvesting 2.0
 
 - [[Harvesting-2.0]]
-
+- [[Add Login.gov as Authentication]]
 
 ## Project/team
 
