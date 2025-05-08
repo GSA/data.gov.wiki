@@ -96,6 +96,22 @@ cf tail -f -t log inventory| grep some-task-name
 
 In case there is an error in step 2 complaining the username is taken, or the email address has been used by another registered user, and you can't find the user on the UI, it means the user is in a deleted state, use the following steps to reactivate it. You need to know the username to do it. If you only know the email address, you will have to run DB queries to find the username.
 
+### Deleting a User
+
+To delete a user, use the following order of operations:
+
+1. In the UI, visit https://inventory.data.gov/user/ and find the user name via search 
+2. Click the `Organizations` tab in the user's profile
+3. Open each organization the member belongs to in a new tab
+4. Click `Admin` and then the `Members` tab in the respective org pages
+5. Click the red `x` to delete the user from the org
+6. After all orgs have the user removed, return to the user profile page and click `Manage`
+7. Scroll to the bottom of the page and select `Delete`
+
+The main thing to remember is to make sure the user has been removed from the organization before the user is individually deleted.
+
+Alternatively, if it is not known the user has been separated from government altogether, the user can be removed from the orgs but remain in CKAN with no edit or viewing permissions. This makes it easier to re-add the user to orgs in the case they reply requesting access at some point.
+
 ### Updating a User
 In case a user exists but in a deleted state, you can use api to reactivate the user, assuming the username is `some-user-name`.
 
