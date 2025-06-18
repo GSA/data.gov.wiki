@@ -88,7 +88,9 @@ View the username and password to add as a CI secret for deploying.
 
 We typically store secrets necessary for an application in a [User Provided Service](https://docs.cloudfoundry.org/devguide/services/user-provided.html#overview). If necessary, they will typically be named `${app_name}-secrets`, with a different user-provided-service for each application and each environment.
 
-If you are creating a user-provided-service for the first time, follow the documentation to either provide a JSON file or simply provide the keys and input values via the command prompt. You'll need to bind the secrets to the service across each space; the simplest way is usually to add it to the services list in the manifest file (but can be done manually)
+If you are creating a user-provided-service for the first time, follow the documentation to either provide a JSON file or simply provide the keys and input values via the command prompt. You'll need to bind the secrets to the service across each space; the simplest way is usually to add it to the services list in the manifest file (but can be done manually).
+
+If you are updating a certificate, please follow the instructions here: https://github.com/GSA/data.gov/wiki/Add-Login.gov-as-Authentication#update-key
 
 If you are updating a user-provided-service, we need to get the current configuration and change only the parts that we want/need. To find what the current user-provided-service looks like, run `cf env ${app_name}`. It should appear in the VCAP_SERVICES JSON object, something like `${app_name}-secrets`. Copy the `credentials` JSON object part, and place it in a temporary local file (usually `secrets.json` is git ignored). Edit this file (add, update, remove, etc) until the object is correct. Then, use `cf uups ${app_name}-secrets -p /path/to/file` to update the configuration. Remember this will need to be done for each application and space separately (use `cf target -s <development, staging, prod>` to change space), and the temporary JSON file should be removed once the updates are done and confirmed.
 
