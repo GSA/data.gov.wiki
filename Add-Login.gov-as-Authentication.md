@@ -89,6 +89,8 @@ Location: [DatagovDevSecOps > secrets](https://drive.google.com/drive/u/0/folder
 
 ### Update SP certificates for cloud.gov apps:
 
+General secret management documentation can be found [here](https://github.com/GSA/data.gov/wiki/cloud.gov#secrets-management).
+
 Run cf command `cf env datagov-harvest` to get the credential value for service `datagov-harvest-secrets`. For example
 ```
 {
