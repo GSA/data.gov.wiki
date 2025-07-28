@@ -7,6 +7,7 @@ Use the navigation on the right to find resources. We've highlighted a few resou
 
 - [[Operation and Maintenance Responsibilities]]
   - [[Operation and Maintenance Event Notes]]
+  - [[Harvest O&M and Debugging]]
 - [[Data.gov Mission and Strategy]]
 - [[Runbook]]
 - [[Slack]]
