@@ -15,3 +15,29 @@ These jobs should be examined more carefully. It is possible (actually fairly li
 If there are discrepancies in the job counts (either more or less on CKAN than in the harvester), the sync job should be run immediately (details TBD). Likely there are things that need to be updated.
 
 After any sync up process is complete, an evaluation should be done to decide if there is a need to kick off a re-harvest (is the next scheduled harvest far out/nonexistent? How many changes are there normally?).
+
+## Harvest API
+
+The Harvest API gives us a lot of power to be able to find, classify, and debug various issues.
+The routes are created [here](https://github.com/GSA/datagov-harvester/blob/main/app/routes.py#L1347-L1390), but can be a bit confusing to parse.
+Each of our 6 object types (organizations, harvest_sources, harvest_jobs, harvest_records, harvest_job_errors, and harvest_record_errors) is queryable.
+The following simple options are available:
+
+- `page`: the page number you want to extract
+- `per_page`: the number of records per page you want to pull
+- `paginate`: if you want to utilize pagination or not, defaults to true
+- `count`: if you want to get just the count of results, and not the results themselves
+
+The next are more complicated ways to filter or order the data:
+
+- `order_by`: the field(s) you want to be ordered by
+- `facets`: a custom "where" type filtering that is safe from SQL injection but allows various comparison.
+
+The `facets` filter can include multiple evaluations, such as finding error records that were created between a start and end time:
+https://harvest.data.gov/harvest_record_errors/?facets=date_created%20gt%202025-08-21T22:00:00,%20date_created%20lt%202025-08-21T23:59:59
+
+You can also use ilike_op to search for certain strings: https://harvest.data.gov/harvest_record_errors/?facets=message%20ilike_op%20failed%25
+
+You shouldn't need to quote anything in the facets field. The full list of operators can be seen [here](https://github.com/sqlalchemy/sqlalchemy/blob/main/lib/sqlalchemy/sql/operators.py#L2028).
+
+Please add more useful examples of queries of the H2.0 system here as they are discovered and/or used!
