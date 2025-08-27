@@ -41,3 +41,5 @@ You can also use ilike_op to search for certain strings: https://harvest.data.go
 You shouldn't need to quote anything in the facets field. The full list of operators can be seen [here](https://github.com/sqlalchemy/sqlalchemy/blob/main/lib/sqlalchemy/sql/operators.py#L2028).
 
 Please add more useful examples of queries of the H2.0 system here as they are discovered and/or used!
+
+- [Harvest jobs with more than 10 errors](https://harvest.data.gov/harvest_jobs/?facets=records_errored%20gt%2010)
