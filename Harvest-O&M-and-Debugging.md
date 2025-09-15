@@ -43,3 +43,4 @@ You shouldn't need to quote anything in the facets field. The full list of opera
 Please add more useful examples of queries of the H2.0 system here as they are discovered and/or used!
 
 - [Harvest jobs with more than 10 errors](https://harvest.data.gov/harvest_jobs/?facets=records_errored%20gt%2010)
+- [Harvest sources with a URL that contain www2](https://harvest.data.gov/harvest_sources/?facets=url%20contains_op%20www2&paginate=false)
