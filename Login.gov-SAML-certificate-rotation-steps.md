@@ -80,7 +80,7 @@ Run cf command `cf env catalog-admin` to get the credential value for service `c
 ```
 Save it as file `secrets.json` in your local.
 
-Run shell command `base64 -w 0 mykey.pem > key-encoded.txt` to encode the private key into an unwrapped string. Use the content of file `key-encoded.txt` to replace the value for `SAML2_PRIVATE_KEY` in file `secrets.json`. 
+Run shell command `openssl base64 -in mykey.pem -A -out key-encoded.txt` to encode the private key into an unwrapped string. Use the content of file `key-encoded.txt` to replace the value for `SAML2_PRIVATE_KEY` in file `secrets.json`. 
 
 Run cf command `cf uups catalog-secrets -p secrets.json` to update the cf service `catalog-secrets`. Restart the catalog-admin app to pick up the updated `SAML2_PRIVATE_KEY` value.
 
