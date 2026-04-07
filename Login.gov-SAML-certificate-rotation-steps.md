@@ -2,7 +2,7 @@ The login.gov SAML certificate needs to rotated every year by updating the IdP m
 
 # Process overview
 1. IdP metadata update is done in application code. Get the latest metadata and update the offline copy of the IdP XML and have the code deployed. No change needed on login.gov dashboard.
-2. [Optional] Generate a new SP certificate from the command line. Upload the public certificate to the login.gov dashboard, then base64-encode the private key and update the cloud.gov CF environment variables. Following that order should avoid login downtime. For apps on the [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers), we can make the updates ourselves. For apps in login.gov production, we need to submit a change request to login.gov support and attach the public certificate so they can update it for us. Submit the request at least one week before the scheduled deployment date. Login.gov deployments are [weekly on Thursday](https://developers.login.gov/production/#deployments).
+2. [Optional] Generate a new SP certificate from the command line. Upload the public certificate to the login.gov dashboard, then base64-encode the private key and update the cloud.gov CF environment variables. Following that order should avoid login downtime. For apps on the [login.gov sandbox dashboard](https://dashboard.int.identitysandbox.gov/service_providers), we can make the updates ourselves. For apps in [login.gov production dashboard](https://portal.login.gov/service_providers), we make the update then need to submit a change request to deploy.
 
 # Steps to update IdP and SP certificates in different environments:
 
@@ -19,7 +19,7 @@ Download lastest IdP metadata, for example, for the year of 2021 metadata rotati
 - **Inventory** uses `config/login.production.idp.xml`
 
 
-## Renew CKAN app SP certificates [Optional]: 
+## Renew CKAN app SP certificates [Optional]:
 ### Renew CKAN app SP certificates for 1 year:
 Run command
 ```
@@ -49,21 +49,21 @@ Replace the CN value `[domain-name-for-service-provider]` with the corresponding
 ### Update SP public certificate on the login.gov dashboard
 We have three **Active** apps and four **Inactive** apps on sandbox login.gov dashboard:
 
-* Active [Catalog (local docker)](https://dashboard.int.identitysandbox.gov/service_providers/1297)
-* Active [Catalog (development)](https://dashboard.int.identitysandbox.gov/service_providers/1405)
-* Inactive [Catalog (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1412)
-* Inactive [Catalog](https://dashboard.int.identitysandbox.gov/service_providers/1413)
-* Active [Inventory (development)](https://dashboard.int.identitysandbox.gov/service_providers/1381)
-* Inactive [Inventory (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1354)
-* Inactive [Inventory](https://dashboard.int.identitysandbox.gov/service_providers/1355)
+* [Catalog (local docker)](https://dashboard.int.identitysandbox.gov/service_providers/1297) on sandbox
+* [Catalog (development)](https://dashboard.int.identitysandbox.gov/service_providers/1405) on sandbox
+* [Catalog (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1412) on prod
+* [Catalog](https://dashboard.int.identitysandbox.gov/service_providers/1413) on prod
+* [Inventory (development)](https://dashboard.int.identitysandbox.gov/service_providers/1381) on sandbox
+* [Inventory (staging)](https://dashboard.int.identitysandbox.gov/service_providers/1354) on prod
+* [Inventory](https://dashboard.int.identitysandbox.gov/service_providers/1355) on prod
 
-For each active app, upload `mycert.pem` so the app has the new public certificate. You may see multiple certificates, some of which expired years ago. It is OK to leave them in place for now. We can clean them up in a later step. Changes to active apps take effect immediately.
+For each app, upload `mycert.pem` so the app has the new public certificate. You may see multiple certificates, some of which expired years ago. It is OK to leave them in place for now. We can clean them up in a later step.
 
-Inactive apps have already been promoted to the login.gov production portal and moved out of the sandbox, so we can no longer edit them ourselves. Instead, send the public certificate to the login.gov team through a [change request](https://developers.login.gov/production/#changes-to-production-applications). In the change request form, choose `General Services Administration` as the Agency and use the following Application names. The `FCS` names are legacy values, but they must match the names in the Signed Interagency Agreement (IAA).
+For apps hosted on login.gov sandbox, changes take effect immediately. For apps on login.gov prod, after the change, you need to follow the link provided in the app to submit a change request to have it deployed by login.gov support team. In the change request form, choose `General Services Administration` as the Agency and use the following Application names. The `FCS` names are legacy values, but they must match the names in the Signed Interagency Agreement (IAA).
 - `Catalog@FCS (staging)`
-- `Data.gov Catalog` 
+- `Data.gov Catalog`
 - `Inventory@FCS (staging)`
-- `Data.gov Inventory` 
+- `Data.gov Inventory`
 
 
 ### Update SP certificates for cloud.gov apps:
@@ -78,20 +78,20 @@ Run cf command `cf env catalog-admin` to get the credential value for service `c
 {
   "CKAN___BEAKER__SESSION__SECRET": "[...]",
   ...
-  "SAML2_PRIVATE_KEY": "LS0[...]0tLQo="
+  "SAML2_PRIVATE_KEY": "LS0..."
 }
 ```
 Save it as file `secrets.json` in your local.
 
-Run shell command `openssl base64 -in mykey.pem -A -out key-encoded.txt` to encode the private key into an unwrapped string. Use the content of file `key-encoded.txt` to replace the value for `SAML2_PRIVATE_KEY` in file `secrets.json`. 
+Run shell command `openssl base64 -in mykey.pem -A -out key-encoded.txt` to encode the private key into an unwrapped string. Use the content of file `key-encoded.txt` to replace the value for `SAML2_PRIVATE_KEY` in file `secrets.json`.
 
 Run cf command `cf uups catalog-secrets -p secrets.json` to update the cf service `catalog-secrets`. Restart the catalog-admin app to pick up the updated `SAML2_PRIVATE_KEY` value.
 
 These steps need to be done 6 times to complete private key update for all apps `Catalog` and `Inventory` in cf spaces `development`, `staging` and `prod`.
 
-Do this step after you update the active apps in the sandbox, or after the login.gov team confirms that our change requests have been completed.
+Do this step after you update the active apps in the sandbox, or after the login.gov team confirms that our change requests have been completed. Otherwise SAML login will break.
 
-Confirm that SAML login is working for the apps with the new certificates. At that point, you can return to the login.gov sandbox portal and delete any other older certificates. This step is optional.
+Confirm that SAML login is working for the apps with the new certificates. At that point, you can return to the login.gov sandbox portal and delete all other older certificates. This step is optional.
 
 ### To update SP certificates for local docker Catalog app:
 SP certificates go to `ckan/saml2/pki/mycert.pem` and `ckan/saml2/pki/mykey.pem`.
@@ -101,9 +101,7 @@ Location: [DatagovDevSecOps > secrets](https://drive.google.com/drive/u/1/folder
 
 
 # Other thoughts
-1. Once an app gets promoted to login.gov production server, we lost access to manage it, so any change including SP public certificate change needs to go through login.gov supporting channel. This might get improved in the future when login.gov production server supports developer self-management.
-2. login.gov works with self-assigned and expired SP certificates. That is why the SP certificate annual rotation is optional. It is NOT a login.gov SAML integration requirement.
-3. With signed SAML requests, we can keep multiple certificates on the dashboard and let the login.gov server pick the correct one to respond with. That is why it is OK to leave older certificates on the server.
-4. For local docker and development SP certificates, it is OK to give it a longer expiry date, say 10 years.
-5. Production CKAN applications should NOT use login.gov sandbox environment. Sandbox has no ATO, is not cleared for official use.
-6. The inactive apps on the login.gov sandbox dashboard are mirroring our login.gov production apps. It is important to keep their **App name** intact. They might not make sense (such as `Catalog@FCS (staging)`) but they are associated with the IAA numbers, that is how login.gov identify our apps in production. 
+1. login.gov works with self-signed and expired SP certificates. That is why the SP certificate annual rotation is optional. It is NOT a login.gov SAML integration requirement.
+2. With signed SAML requests, we can keep multiple certificates on the dashboard and let the login.gov server pick the correct one to respond with. That is why it is OK to leave older certificates on the server. But it a good practice to delete old, not-in-use, certificates during the update.
+3. For local docker and development SP certificates, it is OK to give it a longer expiry date, say 10 years.
+4. Production CKAN applications should NOT use login.gov sandbox environment. Sandbox has no ATO, is not cleared for official use.
