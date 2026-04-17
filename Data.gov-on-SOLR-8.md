@@ -1,1 +1,0 @@
-> **Note (April 2026):** Solr is no longer used by catalog.data.gov, which has migrated to a new Python-based application using OpenSearch. However, inventory.data.gov remains CKAN-based and may still use Solr. This page needs review to identify what remains relevant for inventory.
