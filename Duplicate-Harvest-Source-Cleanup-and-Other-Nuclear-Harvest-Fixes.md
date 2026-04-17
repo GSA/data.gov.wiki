@@ -1,3 +1,5 @@
+> **Note (April 2026):** The catalog has migrated from CKAN to a new Python-based application (datagov-catalog). The commands below are no longer applicable to catalog.data.gov but may still be relevant to inventory.data.gov, which remains CKAN-based. Commands specific to the legacy catalog (catalog-old.data.gov) may also still apply through fall 2026. This page needs review to identify which commands are still in active use for inventory.
+
 ###  Multiple Harvest Sources
 The DOI harvest source was locked up and could not be restarted or cleared. This was due to a number of harvest sources being created to access the same source, and causing packages (datasets) to be linked to both harvest sources. When trying to clear 1, the sql commands would fail on foreign keys still being linked. To allow for a clear and re-harvest, both sql commands have to be run simultaneously. To accomplish this, we used the sql commands [here](https://github.com/GSA/datagov-deploy/blob/5fb46a5a842dfca5b77bb44a6cd9f83cf7420751/files/duplicate_harvest_clear.sql).
 
