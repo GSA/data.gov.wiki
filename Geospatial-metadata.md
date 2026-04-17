@@ -1,3 +1,6 @@
+> **Note (April 2026):** The "CKAN support?" column in the table below reflects the legacy catalog architecture and is no longer relevant. This page is otherwise current as a reference for geospatial metadata standards.
+
+
 Geospatial metadata is a type of metadata for geographic data and information. In the US, it is largely defined by [ISO 19115-1:2014](https://www.iso.org/obp/ui/#iso:std:iso:19115:-1:ed-1:v1:en). Geospatial metadata does not need to be digital and 19115 includes non-digital definitions. FGDC provides a useful [ISO metadata overview](https://www.fgdc.gov/metadata/iso-suite-of-geospatial-metadata-standards).
 
 Things to keep in mind:
