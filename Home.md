@@ -3,7 +3,6 @@ Welcome to the Data.gov wiki! Use the navigation on the right to find resources.
 ## Operating procedures
 - [[Operation and Maintenance Responsibilities]]
 - [[Operation and Maintenance Event Notes]]
-- [[Harvest O&M and Debugging]]
 - [[Data.gov Mission and Strategy]]
 - [[Runbook]]
 - [[Slack]]
