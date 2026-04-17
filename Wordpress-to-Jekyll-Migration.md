@@ -1,1 +1,0 @@
-_Moving this planning document to [Drive](https://docs.google.com/document/d/1VS2qLb8d24Icz7KLJft23KbDQK9WxuBmFbXiIq2etA4/edit#)._
