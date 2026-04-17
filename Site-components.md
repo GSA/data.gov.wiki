@@ -6,10 +6,8 @@ The public-facing homepage of Data.gov, fondly known as "www" or "main site". Co
 ## [[catalog.data.gov]]
 Custom Python application providing dataset discovery and search across Federal, State, Municipal, university, and tribal datasets. Serves 515,000+ datasets from 120+ publishing organizations.
 
-## harvest.data.gov
-Automated ingestion service that pulls agency metadata into the catalog on a scheduled basis. Manages harvest sources and job runs for all publishing organizations. See [[Harvesting 2.0]] for current documentation.
-
-> Note: a dedicated harvest.data.gov wiki page is a documentation gap to be filled.
+## [[harvest.data.gov]]
+Automated ingestion service that pulls agency metadata into the catalog on a scheduled basis. Manages harvest sources and job runs for all publishing organizations.
 
 ## [[inventory.data.gov]]
 Used by federal agencies to create and manage metadata for their datasets. Generates the agency's data.json file for harvest into the catalog.
