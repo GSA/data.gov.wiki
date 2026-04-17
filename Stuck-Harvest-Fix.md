@@ -1,3 +1,6 @@
+> **Note (April 2026):** This page describes stuck harvest fix procedures for the legacy CKAN-based harvester (H1.0), which has been replaced by Harvesting 2.0. See [[Harvest O&M and Debugging]] for current procedures.
+
+
 The goal is to automate this process so that the system will automatically fix a stuck harvest source after 24 hours (or some amount of fixed time).  This was originally done in the [geodatagov extension](https://github.com/GSA/ckanext-geodatagov/blob/master/ckanext/geodatagov/commands.py#L642), though the process is outdated and needs to be revamped.
 
 This is set via https://github.com/GSA/catalog.data.gov/blob/main/ckan/setup/ckan.ini#L229-L230.
