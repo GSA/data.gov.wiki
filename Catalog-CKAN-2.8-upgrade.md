@@ -1,3 +1,6 @@
+> **Note (April 2026):** The catalog has migrated from CKAN to a new Python-based application (datagov-catalog). The commands below are no longer applicable to catalog.data.gov but may still be relevant to inventory.data.gov, which remains CKAN-based. Commands specific to the legacy catalog (catalog-old.data.gov) may also still apply through fall 2026. This page needs review to identify which commands are still in active use for inventory.
+
+
 _This page is no longer up to date. Please see [#1461](https://github.com/gsa/data.gov/issues/1461)._
 
 This page describes our ongoing notes and planning around upgrading Catalog to CKAN 2.8.
