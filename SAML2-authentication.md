@@ -1,3 +1,5 @@
+> **Note (April 2026):** catalog.data.gov no longer requires authentication. The SAML2 authentication information below applies to inventory.data.gov only. The CKAN applications section references ckanext-saml2 which is specific to inventory's CKAN-based architecture.
+
 We use MAX.gov for authenticating agency staff on most of our data.gov applications and migrating to Login.gov.
 
 ## SAML2 SSO primer
