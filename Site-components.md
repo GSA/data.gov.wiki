@@ -1,23 +1,21 @@
-This is a description of all the components make up data.gov.
-
+This is a description of all the components that make up Data.gov.
 
 ## [[www.data.gov]]
-
-Formerly WordPress site, fondly known as "www" or "main site". This is the front page of Data.gov and contains resources for the public and agencies about open data.
+The public-facing homepage of Data.gov, fondly known as "www" or "main site". Contains resources for the public and agencies about open data. Hosted on cloud.gov Pages.
 
 ## [[catalog.data.gov]]
+Custom Python application providing dataset discovery and search across Federal, State, Municipal, university, and tribal datasets. Serves 515,000+ datasets from 120+ publishing organizations.
 
-CKAN app containing an index (or catalog) for many Federal, State, and Municipal datasets.
+## harvest.data.gov
+Automated ingestion service that pulls agency metadata into the catalog on a scheduled basis. Manages harvest sources and job runs for all publishing organizations. See [[Harvesting 2.0]] for current documentation.
+
+> Note: a dedicated harvest.data.gov wiki page is a documentation gap to be filled.
 
 ## [[inventory.data.gov]]
-
-Used by federal agencies to manage metadata for their datasets. Inventory is used to generate the agency's data.json.
-
-## [[Dashboard]]
-
-Dashboard from Project Open Data scans the 24 CFO act agency for compliance with M-13-13. This system needs work to meet the Open Government Data Act.
+Used by federal agencies to create and manage metadata for their datasets. Generates the agency's data.json file for harvest into the catalog.
 
 ## [[Static sites]]
+Includes resources.data.gov and strategy.data.gov. Hosted on cloud.gov Pages.
 
-These static sites are hosted on [Federalist](https://federalist.18f.gov).
-
+## api.data.gov
+GSA's shared API gateway. Data.gov APIs are accessible via api.data.gov in addition to their direct endpoints.
