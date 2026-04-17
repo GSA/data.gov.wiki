@@ -11,9 +11,8 @@ Welcome to the Data.gov wiki! Use the navigation on the right to find resources.
 - [[cloud.gov]]
 - [[Site components]]
 
-## Harvesting 2.0
-- [[Harvesting 2.0]]
-- [[Add Login.gov as Authentication]]
+## Harvesting
+- [[harvest.data.gov]]
 
 ## Project/team
 - [[Onboarding Offboarding]]
