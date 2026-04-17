@@ -1,9 +1,4 @@
-Welcome! This document describes the onboarding/offboarding process for new
-team members on Data.gov. You’ll learn mostly from pairing and interaction with
-your teammates, but here are some handy resources to get you started.
-
-We’ll create a GitHub issue to track your onboarding tasks, which will get you
-access to all accounts and resources you’ll need for day-to-day work.
+Welcome! This document describes the onboarding/offboarding process for new team members on Data.gov. You'll learn mostly from pairing and interaction with your teammates, but here are some handy resources to get you started. We'll create a GitHub issue to track your onboarding tasks, which will get you access to all accounts and resources you'll need for day-to-day work.
 
 ## Required Reading List
 
@@ -12,47 +7,39 @@ Team members are required to read these. In some cases, they describe essential 
 - [Code of Conduct](https://github.com/GSA/open-source-policy/blob/master/CODE_OF_CONDUCT.md)
 - [CONTRIBUTING](https://github.com/GSA/data.gov/blob/develop/CONTRIBUTING.md)
 - [Data.gov Account Management policy](https://docs.google.com/document/d/1ipn-RX2Py1-jAAI_dbc6OdrK1j4Z8jKaya9C8RPyDa4/edit)
-- [Data.gov System Security Plan (SSP) FY24](https://docs.google.com/document/d/1CofqNr-cd9GEmdrB4gf9dSd7GjHwcW5G3-3K1n4bTaY/edit?usp=drive_link)
-- [Supplemental Service Broker System Security Plan (SSP) FY24](https://docs.google.com/document/d/1iuzaawcEjA4rooyNEP75NsRCfmm2SeJK/edit?usp=drive_link&ouid=107582970196809066467&rtpof=true&sd=true )
+- Data.gov System Security Plan (SSP) -- within the Data.gov Shared Google Drive, under Security & Compliance > SSPs
 - [Data.gov Incident Response procedures](https://github.com/GSA/datagov-incident-response/blob/master/RESPONSE.md)
 - [Data.gov Contingency Plan procedures](https://github.com/GSA/datagov-incident-response/blob/master/CONTINGENCY.md)
-- [Before You Ship guide](https://before-you-ship.18f.gov/)
-
 
 ## Resources
 
 These resources are _optional_ but helpful background reading. Knowing these exist is good so you can reach for them when needed.
 
-- [18F Handbook](https://handbook.18f.gov/) contains useful information about TTS, how we work, and tools we use.
+- [TTS Handbook](https://handbook.tts.gsa.gov/) contains useful information about TTS, how we work, and tools we use.
 - [data.gov](https://github.com/GSA/data.gov) is our primary GitHub repository. This is where we create issues and track them on kanban boards.
-- The GitHub repositories for each of data.gov's main applications, by URL:
-  - [catalog.data.gov](https://github.com/GSA/catalog.data.gov)
-  - [inventory.data.gov](https://github.com/gsa/inventory-app)
-  - [dashboard.data.gov](https://github.com/GSA/project-open-data-dashboard)
-  - [www.data.gov](https://github.com/GSA/datagov-website)
-  - [resources.data.gov](https://github.com/GSA/resources.data.gov) is a repository of resources for agencies running enterprise data inventories.
+- The GitHub repositories for each of Data.gov's main applications:
+  - [datagov-catalog](https://github.com/GSA/datagov-catalog) (current catalog -- catalog.data.gov)
+  - [catalog.data.gov](https://github.com/GSA/catalog.data.gov) (legacy catalog -- catalog-old.data.gov, maintained through fall 2026)
+  - [datagov-harvester](https://github.com/GSA/datagov-harvester) (harvest.data.gov)
+  - [inventory-app](https://github.com/GSA/inventory-app) (inventory.data.gov)
+  - [datagov-website](https://github.com/GSA/datagov-website) (www.data.gov)
+  - [resources.data.gov](https://github.com/GSA/resources.data.gov)
+  - [data-strategy](https://github.com/GSA/data-strategy) (strategy.data.gov)
 - The [Runbook](https://github.com/GSA/data.gov/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
 - [Kanban board](https://github.com/orgs/GSA/projects/11) used for planning and tracking work.
 - [Data.gov Team Drive](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA) is the main drive we use for sharing non-sensitive documents.
-- [CKAN Multi-tenant Drive](https://drive.google.com/drive/folders/0ALb0g1S27SJPUk9PVA) used for the CKAN multi-tenant (ckan-cloud) project.
-- [Data.gov DevSecOps Drive](https://drive.google.com/drive/folders/1Ac1dUmzTLTsDv8A8TSyLzrXo1a7hm4NF).
-- [System Security Plans](https://drive.google.com/drive/folders/1lKAkvdCcXDxxoLFkHS5rBmXVk-wiekUx) contains our official versions of past and present SSPs.
+- [Data.gov DevSecOps Drive](https://drive.google.com/drive/folders/1Ac1dUmzTLTsDv8A8TSyLzrXo1a7hm4NF)
+- Data.gov System Security Plans -- within the Data.gov Shared Google Drive, under Security & Compliance > SSPs
 - [Data.gov Account Management repository](https://github.com/GSA/datagov-account-management) used to track account requests for Data.gov components.
 - [Data.gov Incident Response repository](https://github.com/GSA/datagov-incident-response) for tracking sensitive work including vulnerabilities, incidents, and bug bounty reports.
 - [Data.gov GitHub Repositories](https://github.com/orgs/GSA/teams/data-gov-admin/repositories) and [Dependency spreadsheet](https://docs.google.com/spreadsheets/d/1zXQ7tdXxKLXyFYFRN8BxgfqqxpklrmFctCbxXXP5tAQ/edit) track our many GitHub repositories.
-- [How to get your open data on Data.gov](https://digital.gov/resources/how-to-get-your-open-data-on-data-gov/) describes how agencies get the data onto data.gov.
+- [How to get your open data on Data.gov](https://digital.gov/resources/how-to-get-your-open-data-on-data-gov/) describes how agencies get their data onto Data.gov.
 - Summary of the [Open Government Data Act](https://docs.google.com/document/d/1HYAyuLr4PqZpeBMI15QDBFzh_eQ5vjH0X_pBQljmeBY/view).
 - Summary of the [Geospatial Data Act](https://docs.google.com/document/d/1qXg4i87m84_nxnzbHluwPhYbeAYjnXnN0BWdm0DgnFo/edit).
-- [CKAN 2.9 documentation](https://docs.ckan.org/en/2.9/).
 - [Geoplatform.gov](https://www.geoplatform.gov/) run by FGDC.
 - [Contact information](https://docs.google.com/spreadsheets/d/1Z9Zpr1mpx-65i_fH2VTbVofPtidpLZs5cnkO0Jz53Vc/edit#gid=0) for partner teams related to the operation of Data.gov.
-- Ongoing [Retrospectives](https://app.retrium.com/team-room/577747ba-781b-4bff-b654-357e305e23d0) notes.
-- [TTS Vulnerability Disclosure policy](https://18f.gsa.gov/vulnerability-disclosure-policy/).
-- [Bug Bounty](https://github.com/18F/bug-bounty/blob/master/project-instructions.md) instructions describe how to administer the bug bounty program.
-- ckan-dev and ckan-announce [mailing lists](https://ckan.org/2019/11/22/migrating-our-mailing-lists/) for discussing development and announcements for CKAN.
-- [ckan gitter](https://gitter.im/ckan/chat) Gitter chat room for real-time discussion of CKAN development.
 - Data.gov [History](https://docs.google.com/document/d/1H3yx1LrSNtuR9AkPNMs1gfhbILXB2xFKC00kM2CS7P4/edit?usp=sharing).
-- Data.gov [Mission and Responsibilities](https://docs.google.com/document/d/18a0f7bVXiFHaBotkGPR-ILn2YMoZmCzC361ZwMV_pxg/edit?usp=sharing)
+- Data.gov [Mission and Responsibilities](https://docs.google.com/document/d/18a0f7bVXiFHaBotkGPR-ILn2YMoZmCzC361ZwMV_pxg/edit?usp=sharing).
 
 ## Checklists
 
@@ -60,10 +47,3 @@ The checklists contain tasks for you and your onboarding buddy to get you starte
 
 - [Onboarding checklist](https://github.com/GSA/data.gov/blob/master/.github/ISSUE_TEMPLATE/onboard-team-member.md)
 - [Offboarding checklist](https://github.com/GSA/data.gov/blob/master/.github/ISSUE_TEMPLATE/offboard-team-member.md)
-
-## New Member Experiences
-
-This space is dedicated to the exploration of the data.gov resources by previously new members.
-
-- [Startup Guide by nickumia-reisys](https://github.com/GSA/data.gov/wiki/Hmm...-where-to-start%3F-by-nickumia)
-- [A Journey at Data.gov by nickumia](https://github.com/GSA/data.gov/wiki/A-Journey-at-Data.gov-by-nickumia)
