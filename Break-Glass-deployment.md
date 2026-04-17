@@ -1,3 +1,5 @@
+> **Note (April 2026):** The break glass process for catalog.data.gov has changed with the migration to the new Python-based catalog (datagov-catalog). The inventory app example remains valid. The current catalog break glass process needs to be documented.
+
 Data.gov application deployments are handled by each applications github actions (see [inventory app deployment](https://github.com/GSA/inventory-app/blob/main/.github/workflows/deploy.yml)). Any commits to the designated branches (`main` and `dev`)will be picked up by CI/CD pipeline and sent on their ways to the servers. This process might take up to 20 minutes to complete depending on the state of each components along the way. In some rare occasions, some committed changes needs to be made live right away (without waiting for the full tests to complete and a merge and deployment to be performed), which we considered a Break Glass scenario. Here are the steps to get it done:
 
 1. Log into cloud.gov locally (see [cloud.gov notes](cloud.gov#setup))
