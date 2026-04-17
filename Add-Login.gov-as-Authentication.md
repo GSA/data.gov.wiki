@@ -1,3 +1,4 @@
+> **Note (April 2026):** This guide applies to Login.gov integration for Flask-based applications, specifically datagov-harvest-admin. The "CKAN app SP certificates" section header is a misnomer -- the steps apply to the harvester application.
 
 This guide provides step-by-step instructions on how to integrate Login.gov as the authentication provider for a Flask application with API routes. Using datagov-harvest-admin as an example here.
 
