@@ -26,11 +26,12 @@ These resources are _optional_ but helpful background reading. Knowing these exi
   - [resources.data.gov](https://github.com/GSA/resources.data.gov)
   - [data-strategy](https://github.com/GSA/data-strategy) (strategy.data.gov)
   - [Data.gov Account Management repository](https://github.com/GSA/datagov-account-management) used to track account requests for Data.gov components.
+  - [Data.gov Incident Response repository](https://github.com/GSA/datagov-incident-response) for tracking sensitive work including vulnerabilities, incidents, and bug bounty reports.
+
 - The [Runbook](https://github.com/GSA/data.gov/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
 - [Kanban board](https://github.com/orgs/GSA/projects/11) used for planning and tracking work.
 - [Data.gov Team Drive](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA) is the main drive we use for sharing non-sensitive documents.
 - Data.gov System Security Plans -- within the Data.gov Shared Google Drive, under Security & Compliance > SSPs
-- [Data.gov Incident Response repository](https://github.com/GSA/datagov-incident-response) for tracking sensitive work including vulnerabilities, incidents, and bug bounty reports.
 - [How to get your open data on Data.gov](https://digital.gov/resources/how-to-get-your-open-data-on-data-gov/) describes how agencies get their data onto Data.gov.
 - Summary of the [Open Government Data Act](https://docs.google.com/document/d/1HYAyuLr4PqZpeBMI15QDBFzh_eQ5vjH0X_pBQljmeBY/view).
 - Summary of the [Geospatial Data Act](https://docs.google.com/document/d/1qXg4i87m84_nxnzbHluwPhYbeAYjnXnN0BWdm0DgnFo/edit).
