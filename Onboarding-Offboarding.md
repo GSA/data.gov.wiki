@@ -35,9 +35,6 @@ These resources are _optional_ but helpful background reading. Knowing these exi
 - Summary of the [Open Government Data Act](https://docs.google.com/document/d/1HYAyuLr4PqZpeBMI15QDBFzh_eQ5vjH0X_pBQljmeBY/view).
 - Summary of the [Geospatial Data Act](https://docs.google.com/document/d/1qXg4i87m84_nxnzbHluwPhYbeAYjnXnN0BWdm0DgnFo/edit).
 - [Geoplatform.gov](https://www.geoplatform.gov/) run by FGDC.
-- [Contact information](https://docs.google.com/spreadsheets/d/1Z9Zpr1mpx-65i_fH2VTbVofPtidpLZs5cnkO0Jz53Vc/edit#gid=0) for partner teams related to the operation of Data.gov.
-- Data.gov [History](https://docs.google.com/document/d/1H3yx1LrSNtuR9AkPNMs1gfhbILXB2xFKC00kM2CS7P4/edit?usp=sharing).
-- Data.gov [Mission and Responsibilities](https://docs.google.com/document/d/18a0f7bVXiFHaBotkGPR-ILn2YMoZmCzC361ZwMV_pxg/edit?usp=sharing).
 
 ## Checklists
 
