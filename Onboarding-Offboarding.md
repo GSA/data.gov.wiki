@@ -28,7 +28,6 @@ These resources are _optional_ but helpful background reading. Knowing these exi
 - The [Runbook](https://github.com/GSA/data.gov/wiki/Runbook) describes common actions and procedures for the operation of Data.gov.
 - [Kanban board](https://github.com/orgs/GSA/projects/11) used for planning and tracking work.
 - [Data.gov Team Drive](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA) is the main drive we use for sharing non-sensitive documents.
-- [Data.gov DevSecOps Drive](https://drive.google.com/drive/folders/1Ac1dUmzTLTsDv8A8TSyLzrXo1a7hm4NF)
 - Data.gov System Security Plans -- within the Data.gov Shared Google Drive, under Security & Compliance > SSPs
 - [Data.gov Account Management repository](https://github.com/GSA/datagov-account-management) used to track account requests for Data.gov components.
 - [Data.gov Incident Response repository](https://github.com/GSA/datagov-incident-response) for tracking sensitive work including vulnerabilities, incidents, and bug bounty reports.
