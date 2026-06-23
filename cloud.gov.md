@@ -94,6 +94,9 @@ If you are updating a certificate, please follow the instructions here: https://
 
 If you are updating a user-provided-service, we need to get the current configuration and change only the parts that we want/need. To find what the current user-provided-service looks like, run `cf env ${app_name}`. It should appear in the VCAP_SERVICES JSON object, something like `${app_name}-secrets`. Copy the `credentials` JSON object part, and place it in a temporary local file (usually `secrets.json` is git ignored). Edit this file (add, update, remove, etc) until the object is correct. Then, use `cf uups ${app_name}-secrets -p /path/to/file` to update the configuration. Remember this will need to be done for each application and space separately (use `cf target -s <development, staging, prod>` to change space), and the temporary JSON file should be removed once the updates are done and confirmed.
 
+## Inventory secrets and sysadmin users
+There's 2 separate user-provided services bound to inventory `sysadmin-users` and `inventory-secrets`. When adding a new team member make sure to update `sysadmin-users` not `inventory-secrets`. 
+
 There are some user-provided services that are used to share information between apps, such as
 [sysadmin-users](https://github.com/GSA/catalog.data.gov/blob/main/manifest.yml#L13).
 This is used by both catalog and inventory to track the entire data.gov team emails and make each team
