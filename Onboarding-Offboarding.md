@@ -40,5 +40,5 @@ These resources are _optional_ but helpful background reading. Knowing these exi
 
 The checklists contain tasks for you and your onboarding buddy to get you started quickly. They're implemented as GitHub Issue Templates so that we can track onboarding progress in GitHub.
 
-- [Onboarding checklist](https://github.com/GSA/data.gov/blob/master/.github/ISSUE_TEMPLATE/onboard-team-member.md)
+- [Onboarding checklist](https://github.com/GSA/data.gov/blob/master/.github/ISSUE_TEMPLATE/onboard---access-for-team-member.md)
 - [Offboarding checklist](https://github.com/GSA/data.gov/blob/master/.github/ISSUE_TEMPLATE/offboard-team-member.md)
