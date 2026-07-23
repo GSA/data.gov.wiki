@@ -15,7 +15,7 @@ This document describes common procedures for operation of Data.gov.
 - [[inventory.data.gov]]
 - [[www.data.gov]]
 - [[Static sites]]
-- [[Harvesting 2.0]]
+- [[harvest.data.gov]]
 
 ## Alerts
 

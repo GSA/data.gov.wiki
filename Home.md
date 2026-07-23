@@ -16,7 +16,7 @@ The applications and sites that make up Data.gov, plus how to manage them.
 
 How agency metadata gets pulled in, and how to debug it when it doesn't.
 
-- **[[Harvesting 2.0]]** — Current harvest pipeline: architecture and terminology
+- **[[harvest.data.gov]]** — Current harvest pipeline: architecture, terminology, job types
 - **[[Harvest O&M and Debugging]]** — Operational procedures, Harvest API query examples
 - **[[Broken Harvest Sources]]** — Diagnosing agency-reported harvest source issues
 - **[[Examples of Harvest Job Errors]]** — Catalog of known error types and what they mean
