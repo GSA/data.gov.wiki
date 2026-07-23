@@ -36,6 +36,63 @@ Every harvest job runs through some or all of these stages, implemented as metho
 
 Which stages actually run depends on the job type below -- e.g. a `validate` job runs EXTRACT/COMPARE/TRANSFORM/VALIDATE but skips SYNC.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant FA as Flask App<br/>(LoadManager)
+    participant HDB as Harvest DB<br/>(Postgres)
+    participant TH as Task Handler<br/>(CF or Local)
+    participant HS as Agency<br/>Harvest Source
+    participant MDT as MDTranslator
+    participant OS as OpenSearch
+    participant SMTP
+
+    note over FA: TRIGGER<br/>scheduled (source frequency) or manual (UI/API)
+    FA->>+HDB: create harvest_job (status: new)
+    HDB-->>-FA: returns harvest_job
+    FA->>+TH: start_task: python harvester/harvest.py job_id job_type
+    TH-->>-FA: returns OK
+    TH->>HDB: update harvest_job status: in_progress
+
+    note over TH: EXTRACT
+    TH->>+HS: fetch source records (document/WAF)
+    HS-->>-TH: source records
+    TH->>+HDB: fetch existing records for source
+    HDB-->>-TH: existing records
+
+    note over TH: COMPARE
+    loop hash each external record
+        TH->>TH: classify create/update/delete via source_hash
+    end
+
+    note over TH: TRANSFORM (iso19115 sources only)
+    loop non-DCAT records
+        TH->>+MDT: translate to DCAT-US
+        MDT-->>-TH: transformed record
+    end
+
+    note over TH: VALIDATE
+    loop create/update records
+        TH->>TH: validate against DCAT-US JSON Schema
+        alt validation fails
+            TH->>HDB: log harvest_record_error, status: error_validation
+        end
+    end
+
+    note over TH: SYNC (skipped when job_type=validate)
+    loop create/update/delete records
+        TH->>HDB: upsert or delete dataset row
+        TH->>OS: index or remove document
+        alt sync fails
+            TH->>HDB: log harvest_record_error, status: error
+        end
+    end
+
+    note over TH: REPORT
+    TH->>HDB: update harvest_job {status: complete, counts}
+    TH->>SMTP: email job summary to source notification_emails
+```
+
 ## Job types
 
 Set on `HarvestJob.job_type` (`shared/constants.py`, `app/api/harvest_sources.py`), a job is one of:
@@ -58,6 +115,25 @@ Jobs are triggered either automatically on the source's configured `frequency` (
 
 1. **Clean up** -- any job still `in_progress` in the DB with no matching running CF task is marked `error` and reported.
 2. **Start new jobs** -- up to `HARVEST_RUNNER_MAX_TASKS` concurrently running jobs are pulled from the queue of `new` jobs whose scheduled time has passed and started as Cloud Foundry tasks (or, locally, as a subprocess via `LocalTaskHandler` -- see [docs/developer.md](https://github.com/GSA/datagov-harvester/blob/main/docs/developer.md)).
+
+```mermaid
+flowchart TD
+    A[Flask Admin app starts<br/>~every 15 min via rolling restart] --> B{CF_INSTANCE_INDEX == 0?}
+    B -->|no| Z[Skip -- only instance 0 runs this]
+    B -->|yes| C[Clean up: get in_progress jobs from DB]
+    C --> D[Get active CF tasks]
+    D --> E{Job has a<br/>matching running task?}
+    E -->|yes| F[Leave alone]
+    E -->|no| G[Mark job error<br/>+ log harvest_job_error<br/>+ email failure notice]
+
+    F --> H[Start new jobs]
+    G --> H
+    H --> I{Running tasks <<br/>HARVEST_RUNNER_MAX_TASKS?}
+    I -->|no| J[Do nothing this cycle]
+    I -->|yes| K[Pull 'new' jobs whose<br/>date_created has passed,<br/>up to available slots]
+    K --> L[start_job: mark in_progress,<br/>launch CF task or LocalTaskHandler subprocess]
+    L --> M[schedule_next_job:<br/>queue the source's next<br/>run per its frequency]
+```
 
 See [[Harvest O&M and Debugging]] for how to enable/disable harvesting fleet-wide and how to schedule large numbers of jobs without hitting the concurrency cap.
 
