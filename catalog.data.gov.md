@@ -34,6 +34,12 @@ See New Relic and/or the [cloud.gov wiki page](https://github.com/GSA/data.gov/w
 
 Opensearch is kept in sync with Postgres via a daily batch job. The `flask search sync` command clears the OpenSearch index and re-indexes every dataset from Postgres. See [docs/opensearch.md](https://github.com/GSA/datagov-catalog/blob/main/docs/opensearch.md) in the repo for details on pagination and query handling.
 
+## Duplicate datasets
+
+The old CKAN-based system could harvest the same dataset twice under different identifiers, requiring manual cleanup via SQL queries and a standalone `datagov-dedupe` tool. That failure mode no longer exists in the current pipeline: `datagov-harvester`'s `HarvestSource.filter_duplicate_identifiers()` (in [harvester/harvest.py](https://github.com/GSA/datagov-harvester/blob/main/harvester/harvest.py)) checks every incoming record's identifier against the others in the same job *before* processing. Duplicates are recorded as a `harvest_record_error` (rather than becoming a dataset) and dropped from the job.
+
+If you're debugging why a dataset didn't show up after a harvest, check for duplicate-identifier errors on the job via the Harvest API rather than looking for duplicate rows in `dataset` -- see [Harvest O&M and Debugging](https://github.com/GSA/data.gov/wiki/Harvest-O%26M-and-Debugging) for query examples.
+
 ## Deployment
 
 Deployments run automatically via GitHub Actions ([deploy.yml](https://github.com/GSA/datagov-catalog/blob/main/.github/workflows/deploy.yml)) on push to `main`:
