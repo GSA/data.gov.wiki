@@ -15,7 +15,7 @@ If there are discrepancies in job counts, the sync job should be run immediately
 
 ## Harvest API
 
-The Harvest API gives us a lot of power to find, classify, and debug various issues. The routes are defined [here](https://github.com/GSA/datagov-harvester/blob/main/app/routes.py#L1347-L1390). Each of our 6 object types (organizations, harvest_sources, harvest_jobs, harvest_records, harvest_job_errors, and harvest_record_errors) is queryable.
+The Harvest API gives us a lot of power to find, classify, and debug various issues. All JSON API routes are served under the `/api` prefix; see [app/api/query.py](https://github.com/GSA/datagov-harvester/blob/main/app/api/query.py) for the facet-queryable listing routes and [docs/routes.md](https://github.com/GSA/datagov-harvester/blob/main/docs/routes.md) for the full route reference. Each of our 6 object types (organizations, harvest_sources, harvest_jobs, harvest_records, harvest_job_errors, and harvest_record_errors) is queryable.
 
 Simple options:
 - `page`: the page number to extract
@@ -26,12 +26,12 @@ Simple options:
 More advanced filtering and ordering:
 - `order_by`: field(s) to order by
 - `facets`: custom "where"-style filtering, safe from SQL injection. Supports multiple evaluations, e.g. finding error records created between a start and end time:
-  `https://harvest.data.gov/harvest_record_errors/?facets=date_created%20gt%202025-08-21T22:00:00,%20date_created%20lt%202025-08-21T23:59:59`
+  `https://harvest.data.gov/api/harvest_record_errors/?facets=date_created%20gt%202025-08-21T22:00:00,%20date_created%20lt%202025-08-21T23:59:59`
 - Use `ilike_op` to search for strings:
-  `https://harvest.data.gov/harvest_record_errors/?facets=message%20ilike_op%20failed%25`
+  `https://harvest.data.gov/api/harvest_record_errors/?facets=message%20ilike_op%20failed%25`
 
 The full list of operators is [here](https://github.com/sqlalchemy/sqlalchemy/blob/main/lib/sqlalchemy/sql/operators.py#L2028).
 
 **Please add useful query examples as they are discovered or used:**
-- [Harvest jobs with more than 10 errors](https://harvest.data.gov/harvest_jobs/?facets=records_errored%20gt%2010)
-- [Harvest sources with a URL containing www2](https://harvest.data.gov/harvest_sources/?facets=url%20contains_op%20www2&paginate=false)
+- [Harvest jobs with more than 10 errors](https://harvest.data.gov/api/harvest_jobs/?facets=records_errored%20gt%2010)
+- [Harvest sources with a URL containing www2](https://harvest.data.gov/api/harvest_sources/?facets=url%20contains_op%20www2&paginate=false)

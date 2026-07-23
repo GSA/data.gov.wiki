@@ -30,11 +30,11 @@ Data flow: `datagov-harvester` pulls agency metadata and writes it to the shared
 
 Prerequisites: Docker + Docker Compose, Python 3.x with [Poetry](https://python-poetry.org/), Node.js/npm (static assets + accessibility testing).
 
-```
-cp .env.sample .env        # first-time setup, values can be left as defaults for local dev
-make install-static        # install static assets (needs npm)
-make up                     # start local docker env
-make load-test-data         # load fixture data
+```bash
+cp .env.sample .env  # first-time setup, values can be left as defaults for local dev
+make install-static  # install static assets (needs npm)
+make up              # start local docker env
+make load-test-data  # load fixture data
 ```
 
 Then visit the app locally and iterate. Useful commands:
@@ -63,6 +63,15 @@ Dataset search supports filters (keyword, organization, organization type, publi
 
 See [docs/load-test.md](https://github.com/GSA/datagov-catalog/blob/main/docs/load-test.md) for ApacheBench comparisons against the legacy catalog. Summary: search response times are comparable except for very broad queries with many matches (an open area for improvement); page load times are dramatically better across the board (e.g. dataset detail pages saturate at ~120 req/s vs. ~5 req/s on the legacy catalog).
 
+## Collections
+
+Some datasets are grouped into collections, where a parent dataset represents a set of related child datasets (e.g. a series of related files from the same agency program). Collections work differently depending on how the child datasets are harvested:
+
+- For WAF sources, `datagov-harvester` has a dedicated `waf-collection` source type: each source has a `collection_parent_url`, and the harvester creates a parent dataset that the child records point back to (see `harvester/harvest.py`).
+- More generally, a dataset's `isPartOf` field marks it as a member of a collection. The catalog indexes `dcat.isPartOf` in OpenSearch and exposes a `collection` search filter (`app/search/filters/collection.py`) so members of a collection can be queried together.
+
+This replaced the CKAN-era mechanism (`collection_package_id`, described on the [[Collections]] wiki page), which only applies to `inventory.data.gov` now.
+
 ## Duplicate datasets
 
 The old CKAN-based system could harvest the same dataset twice under different identifiers, requiring manual cleanup via SQL queries and a standalone `datagov-dedupe` tool. That failure mode no longer exists in the current pipeline: `datagov-harvester`'s `HarvestSource.filter_duplicate_identifiers()` (in [harvester/harvest.py](https://github.com/GSA/datagov-harvester/blob/main/harvester/harvest.py)) checks every incoming record's identifier against the others in the same job *before* processing. Duplicates are recorded as a `harvest_record_error` (rather than becoming a dataset) and dropped from the job.
@@ -72,6 +81,17 @@ If you're debugging why a dataset didn't show up after a harvest, check for dupl
 ## Logs
 
 See New Relic and/or the [cloud.gov wiki page](https://github.com/GSA/data.gov/wiki/cloud.gov) for how to review logs.
+
+## Automated tasks
+
+GitHub Actions ([.github/workflows](https://github.com/GSA/datagov-catalog/tree/main/.github/workflows)) run scheduled and on-push jobs against the current catalog:
+
+- **Restart** -- rolling-restarts `datagov-catalog` and `datagov-catalog-proxy` on staging and prod every 15 minutes
+- **Create Sitemaps** -- runs `flask sitemap generate` and `flask sitemap verify` as cloud.gov tasks daily (and on demand per environment)
+- **Snyk Scan** -- weekly dependency vulnerability scan across all projects
+- **Check DB Models** -- on every push/PR, diffs `app/models.py` and `shared/constants.py` against the copies in `datagov-harvester` to catch drift between the two repos' duplicated schema
+
+See [[Automated O&M Tasks]] for the equivalent automation on the legacy catalog (`catalog-old.data.gov`) and `inventory.data.gov`, which still use CKAN-era GitHub Actions.
 
 ## Deployment
 

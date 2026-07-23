@@ -12,7 +12,6 @@ harvest.data.gov is Data.gov's automated metadata ingestion service, built on th
 ## Technologies
 - Python / Flask
 - Postgres
-- Redis
 
 ## Related pages
 - [[Harvesting 2.0]] -- system overview and terminology

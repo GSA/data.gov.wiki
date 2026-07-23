@@ -14,7 +14,6 @@ Harvesting 2.0 (H2.0) is Data.gov's current harvest pipeline, replacing the lega
 
 ## Technologies
 - `Postgres` -- object-relational database
-- `Redis` -- in-memory keystore
 
 ## Resources
 - [datagov-harvester](https://github.com/GSA/datagov-harvester) -- source code and README
