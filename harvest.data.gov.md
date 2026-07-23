@@ -1,4 +1,4 @@
-harvest.data.gov is Data.gov's automated metadata ingestion service, built on the [datagov-harvester](https://github.com/GSA/datagov-harvester) application.
+harvest.data.gov is Data.gov's automated metadata ingestion service, built on the [datagov-harvester](https://github.com/GSA/datagov-harvester) application. It replaced the legacy CKAN-based harvester (H1.0) in 2025 -- this current system is referred to as Harvesting 2.0 (H2.0).
 
 ## What it does
 - Pulls metadata from agency harvest sources on a scheduled basis
@@ -13,6 +13,56 @@ harvest.data.gov is Data.gov's automated metadata ingestion service, built on th
 - Python / Flask
 - Postgres
 
+## Terminology
+- `record`: a metadata file/set that describes a dataset
+- `catalog`: a collection of records published together from a department/bureau/agency/program
+- `federal catalog`: the Data.gov collection of metadata records across the federal government
+- `ETL`: Extract, Transform, Load -- the framework used by the harvester
+- `source state`: Data.gov's copy of the harvest source at a point in time (WAF, JSON, etc.)
+- `sourceId`: UUID generated on creation of a new harvest source
+- `jobId`: UUID generated when a new job is initiated
+- `recordId`: UUID generated to track status of a record within the pipeline
+
+## Pipeline stages
+
+Every harvest job runs through some or all of these stages, implemented as methods on `HarvestSource` in [harvester/harvest.py](https://github.com/GSA/datagov-harvester/blob/main/harvester/harvest.py):
+
+1. **EXTRACT** -- fetch the source's current records (from a `document` URL or WAF listing) and the source's existing records from the harvest DB.
+2. **COMPARE** -- hash each external record and compare against the stored `source_hash` for existing records to classify each as create / update / delete.
+3. **TRANSFORM** *(optional, non-DCAT sources only)* -- for ISO 19115 sources, send the record to **MDTranslator** (a separate service, `ghcr.io/gsa/mdtranslator` in `docker-compose.yml`) to convert it to DCAT-US. DCAT sources skip this stage.
+4. **VALIDATE** -- validate the (possibly transformed) record against the DCAT-US JSON Schema. Failures are logged as a `harvest_record_error` and the record is marked `error_validation`.
+5. **SYNC** -- persist create/update/delete actions to the shared Postgres `dataset` table (`HarvestRecord.sync()`) and update the OpenSearch index accordingly. Failures are logged as a `harvest_record_error` and the record is marked `error`.
+6. **REPORT** -- write job-level metrics (records added/updated/deleted/errored) to the `harvest_job` row and email a summary to the source's configured notification addresses.
+
+Which stages actually run depends on the job type below -- e.g. a `validate` job runs EXTRACT/COMPARE/TRANSFORM/VALIDATE but skips SYNC.
+
+## Job types
+
+Set on `HarvestJob.job_type` (`shared/constants.py`, `app/api/harvest_sources.py`), a job is one of:
+
+- **`harvest`** (default) -- the full pipeline above; only changed records (per COMPARE) are synced.
+- **`force_harvest`** -- like `harvest`, but every record is treated as changed regardless of its hash, forcing a re-sync of the entire source.
+- **`validate`** -- runs EXTRACT/COMPARE/TRANSFORM/VALIDATE only; used to check a source's data quality without writing anything.
+- **`clear`** -- skips EXTRACT/COMPARE/TRANSFORM/VALIDATE and deletes every dataset for the source.
+
+Jobs are triggered either automatically on the source's configured `frequency` (via `LoadManager.schedule_next_job()`), or manually via the UI/API (`LoadManager.trigger_manual_job()`), which is what the `/api/harvest_source/harvest/<id>/<type>` endpoint calls.
+
+## Source and schema types
+
+- **`source_type`**: `document` (a single metadata file/URL), `waf` (a web-accessible folder listing many files), or `waf-collection` (a WAF whose records are children of a synthesized parent dataset -- see the Collections section on [[catalog.data.gov]]).
+- **`schema_type`**: the metadata standard the source publishes in -- `dcatus1.1: federal`, `dcatus1.1: non-federal`, `dcatus3.0`, or an `iso19115` variant. DCAT-US sources go straight to VALIDATE; ISO sources go through the TRANSFORM stage first.
+
+## Scheduling and job lifecycle
+
+`LoadManager` (`harvester/lib/load_manager.py`) runs on every Flask Admin app startup, which cloud.gov triggers roughly every 15 minutes via a rolling restart:
+
+1. **Clean up** -- any job still `in_progress` in the DB with no matching running CF task is marked `error` and reported.
+2. **Start new jobs** -- up to `HARVEST_RUNNER_MAX_TASKS` concurrently running jobs are pulled from the queue of `new` jobs whose scheduled time has passed and started as Cloud Foundry tasks (or, locally, as a subprocess via `LocalTaskHandler` -- see [docs/developer.md](https://github.com/GSA/datagov-harvester/blob/main/docs/developer.md)).
+
+See [[Harvest O&M and Debugging]] for how to enable/disable harvesting fleet-wide and how to schedule large numbers of jobs without hitting the concurrency cap.
+
 ## Related pages
-- [[Harvesting 2.0]] -- system overview and terminology
 - [[Harvest O&M and Debugging]] -- operational procedures
+
+---
+_The sequence diagrams under `docs/diagrams/mermaid/` in the datagov-harvester repo describe an earlier design that synced to **CKAN** (`package_create`/`dataset_purge`) and included job types (`sync`, `retry`) that no longer exist. The current pipeline syncs directly to Postgres and OpenSearch as described above -- treat those diagrams as historical, not current. Updated 2026-07-23._
