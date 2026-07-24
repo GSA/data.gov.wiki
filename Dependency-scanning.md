@@ -45,7 +45,7 @@ When triaging issues with data.gov, the default branch is not the master/product
 
 ## Weekly Review
 
-We review the [Snyk Project Dashboard](https://app.snyk.io/org/data.gov/projects) weekly to make sure no issues have been missed. Any errors should be triaged and mitigations documented/tickets created as necessary.
+We review the [Snyk Project Dashboard](https://app.snyk.io/org/new-data.gov/projects) weekly to make sure no issues have been missed. Any errors should be triaged and mitigations documented/tickets created as necessary.
 
 **Note:** The emails do not take `.snyk` files into consideration, so they might claim more un-triaged vulnerabilities than actually exist. The snyk dashboard is the correct source for vulnerabilities that need to be addressed.
 
