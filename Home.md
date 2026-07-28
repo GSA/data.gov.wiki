@@ -35,7 +35,6 @@ Runbooks, on-call responsibilities, and where to look when something's wrong.
 - **[[Google Analytics]]** — GA account structure and access
 - **[[Break Glass deployment]]** — Emergency deploys outside normal CI/CD
 - **[[New Relic]]** — Account structure, NerdGraph API access, alerting/dashboard reference (includes license key rotation steps)
-- **[[How to Rotate New Relic License Key]]** — License key rotation steps
 - **[[Cloud.gov Apps Spaces Memory Usage]]** — Memory usage tracking spreadsheet
 
 ## Infrastructure & security
