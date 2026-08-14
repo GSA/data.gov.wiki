@@ -74,7 +74,7 @@ Open questions, not yet chased down:
 
 ## api.data.gov
 
-This isn't a harvest-specific API at all. It's GSA's shared API key and gateway platform (built on **API Umbrella**), used by about 25 federal agencies across 450+ APIs, per [api.data.gov](https://api.data.gov/). Its job is issuing a single `x-api-key` and enforcing shared rate limits. The actual data still lives on each agency's own domain.
+This isn't a harvest-specific API. It's GSA's shared API key and gateway platform (built on **API Umbrella**), used by about 25 federal agencies across 450+ APIs, per [api.data.gov](https://api.data.gov/). Its job is issuing a single `x-api-key` and enforcing shared rate limits. The actual data still lives on each agency's own domain.
 
 The api.gsa.gov Harvester API appears to sit behind this shared gateway, meaning an api.data.gov key provides access to `api.gsa.gov/technology/datagov_harvest/v2/...` rather than a separate credential. This relationship is not yet confirmed with the api-data-gov team and needs verification.
 
