@@ -32,7 +32,7 @@ Triggered when a host is not reporting to New Relic for 5 minutes.
 - [ ] Check [New Relic](https://infrastructure.newrelic.com/accounts/1601367/hosts/system) for obvious issues (high memory or CPU load)
 - [ ] If the app is down, check cloud.gov for application status and recent deploy activity
 - [ ] Restart the application via cloud.gov if needed
-- [ ] If unresolvable, open a ticket with [[BSP or FCS requests|BSP-requests]]
+- [ ] If unresolvable, open a ticket with [[BSP or FCS requests|BSP-or-FCS-requests]]
 
 ### New Relic: High error rate
 

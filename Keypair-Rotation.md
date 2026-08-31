@@ -59,6 +59,6 @@ The [root ssh keys](https://drive.google.com/drive/folders/10-hk-IqA0jQAW6727pKm
        $ ssh-keygen -f ~/.ssh/datagov-environment-vX
 
 1. Upload the private and public keys to the shared [Drive](https://drive.google.com/drive/folders/10-hk-IqA0jQAW6727pKmW46EF-nHiNLr). Share the password with teammates over a secure channel.
-1. For BSP environments (production and staging), create a [[Service Now | BSP requests]] ticket to update the 
+1. For BSP environments (production and staging), create a [[Service Now|BSP-or-FCS-requests]] ticket to update the 
    SSH key in the CloudFormation templates. Attach the public key to the ticket. BSP does not need the private key.
 1. For AWS Sandbox environments, import the key in the AWS Console. Update the keypair name in [datagov-infrastructure-live](https://github.com/GSA/datagov-infrastructure-live).
