@@ -4,11 +4,11 @@ DCAT-US 3.0 is Data.gov's incoming metadata standard, replacing [DCAT-US 1.1](ht
 - Overcomes v1.1's spatial/geospatial limits without needing a separate federal geospatial standard
 - Adds first-class support for data services (APIs) and dataset series (recurring publications)
 - Adds controlled-vocabulary support (`Concept`/`ConceptScheme`) instead of bare strings for `theme`/`category`
-- Closely related to v1.1 -- new elements added, no major rework of existing ones
+- Closely related to v1.1: new elements added, no major rework of existing ones
 
 ## Status
 - harvest.data.gov supports `dcatus3.0` as a harvest source `schema_type`; sources go straight to VALIDATE, same as 1.1 (no TRANSFORM step needed)
-- Harvester API's 3.0 catalog validator is documented as planned but not live yet -- 1.1 only today, see [[Harvester APIs]]
+- Harvester API's 3.0 catalog validator is documented as planned but not live yet; 1.1 only today, see [[Harvester APIs]]
 - Prerequisite for two other initiatives: inventory-app's move away from CKAN, and the Solr → Postgres search migration for catalog
 
 ## Key structural differences from 1.1
@@ -21,8 +21,8 @@ DCAT-US 3.0 is Data.gov's incoming metadata standard, replacing [DCAT-US 1.1](ht
 For the full field-by-field diff against 1.1, see [[DCAT-US 1.1 vs 3.0]].
 
 ## Notable spec design points
-- `CatalogRecord`'s `@id` has no declared requirement level -- a spec-valid record can have no identifier of its own, since it is `primaryTopic` and `modified` that carry the meaning.
-- `spatial` (`Location`) can represent geography four different ways -- `geometry`, `bbox`, `centroid`, or `prefLabel` -- and a given record may populate any subset of them.
+- `CatalogRecord`'s `@id` has no declared requirement level, so a spec-valid record can have no identifier of its own; it is `primaryTopic` and `modified` that carry the meaning.
+- `spatial` (`Location`) can represent geography four different ways: `geometry`, `bbox`, `centroid`, or `prefLabel`. A given record may populate any subset of them.
 - Series membership can be dual: a dataset may legitimately appear both as a top-level `catalog.dataset` entry and as a `DatasetSeries.seriesMember`.
 
 ## Source & schema reference
