@@ -66,7 +66,7 @@ This is a separate API for the same underlying harvest data, hosted at `api.gsa.
 - **Docs:** [resources.data.gov/harvester-api](https://resources.data.gov/harvester-api/)
 - **Base URL:** `https://api.gsa.gov/technology/datagov_harvest/v2/`
 - **Auth:** a key registered at [open.gsa.gov/api/datadotgov](https://open.gsa.gov/api/datadotgov/), sent in the `x-api-key` header on every request
-- **Covers:** harvest sources, jobs, organizations, and records (including raw/transformed payloads), plus DCAT-US catalog validation (1.1 only today; a 3.0 validator is documented as planned but not live)
+- **Covers:** harvest sources, jobs, organizations, and records (including raw/transformed payloads), plus DCAT-US catalog validation (1.1 only today; a 3.0 validator is documented as planned but not live -- see [[DCAT-US 3.0]])
 
 Open questions, not yet chased down:
 - Why this is versioned `v2` while the Harvest API above is only at `v1`. Unclear whether that's a coincidence or whether this wraps a different, newer internal interface.

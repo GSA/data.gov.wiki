@@ -21,6 +21,8 @@ How agency metadata gets pulled in, and how to debug it when it doesn't.
 - **[[Harvest O&M and Debugging]]** — Operational procedures, Harvest API query examples
 - **[[Broken Harvest Sources]]** — Diagnosing agency-reported harvest source issues
 - **[[Examples of Harvest Job Errors]]** — Catalog of known error types and what they mean
+- **[[DCAT-US 3.0]]** -- The incoming metadata standard: what's new, status, known gaps
+- **[[DCAT-US 1.1 vs 3.0]]** -- Field-by-field comparison of the two DCAT-US versions
 
 ## Operations & monitoring
 
