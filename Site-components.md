@@ -17,3 +17,9 @@ Includes resources.data.gov and strategy.data.gov. Hosted on cloud.gov Pages.
 
 ## api.data.gov
 GSA's shared API gateway. Data.gov APIs are accessible via api.data.gov in addition to their direct endpoints.
+
+## [[Harvester APIs]]
+The three APIs for accessing harvest data: Harvest API, api.gsa.gov, and api.data.gov.
+
+## [[Updating organization logos on Catalog]]
+How to add or update an organization's logo on catalog.data.gov.

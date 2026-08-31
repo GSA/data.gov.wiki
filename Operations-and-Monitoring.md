@@ -11,7 +11,8 @@ Runbooks, on-call responsibilities, and where to look when something's wrong.
 | [[Dataset metrics]] | GA4 + New Relic dataset usage tracking |
 | [[Google Analytics]] | GA account structure and access |
 | [[Break Glass deployment]] | Emergency deploys outside normal CI/CD |
-| [[New Relic]] | Account structure, NerdGraph API access, alerting/dashboard reference (includes license key rotation steps) |
+| [[New Relic]] | Account structure, NerdGraph API access, alerting/dashboard reference |
+| [[How to Rotate New Relic License Key]] | Step-by-step license key rotation procedure |
 | [[Cloud.gov Apps Spaces Memory Usage]] | Memory usage tracking spreadsheet |
 
 See also: [[Home]]

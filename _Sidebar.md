@@ -10,11 +10,13 @@
 
 ## Harvesting
 
+- [[Harvesting]]
 - [[Harvest O&M and Debugging]]
 - [[Broken Harvest Sources]]
 
 ## DCAT-US
 
+- [[DCAT-US]]
 - [[DCAT-US 3.0]]
 - [[DCAT-US 1.1 vs 3.0]]
 
@@ -35,3 +37,7 @@
 ## Legacy CKAN Reference
 
 - [[Legacy CKAN Reference]]
+
+## Deprecated / Superseded
+
+- [[Deprecated Superseded]]
