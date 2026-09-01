@@ -8,11 +8,10 @@ DCAT-US 3.0 is Data.gov's incoming metadata standard, replacing [DCAT-US 1.1](ht
 
 ## Status
 - [[harvest.data.gov]] supports `dcatus3.0` as a harvest source `schema_type`; sources go straight to VALIDATE, same as 1.1 (no TRANSFORM step needed)
-- Harvester API's 3.0 catalog validator is documented as planned but not live yet; 1.1 only today, see [[Harvester APIs]]
-- Prerequisite for two other initiatives: [[inventory.data.gov]]'s move away from CKAN, and the Solr to Postgres search migration for [[catalog.data.gov]]
+- Harvester public validator is live and supports DCAT-US3.0 catalogs (https://harvest.data.gov/validate/)
 
 ## Key structural differences from 1.1
-- Root `Catalog` gets a `service[]` array (`DataService`) alongside `dataset[]`, plus optional `record[]` (`CatalogRecord`) and nested `catalog[]`/`hasPart[]`
+- Root `Catalog` gets a `service[]` array (`DataService`) alongside `dataset[]`, as well as a `datasetSeries[]` array (`DatasetSeries`), plus optional `record[]` (`CatalogRecord`) and nested `catalog[]`/`hasPart[]`
 - `contactPoint` goes from a single vCard to a `Kind` object or a list of them
 - `theme`/`category` go from bare strings to `Concept` objects, optionally scoped to a `ConceptScheme`
 - `spatial` goes from a free string to a `Location` object (`geometry`/`bbox`/`centroid`/`prefLabel`)
@@ -23,7 +22,7 @@ For the full field-by-field diff against 1.1, see [[DCAT-US 1.1 vs 3.0]].
 ## Notable spec design points
 - `CatalogRecord`'s `@id` has no declared requirement level, so a spec-valid record can have no identifier of its own; it is `primaryTopic` and `modified` that carry the meaning.
 - `spatial` (`Location`) can represent geography four different ways: `geometry`, `bbox`, `centroid`, or `prefLabel`. A given record may populate any subset of them.
-- Series membership can be dual: a dataset may legitimately appear both as a top-level `catalog.dataset` entry and as a `DatasetSeries.seriesMember`.
+- Series membership can be dual: a dataset may legitimately appear both as a top-level `catalog.dataset` entry and as a `DatasetSeries.seriesMember`. It is preferred to only list as a `datasetSeries.seriesMember`
 
 ## Official documentation
 - [DCAT-US 3.0 overview](https://resources.data.gov/resources/dcat-us3/) and per-class schema reference (Catalog, Dataset, Distribution, DatasetSeries, Agents, Temporal/Spatial/Metrics, Identifiers and Relationships, Quality and Governance, Constraints and Restrictions), resources.data.gov
