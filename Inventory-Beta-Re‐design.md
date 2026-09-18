@@ -24,13 +24,32 @@ Given that the CKAN metadata model is not very compatible with the nested object
 
 We want to be clear about the current features of inventory, and what will and won't be supported in the new version.
 
-| Feature | Inventory Support | Planned Beta Support |
-| ------- | ----------------- | -------------------- |
-| DCAT-US1.1 dataset form entry | Yes | No |
-| DCAT-US3.0 full feature catalog form entry (entry by class and re-use) | No | Yes |
-| Government data manager user login | Yes | Yes |
-| Metadata draft state (in process for entry, not exported) | Yes | Yes |
-| Public usage of inventory<br> - creating and/or ingesting DCAT-US3.0 catalogs<br> - editing DCAT-US3.0 catalogs (saved in browser memory)<br> - export browser saved DCAT-US3.0 catalog (see below) | No | Yes |
-| Data file storage and public retrieval (inventory can host datasets) | Yes | Yes |
-| Direct inventory metadata available and harvest possible from harvest.data.gov (inventory can host metadata files) | No | Yes |
-| Export of DCAT-US metadata (with success and error reporting) | Yes | Yes |
+| Feature | Inventory Support | Planned Beta MVP Plan | Planned Long Term Inventory Plan |
+| ------- | ----------------- | -------------------- | ----------------------------------- |
+| DCAT-US1.1 dataset form entry | Yes | No | No |
+| DCAT-US3.0 full feature catalog form entry (entry by class and re-use) | No | Yes | Yes |
+| Government data manager user login | Yes | Yes | Yes |
+| Metadata draft state (in process for entry, not exported) | Yes | Yes | Yes |
+| Public usage of inventory<br> - creating and/or ingesting DCAT-US3.0 catalogs<br> - editing DCAT-US3.0 catalogs (saved in browser memory)<br> - export browser saved DCAT-US3.0 catalog (see below) | No | No | Yes |
+| Data file storage and public retrieval (inventory can host datasets) | Yes | Yes | Yes |
+| Direct inventory metadata available and harvest possible from harvest.data.gov (inventory can host metadata files) | No | No | Yes |
+| Export of DCAT-US metadata (with success and error reporting) | Yes | Yes | Yes |
+| Have "show what this will look like in catalog" button for dataset (and datasetSeries and dataService) | No | No | Yes |
+| Store versions of classes/documents with editor information | Maybe? | Yes | Yes |
+
+
+## User and Data Management
+
+Users have access to catalogs (read, read/write edit permissions, or admin permissions to read and write as well as change permissions). Catalogs created by users can be shared with other users with those level of permissions. 
+
+Since catalogs can be embedded in other catalogs (see [documentation](https://resources.data.gov/standards/catalog/dcat-us-3/catalog/#catalog)), catalogs can be shared with catalogs. Catalogs can only be shared if they are no longer in `draft` state. Classes/objects in `draft` state are not exported in the catalog.
+
+Since users can create their own catalogs and mark them as `draft` or `live`, there is no reason to lock accounts. With PIV card authentication, there is no further level of identity management that the data.gov team can make to make sure a user is who they say they are.
+
+We will maintain historical object tracking along with user edit information. All changes will be available for auditability.
+
+We will build an audit process highlighting the following potential issues:
+
+- All catalogs with no admin (no longer accessible/manageable)
+- Live catalog (no longer in draft) URL scanning (for malicious URL content within catalogs)
+- Deeper audit for cross-referenced harvest list with direct inventory harvest (future feature, future audit)
