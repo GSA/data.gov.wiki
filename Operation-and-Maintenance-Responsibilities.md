@@ -103,37 +103,6 @@ Our O&M rotation takes notes in those weekly issues about what they have dealt w
 
 # Weekly
 
-## Duplicate Check
-Check for duplicates on the catalog.data.gov site. The following URL's should be 0 or extremely close to 0:
-- [Catalog DCAT-US API dupe check](https://catalog.data.gov/api/action/package_search?facet.field=[%22identifier%22]&facet.limit=-1&facet.mincount=2&rows=0). Check `result.facets.identifier` list, ignore `identifier`s that are likely to be common (like low `int`s, etc) as they are likely different orgs, investigate things that look like they should be globally unique (`guid`s, URLS, etc) either via the Catalog UI or API
-    * Via the API: call `https://catalog.data.gov/api/action/package_search?q=identifier:%22{ID}%22&facet.field=[%22organization%22]`, replacing `{ID}` with above
-    * Via the UI: Search with `identifier:{ID}` like so:
- 
-        ![image](https://user-images.githubusercontent.com/91547795/221980504-28ad2aad-e3de-480f-a9e1-999bc6ad399d.png)
-
-- [Catalog Geospatial API duplicate check](https://catalog.data.gov/api/action/package_search?facet.field=[%22guid%22]&facet.limit=-1&facet.mincount=2&rows=0). Check `result.facets.guid` list, ignore `guid`s that are likely to be common (like low `int`s, etc) as they are likely different orgs, investigate things that look like they should be globally unique (`guid`s, URLS, etc) either via the Catalog UI or API
-    * Via the API: call `https://catalog.data.gov/api/action/package_search?q=guid:%22{ID}%22&facet.field=[%22organization%22], replacing `{ID}` with above
-    * Via the UI: Search with `guid:{ID}` like so:
-
-        ![image](https://user-images.githubusercontent.com/91547795/221980792-f708f63f-b500-4833-a88b-b52d496b1385.png)
-
-### What to do if you find a large (>40) number of duplicates?
-
-There is a problem, create a bug ticket to investigate further. If desired, you can use [this bash script](https://gist.github.com/FuhuXia/7fa1efbcbbe3e859aef2014ea8ad55a5) to programmatically filter out items that exist in multiple organizations (as allowed by the metadata specs and harvester, although we should push those that use "simple" identifiers to use more unique/complex ones).
-
-### What types of duplicates are not concerning?
-
-- Dupes that have different harvest sources (field: `harvest_source_title`)
-- Maybe that is the only case that is ok?
-
-### What types of duplicates are concerning?
-
-- Dupes that have the same harvest source (field: `harvest_source_title`)
-- Dupe that does not have a harvest source (`harvest_source_title`) at all
-- Probably more to be added later
-
-If a more detailed analysis is need, try running the [de-dupe organization overview job](https://github.com/GSA/datagov-dedupe/actions/workflows/check_org_duplicates.yml) for details per organization.
-
 ## AU-3 and AU-6 Log auditing
 
 TODO - design process around new relic
