@@ -11,9 +11,8 @@ Before we put a new repository into production:
   * Enable "Require branches to be up to date before merging"
   * Enable "Include administrators"
 * Configure permissions (CM-3):
-  * `Admin` for [`@tts-admins`](https://github.com/orgs/GSA/teams/tts-admins/members).
   * `Admin` for [`@data-gov-admin`](https://github.com/orgs/GSA/teams/data-gov-admin/members).
-  * `Write` for [`@data-gov-support`](https://github.com/orgs/GSA/teams/data-gov-support/members).
+  * `Write` for [`@data-gov-dev-team`](https://github.com/orgs/GSA/teams/data-gov-dev-team).
   * `Read` for [`@data-gov-team`](https://github.com/orgs/GSA/teams/data-gov-team/members).
   * Avoid granting permissions to individuals whenever possible so that team changes are reflected across all of our repositories.
 * Set up CI/CD for changes (CM-3)
