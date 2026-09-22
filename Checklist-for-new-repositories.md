@@ -9,7 +9,8 @@ Before we put a new repository into production:
   * Enable "Dismiss stale pull request approvals when new commits are pushed"
   * Enable "Require status checks to pass before merging"
   * Enable "Require branches to be up to date before merging"
-  * Enable "Include administrators"
+  * Enable "Do not allow bypassing the above settings"
+  * Enable "Require signed commits"
 * Configure permissions (CM-3):
   * `Admin` for [`@data-gov-admin`](https://github.com/orgs/GSA/teams/data-gov-admin/members).
   * `Write` for [`@data-gov-dev-team`](https://github.com/orgs/GSA/teams/data-gov-dev-team).
