@@ -2,6 +2,7 @@ Before we put a new repository into production:
 
 * The repository should be in the GSA organization
 * The repository should have a reasonable name. Historically our repositories start with `datagov-`, but no special prefix is required if the repository holds code useful for other programs and teams. 
+* Default to `public` visibility. If not `public`, please document why not in the README.
 * [Add `LICENSE`, `CONTRIBUTING`, and `README` files](https://github.com/18F/open-source-policy/blob/master/practice.md#how-to-license-18f-repos) (to support open source reuse of our work).
 * Configure a [protected main branch](https://help.github.com/articles/about-protected-branches/) (CM-9).
   * Enable "Require pull request reviews before merging"
