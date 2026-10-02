@@ -42,7 +42,7 @@ We want to be clear about the current features of inventory, and what will and w
 
 Users have access to catalogs (read, read/write edit permissions, or admin permissions to read and write as well as change permissions). Catalogs created by users can be shared with other users with those level of permissions. 
 
-Since catalogs can be embedded in other catalogs (see [documentation](https://resources.data.gov/standards/catalog/dcat-us-3/catalog/#catalog)), catalogs can be shared with catalogs. Catalogs can only be shared if they are no longer in `draft` state. Classes/objects in `draft` state are not exported in the catalog.
+Since catalogs can be embedded in other catalogs (see [documentation](https://resources.data.gov/standards/catalog/dcat-us-3/catalog/#catalog)), catalogs can be shared with catalogs. Classes/objects in `draft` state are not exported in the catalog.
 
 Since users can create their own catalogs and mark them as `draft` or `live`, there is no reason to lock accounts. With PIV card authentication, there is no further level of identity management that the data.gov team can make to make sure a user is who they say they are.
 
