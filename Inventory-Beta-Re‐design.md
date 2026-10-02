@@ -1,3 +1,9 @@
+
+## Update 10/2/2026
+
+We have iterated and expanded upon this list, and created a repository to begin building this inventory 2.0 system. See https://github.com/GSA/datagov-inventory for both issues, technical design, and future application code and deployment.
+
+
 # inventory.data.gov re-design
 
 The inventory application managed by data.gov helps agency/bureau/department data managers inventory and catalog data assets through metadata entry. This application has the following features/attributes:
@@ -6,6 +12,8 @@ The inventory application managed by data.gov helps agency/bureau/department dat
 - Metadata entry based on the DCAT-US1.1 metadata standard, created by OMB for open data.
 - DCAT-US1.1 and 3.0 export by organization (along with error reporting).
 - Data storage by file (and API access if compatible file type such as CSV), and made publicly available.
+
+
 
 ## Current weaknesses or pain points
 
