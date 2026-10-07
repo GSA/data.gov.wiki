@@ -40,6 +40,7 @@ We want to be clear about the current features of inventory, and what will and w
 | Metadata draft state (in process for entry, not exported) | Yes | Yes | Yes |
 | Public usage of inventory<br> - creating and/or ingesting DCAT-US3.0 catalogs<br> - editing DCAT-US3.0 catalogs (saved in browser memory)<br> - export browser saved DCAT-US3.0 catalog (see below) | No | No | Yes |
 | Data file storage and public retrieval (inventory can host datasets) | Yes | Yes | Yes |
+| [DataStore API](https://docs.ckan.org/en/2.9/maintaining/datastore.html#the-datastore-api) for uploaded data files| Yes | No | No|
 | Direct inventory metadata available and harvest possible from harvest.data.gov (inventory can host metadata files) | No | No | Yes |
 | Export of DCAT-US metadata (with success and error reporting) | Yes | Yes | Yes |
 | Have "show what this will look like in catalog" button for dataset (and datasetSeries and dataService) | No | No | Yes |
