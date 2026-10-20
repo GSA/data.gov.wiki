@@ -1,4 +1,4 @@
-Static sites are statically generated websites hosted on [Federalist](https://federalist.18f.gov). Data.gov serves as technical owners and _stewards_ of these sites, but we are not necessarily the owners of the content.
+Static sites are statically generated websites. Data.gov serves as technical owners and _stewards_ of these sites, but we are not necessarily the owners of the content.
 
 
 ## Sites
