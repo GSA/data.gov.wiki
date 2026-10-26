@@ -111,5 +111,7 @@ For emergency deployments outside of the normal CI/CD pipeline, see [Break Glass
 - [datagov-harvester](https://github.com/GSA/datagov-harvester) -- harvester source code and shared DB owner
 - [[Updating organization logos on Catalog]]
 
+## Catalog UI Filter Analysis
+Occasionally (every ~60-90 days) we want to understand usage of filters in the catalog UI as an audit to determine their usefulness and propose changes (add, remove, rename, etc...) to those filters to better suit the needs of our users. here's [filter analysis README](https://github.com/GSA/datagov-catalog/blob/main/app/search/queries/filters/README.md) which can be used to guide the analysis.
 ---
 _This page previously described the legacy CKAN-based catalog (SOLR, ckan-php-manager, apache2/Ansible ops). That system is now `catalog-old.data.gov`; this page covers the current Flask/OpenSearch app. Updated 2026-07-23._
