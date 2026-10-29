@@ -32,19 +32,19 @@ Given that the CKAN metadata model is not very compatible with the nested object
 
 We want to be clear about the current features of inventory, and what will and won't be supported in the new version.
 
-| Feature | Inventory Support | Planned Beta MVP Plan | Planned Long Term Inventory Plan |
+| Feature | Inventory Support | Planned Alpha (no login, no data storage) | Planned Beta MVP Plan | 
 | ------- | ----------------- | -------------------- | ----------------------------------- |
 | DCAT-US1.1 dataset form entry | Yes | No | No |
 | DCAT-US3.0 full feature catalog form entry (entry by class and re-use) | No | Yes | Yes |
-| Government data manager user login | Yes | Yes | Yes |
-| Metadata draft state (in process for entry, not exported) | Yes | Yes | Yes |
-| Public usage of inventory<br> - creating and/or ingesting DCAT-US3.0 catalogs<br> - editing DCAT-US3.0 catalogs (saved in browser memory)<br> - export browser saved DCAT-US3.0 catalog (see below) | No | No | Yes |
-| Data file storage and public retrieval (inventory can host datasets) | Yes | Yes | Yes |
+| Government data manager user login | Yes | No | Yes |
+| Metadata draft state (in process for entry, not exported) | Yes | No | Yes |
+| Public usage of inventory<br> - creating and/or ingesting DCAT-US3.0 catalogs<br> - editing DCAT-US3.0 catalogs (saved in browser memory)<br> - export browser saved DCAT-US3.0 catalog (see below) | No | Yes | Yes |
+| Data file storage and public retrieval (inventory can host datasets) | Yes | No | Yes |
 | [DataStore API](https://docs.ckan.org/en/2.9/maintaining/datastore.html#the-datastore-api) for uploaded data files| Yes | No | No|
 | Direct inventory metadata available and harvest possible from harvest.data.gov (inventory can host metadata files) | No | No | Yes |
 | Export of DCAT-US metadata (with success and error reporting) | Yes | Yes | Yes |
 | Have "show what this will look like in catalog" button for dataset (and datasetSeries and dataService) | No | No | Yes |
-| Store versions of classes/documents with editor information | Maybe? | Yes | Yes |
+| Store versions of classes/documents with editor information | Maybe? | No | Yes |
 
 
 ## User and Data Management
