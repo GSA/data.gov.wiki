@@ -7,6 +7,7 @@ This document describes common procedures for operation of Data.gov.
 - [[TLS SSL Certificates]]
 - [[WAF and rate limiting]]
 - [[Break Glass deployment]]
+- [[Sync Production Data to Staging]]
 - [[Nessus Agent Upgrade]]
 - [[BSP or FCS requests]]
 
