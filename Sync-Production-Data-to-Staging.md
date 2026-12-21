@@ -51,7 +51,12 @@ cf run-task backup-manager \
   --command "PG_RESTORE_OPTIONS='--no-acl' restore psql datagov-harvest-db-new harvest-db-YYYYMMDD-prod.gz"
 ```
 
-## 4. Replace the staging database
+## 4. Modify real email addresses
+
+We do not want to harvest reports go to agency users. Follow [this step](https://github.com/GSA/datagov-harvester/tree/main/scripts/ckan_migration#post-migration) to modify all non-gsa emails. 
+
+
+## 5. Replace the staging database
 
 Delete the existing staging database, rename the restored database to the original service name, and restart the applications that use it.
 
@@ -64,7 +69,7 @@ cf restart datagov-harvest
 cf restart backup-catalog
 ```
 
-## 5. Synchronize OpenSearch
+## 6. Synchronize OpenSearch
 
 Run the [Synchronize OpenSearch Index workflow](https://github.com/GSA/datagov-harvester/actions/workflows/synchronize_opensearch_index.yml):
 
